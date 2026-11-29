@@ -12,7 +12,7 @@ biblia-mapas/
 ├── icon-192.png            ← Ícono general
 ├── icon-512.png
 ├── README.md               ← Este archivo
-├── mapa-heb/               ← Hebreos (DISPONIBLE)
+├── mapa-heb/               ← Mapa de Hebreos (DISPONIBLE)
 │   ├── index.html
 │   ├── manifest.json
 │   ├── sw.js
@@ -21,14 +21,8 @@ biblia-mapas/
 ├── mapa-mar/               ← Marcos (DISPONIBLE)
 ├── mapa-luc/               ← Lucas (DISPONIBLE)
 ├── mapa-jua/               ← Juan (DISPONIBLE)
-├── mapa-hec/               ← Hechos (DISPONIBLE)
-├── mapa-rom/               ← Romanos (DISPONIBLE)
-├── mapa-1co/ · mapa-2co/   ← 1-2 Corintios (DISPONIBLES)
-├── mapa-gal/ · mapa-efe/   ← Gálatas, Efesios (DISPONIBLES)
-├── mapa-fil/ · mapa-col/   ← Filipenses, Colosenses (DISPONIBLES)
-├── mapa-1te/ · mapa-2te/   ← 1-2 Tesalonicenses (DISPONIBLES)
 ├── mapa-gen/               ← Génesis (placeholder)
-├── mapa-exo/               ← Éxodo (placeholder)
+├── map-exo/                ← Éxodo (placeholder)
 ├── ... (una carpeta por cada libro)
 └── mapa-apo/               ← Apocalipsis (placeholder)
 ```
@@ -38,7 +32,7 @@ biblia-mapas/
 - **66 libros** organizados en **10 divisiones** temáticas
 - **15 mapas disponibles**:
   - **Evangelios**: Mateo (~75 nodos) · Marcos (~65) · Lucas (~69) · Juan (~70)
-  - **Hechos**: Hechos
+  - **Hechos**: Hechos (~70 nodos)
   - **Cartas paulinas**: Romanos · 1 Corintios · 2 Corintios · Gálatas · Efesios · Filipenses · Colosenses · 1 Tesalonicenses · 2 Tesalonicenses
   - **Hebreos** (~104 nodos, 9 clusters, griego interlineal, versiones comparativas)
 - **51 mapas en preparación**: páginas placeholder listas para cuando se desarrolle cada libro
@@ -69,6 +63,19 @@ Cada mapa tiene tres niveles de profundidad (selector arriba a la derecha):
 | 🔴 Rojo | Cristo | Evangelios + Hebreos |
 | 🟢 Verde | Iglesia | Hechos + Cartas |
 
+## Estructura de cada estudio
+
+Cada estudio (nodo del mapa) contiene:
+
+- **Versículo propio** del libro que se estudia
+- **1 versículo del Antiguo Testamento** que conecta tipológica, profética o temáticamente
+- **1 versículo del Nuevo Testamento** de otro libro que ilumina el mismo concepto
+- **Comentario** de un erudito clásico o contemporáneo
+
+Mínimo 3 versículos por estudio, máximo 5. Esta estructura asegura que cada pasaje se lea en diálogo con todo el canon, no en aislamiento.
+
+> Para el detalle normativo, ver [`LINEA_EDITORIAL.md`](../scripts/LINEA_EDITORIAL.md).
+
 ## Cómo usar
 
 ### Versión online (GitHub Pages)
@@ -89,11 +96,13 @@ Una vez instalada, funciona sin conexión a internet.
 
 Cuando desarrolles un mapa nuevo (ej: Romanos):
 
-1. Crea la carpeta `mapa-rom/` (usa la abreviatura de 3 letras)
-2. Coloca dentro: `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon-32.png`
-3. Actualiza `index.html` raíz: cambia la clase `coming-soon` a `available` en la card de Romanos, y actualiza el `href` a `mapa-rom/index.html`
-4. Actualiza `sw.js` para incluir los nuevos archivos en caché
-5. Sube los cambios a GitHub
+1. Sigue el pipeline completo en [`scripts/CHECKLIST_NUEVO_LIBRO.md`](scripts/CHECKLIST_NUEVO_LIBRO.md)
+2. Crea la carpeta `mapa-rom/` (usa la abreviatura de 3 letras)
+3. Coloca dentro: `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon-32.png`
+4. Actualiza `index.html` raíz: cambia la clase `coming-soon` a `available` en la card de Romanos
+5. Actualiza `sw.js` para incluir los nuevos archivos en caché
+6. Valida con `./scripts/build.sh --check`
+7. Sube los cambios a GitHub
 
 ## Referencia visual
 
@@ -106,13 +115,7 @@ El diseño sigue el estilo del mapa de Hebreos:
 
 ## Créditos de comentarios
 
-Los comentarios incluidos provienen de eruditos clásicos:
-- Juan Calvino
-- John Owen
-- Agustín de Hipona
-- Matthew Henry
-- Juan Crisóstomo
-- Tomás de Aquino
+Los comentarios provienen de eruditos de diversas épocas y tradiciones (patrística, reforma, contemporáneos). Ver la lista completa en [`acerca-de.html`](acerca-de.html).
 
 ## Licencia
 
