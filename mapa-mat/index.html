@@ -3067,7 +3067,18 @@ body.theme-light .cluster{
     <h3>¿Por qué este orden?</h3>
     <div class="why-order">El orden sigue el movimiento narrativo del Evangelio: comienza con la infancia (cumplimiento de profecías), pasa por la preparación (Juan Bautista y tentación), desarrolla el ministerio (Sermón, milagros, parábolas), llega a la confesión de Pedro y el nacimiento de la Iglesia, y culmina con la pasión, resurrección y comisión. La escatología se coloca estratégicamente cerca de la pasión porque el discurso del Monte de los Olivos se relaciona con la consumación.</div>
 
-    <h3>Recursos externos</h3>
+    
+    <div class="comments-notice" style="background:rgba(255,255,255,.03);border:1px solid var(--border);border-left:3px solid var(--pacto);border-radius:8px;padding:14px 16px;margin:16px 0;">
+      <div style="font-size:.72rem;font-weight:700;color:var(--pacto);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Sobre los comentarios de este mapa</div>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin:0;">
+        Los comentarios que acompa&ntilde;an cada estudio buscan orientar tu lectura desde diversas voces de la tradici&oacute;n cristiana. Algunos provienen de obras cl&aacute;sicas verificables; otros son s&iacute;ntesis teol&oacute;gicas elaboradas a partir de las posiciones de los eruditos citados. En ning&uacute;n caso sustituyen la lectura directa de las fuentes. Te animamos a profundizar en:
+        <a href="https://www.bibliatodo.com/comentario-biblico/online" target="_blank" rel="noopener" style="color:var(--iglesia);text-decoration:none;font-weight:600;">BibliaTodo</a> (comentarios en espa&ntilde;ol),
+        <a href="https://biblehub.com/commentaries.htm" target="_blank" rel="noopener" style="color:var(--iglesia);text-decoration:none;font-weight:600;">Bible Hub</a> (comentarios cl&aacute;sicos) y
+        <a href="https://www.biblegateway.com" target="_blank" rel="noopener" style="color:var(--iglesia);text-decoration:none;font-weight:600;">Bible Gateway</a> (versiones b&iacute;blicas).
+      </p>
+    </div>
+
+<h3>Recursos externos</h3>
     <div class="bp-section">
       <div class="bp-title">Proyecto Biblia (BibleProject)</div>
       <div class="bp-links">
@@ -3164,81 +3175,81 @@ function nodePosition(clusterIdx, posInCluster) {
 }
 
 const NODES = [
-  { id:'m1', x:80, y:80, cat:'at', title:'Genealogía · Hijo de David', ref:'Mateo 1:1-17', mtRef:'1:1', verses:[{ref:'Mateo 1:1',text:'Libro de la genealogía de Jesucristo, hijo de David, hijo de Abraham.'},{ref:'2 Samuel 7:12-13',text:'Cuando tus días sean cumplidos... yo levantaré después de ti a uno de tu linaje... y yo afirmaré para siempre el trono de su reino.'}], comment:{author:'Juan Calvino · Mt 1:1',text:'Mateo abre con la genealogía para probar que Cristo es el cumplimiento de las promesas mesiánicas. Hijo de David: rey legítimo. Hijo de Abraham: heredero del pacto. Las dos líneas convergen en él.'} },
-  { id:'m2', x:290, y:80, cat:'pacto', title:'Nacimiento virginal', ref:'Mateo 1:18-25', mtRef:'1:23', verses:[{ref:'Mateo 1:23',text:'He aquí, una virgen concebirá y dará a luz un hijo, y llamarás su nombre Emmanuel, que traducido es: Dios con nosotros.'},{ref:'Isaías 7:14',text:'Por tanto, el Señor mismo os dará señal: He aquí que la virgen concebirá, y dará a luz un hijo, y llamará su nombre Emanuel.'}], comment:{author:'Jerónimo · Mt 1:23',text:'La profecía de Isaías se cumple literalmente. La palabra hebrea almah y la griega parthenos señalan una virgen verdadera. Emmanuel no es título, sino realidad: Dios habita corporalmente en Cristo.'} },
-  { id:'m3', x:500, y:80, cat:'at', title:'Magos de Oriente', ref:'Mateo 2:1-12', mtRef:'2:1', verses:[{ref:'Mateo 2:2',text:'Dónde está el rey de los judíos, que ha nacido? Porque su estrella hemos visto en el oriente, y venimos a adorarle.'},{ref:'Números 24:17',text:'Me verá, mas no ahora; lo miraré, mas no de cerca; saldrá ESTRELLA de Jacob, y se levantará cetro de Israel.'}], comment:{author:'Agustín de Hipona · Mt 2:2',text:'Los magos gentiles adoran al Rey de los judíos. La estrella que vieron en Oriente era signo de que las naciones serían llamadas. Israel no le reconoció; los gentiles le buscaron. La gracia rompe fronteras.'} },
-  { id:'m4', x:80, y:180, cat:'at', title:'Huida a Egipto', ref:'Mateo 2:13-15', mtRef:'2:15', verses:[{ref:'Mateo 2:15',text:'Y estuvo allá hasta la muerte de Herodes, para que se cumpliese lo que dijo el Señor por medio del profeta, cuando dijo: De Egipto llamé a mi Hijo.'},{ref:'Oseas 11:1',text:'Cuando Israel era muchacho, yo lo amé, y de Egipto llamé a mi hijo.'}], comment:{author:'Matthew Henry · Mt 2:15',text:'Cristo repite la historia de Israel. Como Israel bajó a Egipto y fue llamado de allá, así Cristo. Es el verdadero Israel que cumple lo que el pueblo antiguo solo fue en figura.'} },
-  { id:'m5', x:290, y:180, cat:'cristo', title:'Matanza de inocentes', ref:'Mateo 2:16-18', mtRef:'2:18', verses:[{ref:'Mateo 2:18',text:'Voz fue oída en Ramá, grande lamentación, lloro y gemido: Raquel que llora a sus hijos, y no quiso ser consolada, porque perecieron.'},{ref:'Jeremías 31:15',text:'Así ha dicho Jehová: Voz fue oída en Ramá, llanto y lloro amargo; Raquel que lamenta por sus hijos, y no quiso ser consolada.'}], comment:{author:'R.T. France · Mt 2:18',text:'Mateo cita a Jeremías para mostrar que el sufrimiento de los inocentes no es derrota, sino cumplimiento. El Mesías nace en medio de violencia, como toda la historia de la salvación: la luz brilla en las tinieblas.'} },
-  { id:'m6', x:500, y:180, cat:'at', title:'Nazareo · Nazaret', ref:'Mateo 2:19-23', mtRef:'2:23', verses:[{ref:'Mateo 2:23',text:'Y vino y habitó en la ciudad que se llama Nazaret, para que se cumpliese lo que fue dicho por los profetas, que habría de ser llamado nazareno.'},{ref:'Jueces 13:5',text:'Porque tú concebirás y darás a luz un hijo; y no pasará navaja sobre su cabeza, pues el niño será nazareo a Dios desde su nacimiento.'}], comment:{author:'Craig Keener · Mt 2:23',text:'Mateo combina varias profecías. Nazareno evoca al nazareo (consagrado), pero también al "Renuevo" (netzer, Is 11:1). Jesús es el consagrado y el renuevo davidico a la vez.'} },
-  { id:'m7', x:1000, y:80, cat:'at', title:'Juan Bautista · Voz en el desierto', ref:'Mateo 3:1-12', mtRef:'3:3', verses:[{ref:'Mateo 3:3',text:'Porque este es de quien habló el profeta Isaías, cuando dijo: Voz del que clama en el desierto: Preparad el camino del Señor, enderezad sus sendas.'},{ref:'Isaías 40:3',text:'Voz que clama en el desierto: Preparad camino a Jehová; nivelad una calzada en la estepa a nuestro Dios.'}], comment:{author:'Crisóstomo · Mt 3:3',text:'Juan es la voz; Cristo es la Palabra. Juan prepara; Cristo llega. El desierto es figura del corazón estéril que será hecho camino del Señor. El AT termina donde comienza el Evangelio.'} },
-  { id:'m8', x:1210, y:80, cat:'cristo', title:'Bautismo de Jesús', ref:'Mateo 3:13-17', mtRef:'3:16-17', verses:[{ref:'Mateo 3:16-17',text:'Y Jesús, después que fue bautizado, subió luego del agua; y he aquí los cielos le fueron abiertos, y vio al Espíritu de Dios que descendía como paloma, y venía sobre él. Y hubo una voz de los cielos, que decía: Este es mi Hijo amado, en quien tengo complacencia.'},{ref:'Salmo 2:7',text:'Yo publicaré el decreto: Jehová me ha dicho: Mi hijo eres tú; yo te engendré hoy.'},{ref:'Isaías 42:1',text:'He aquí mi siervo, yo le sostendré; mi escogido, en quien mi alma tiene complacencia.'}], comment:{author:'Hilario de Poitiers · Mt 3:17',text:'En el bautismo se manifiesta la Trinidad: el Padre habla, el Hijo es ungido, el Espíritu desciende. Cristo no se bautiza por pecado propio, sino para santificar las aguas y cumplir toda justicia.'} },
-  { id:'m9', x:1420, y:80, cat:'cristo', title:'Tentación en el desierto', ref:'Mateo 4:1-11', mtRef:'4:4', verses:[{ref:'Mateo 4:4',text:'No solo de pan vivirá el hombre, sino de toda palabra que sale de la boca de Dios.'},{ref:'Deuteronomio 8:3',text:'No solo de pan vivirá el hombre, sino de todo lo que sale de la boca de Jehová vivirá el hombre.'}], comment:{author:'Agustín de Hipona · Mt 4:4',text:'Cristo vence donde Israel cayó. Cuarenta días contra cuarenta años. Cada tentación respondida con Deuteronomio: la Palabra es espada del Espíritu. El segundo Adán deshace la caída del primero.'} },
-  { id:'m10', x:1000, y:180, cat:'iglesia', title:'Llamado de los primeros discípulos', ref:'Mateo 4:18-22', mtRef:'4:19', verses:[{ref:'Mateo 4:19',text:'Y les dijo: Venid en pos de mí, y os haré pescadores de hombres.'},{ref:'Jeremías 16:16',text:'He aquí que yo envío muchos pescadores, dice Jehová, y los pescarán.'}], comment:{author:'Matthew Henry · Mt 4:19',text:'Cristo no ofrece doctrina primero, sino persona: "venid en pos de mí". El discipulado comienza con seguimiento, no con intelecto. Pescadores de hombres: oficio humilde transformado en ministerio de salvación.'} },
-  { id:'m11', x:1210, y:180, cat:'iglesia', title:'Inicio del ministerio en Galilea', ref:'Mateo 4:12-17', mtRef:'4:17', verses:[{ref:'Mateo 4:17',text:'Desde entonces comenzó Jesús a predicar, y a decir: Arrepentíos, porque el reino de los cielos se ha acercado.'},{ref:'Isaías 9:1-2',text:'El pueblo que andaba en tinieblas vio gran luz; los que moraban en tierra de sombra de muerte, luz resplandeció sobre ellos.'}], comment:{author:'D.A. Carson · Mt 4:17',text:'Galilea de los gentiles: región despreciada por los judíos piadosos. Allí comienza la luz. El Reino se acerca a los marginados, cumpliendo la profecía de Isaías. El arrepentimiento es la puerta.'} },
-  { id:'m12', x:1420, y:180, cat:'pacto', title:'Cumplimiento de la luz', ref:'Mateo 4:14-16', mtRef:'4:14', verses:[{ref:'Mateo 4:14-16',text:'Para que se cumpliese lo dicho por el profeta Isaías... Tierra de Zabulón y de Neftalí, camino del mar, al otro lado del Jordán, Galilea de los gentiles. El pueblo asentado en tinieblas vio gran luz.'},{ref:'Isaías 9:1-2',text:'Mas no habrá siempre oscuridad... en la región y última vez, será glorificado el camino del mar.'}], comment:{author:'Jerónimo · Mt 4:15',text:'La geografía es teología. Cristo no elige Jerusalén sino Galilea. La luz llega a los que estaban lejos. La salvación es para los gentiles también, no solo para Israel.'} },
-  { id:'m13', x:1920, y:80, cat:'esperanza', title:'Discurso del Monte de los Olivos', ref:'Mateo 24:1-14', mtRef:'24:14', verses:[{ref:'Mateo 24:14',text:'Y será predicado este evangelio del reino en todo el mundo, para testimonio a todas las naciones; y entonces vendrá el fin.'},{ref:'Daniel 12:7',text:'Cuando sea acabado el quebrantamiento de la fuerza del pueblo santo, todas estas cosas serán cumplidas.'}], comment:{author:'John Owen · Mt 24:14',text:'Jesús combina profecía del 70 d.C. (destrucción del templo) con la consumación final. La predicación del Evangelio a todas las naciones es condición y señal. La Iglesia tiene tarea misionera hasta el fin.'} },
-  { id:'m14', x:2130, y:80, cat:'esperanza', title:'Señales de los tiempos', ref:'Mateo 24:32-35', mtRef:'24:32', verses:[{ref:'Mateo 24:32-33',text:'De la higuera aprended la parábola: Cuando ya su rama está tierna, y brotan las hojas, sabéis que el verano está cerca. Así también vosotros, cuando veáis todas estas cosas, conoced que está cerca, a las puertas.'},{ref:'Isaías 28:4',text:'Y la flor caduca de la hermosura de su gloria, que está en la cabeza del valle fértil, será como la breva temprana.'}], comment:{author:'R.T. France · Mt 24:32',text:'Las señales no son para calcular fechas, sino para discernir tiempos. La higuera simboliza a Israel: cuando vean las señales, el verano está cerca. La vigilancia activa, no la especulación.'} },
-  { id:'m15', x:2340, y:80, cat:'esperanza', title:'El día y la hora nadie sabe', ref:'Mateo 24:36-44', mtRef:'24:36', verses:[{ref:'Mateo 24:36',text:'Pero del día y la hora nadie sabe, ni aun los ángeles de los cielos, sino sólo mi Padre.'},{ref:'1 Tesalonicenses 5:2',text:'Que el día del Señor vendrá como ladrón en la noche.'}], comment:{author:'Crisóstomo · Mt 24:36',text:'Cristo se humilla en su conocimiento, ocultando a los ángeles y a los hombres el día. No es ignorancia, sino pedagogía: si supiéramos el día, viviríamos en negligencia. La incertidumbre es escuela de vigilancia.'} },
-  { id:'m16', x:1920, y:180, cat:'iglesia', title:'Parábola de las diez vírgenes', ref:'Mateo 25:1-13', mtRef:'25:13', verses:[{ref:'Mateo 25:13',text:'Velad, pues, porque no sabéis el día ni la hora en que el Hijo del Hombre ha de venir.'},{ref:'Cantares 5:2',text:'Yo duermo, pero mi corazón vela.'}], comment:{author:'Agustín de Hipona · Mt 25:13',text:'Las cinco vírgenes necias tienen lámpara pero no aceite: la fe sin obras. Las prudentes llevan aceite: caridad, vida interior, Espíritu. El Esposo tarda; solo las preparadas entran a las bodas.'} },
-  { id:'m17', x:2130, y:180, cat:'iglesia', title:'Parábola de los talentos', ref:'Mateo 25:14-30', mtRef:'25:21', verses:[{ref:'Mateo 25:21',text:'Su señor le dijo: Bien, buen siervo y fiel; sobre poco has sido fiel, sobre mucho te pondré; entra en el gozo de tu señor.'},{ref:'Lucas 16:10',text:'El que es fiel en lo muy poco, también en lo más es fiel.'}], comment:{author:'Matthew Henry · Mt 25:21',text:'Cada siervo recibe según su capacidad. No todos igual, pero todos responsables. El talento enterrado es la vida desperdiciada. La fidelidad en lo poco abre puertas a lo mucho: el gozo del Señor.'} },
-  { id:'m18', x:2340, y:180, cat:'esperanza', title:'Juicio de las naciones · Ovejas y cabritos', ref:'Mateo 25:31-46', mtRef:'25:40', verses:[{ref:'Mateo 25:40',text:'Y respondiendo el Rey, les dirá: De cierto os digo que en cuanto lo hicisteis a uno de estos mis hermanos más pequeños, a mí lo hicisteis.'},{ref:'Proverbios 19:17',text:'A Jehová presta el que da al pobre, y él le dará su recompensa.'}], comment:{author:'Juan Calvino · Mt 25:40',text:'Cristo se identifica con sus hermanos más pequeños. Lo que se hace a ellos, a él se hace. El juicio final no es por conocimiento doctrinal, sino por misericordia vivida. La fe verdadera produce obras de amor.'} },
-  { id:'m19', x:1920, y:280, cat:'cristo', title:'Hijo del Hombre · Juez de vivos y muertos', ref:'Mateo 25:31', mtRef:'25:31', verses:[{ref:'Mateo 25:31',text:'Cuando el Hijo del Hombre venga en su gloria, y todos los santos ángeles con él, entonces se sentará en su trono de gloria.'},{ref:'Daniel 7:13-14',text:'Y he aquí con las nubes del cielo venía uno como un hijo de hombre... y se le dio dominio, gloria y reino.'}], comment:{author:'Jerónimo · Mt 25:31',text:'El Hijo del Hombre de Daniel se sienta en trono de gloria. La humillación de Belén y Getsemaní se trueca en exaltación. Cristo es Juez universal; el AT lo anunció, el NT lo confirma.'} },
-  { id:'m20', x:2130, y:280, cat:'esperanza', title:'Cielos nuevos y tierra nueva', ref:'Mateo 19:28', mtRef:'19:28', verses:[{ref:'Mateo 19:28',text:'De cierto os digo que en la regeneración, cuando el Hijo del Hombre se siente en el trono de su gloria, vosotros que me habéis seguido también os sentaréis sobre doce tronos, para juzgar a las doce tribus de Israel.'},{ref:'Isaías 65:17-19',text:'Porque he aquí que yo crearé nuevos cielos y nueva tierra... y formeré alegría y gozo.'}], comment:{author:'D.A. Carson · Mt 19:28',text:'La regeneración es la renovación cósmica. Cristo sienta a sus apóstoles en tronos: la Iglesia juzga a Israel según el cumplimiento. El Reino escatológico incluye restauración de la creación.'} },
-  { id:'m21', x:2340, y:280, cat:'esperanza', title:'Venida del Hijo del Hombre', ref:'Mateo 24:27', mtRef:'24:27', verses:[{ref:'Mateo 24:27',text:'Como el relámpago que sale del oriente y se muestra hasta el occidente, así será también la venida del Hijo del Hombre.'},{ref:'Malaquías 4:2',text:'Mas a vosotros los que teméis mi nombre, nacerá el Sol de justicia, y en sus alas traerá salvación.'}], comment:{author:'Crisóstomo · Mt 24:27',text:'La venida de Cristo será visible como relámpago. No oculta en el desierto ni en cámaras secretas. Su manifestación será universal, no local. Todo ojo le verá.'} },
-  { id:'m22', x:80, y:620, cat:'iglesia', title:'Bienaventuranzas', ref:'Mateo 5:3-12', mtRef:'5:3', verses:[{ref:'Mateo 5:3-4',text:'Bienaventurados los pobres en espíritu, porque de ellos es el reino de los cielos. Bienaventurados los que lloran, porque ellos recibirán consolación.'},{ref:'Salmo 37:11',text:'Pero los mansos heredarán la tierra, y se recrearán en abundancia de paz.'},{ref:'Isaías 61:1-2',text:'Me ha enviado a sanar a los quebrantados de corazón; a pregonar libertad a los cautivos... a consolar a todos los enlutados.'}], comment:{author:'Agustín de Hipona · Sermón Monte',text:'Las bienaventuranzas son siete gradas de subida al Reino. Empiezan en la pobreza (reconocer indigencia espiritual) y terminan en la paz (perfecta conformidad con Dios). Cada una promete lo que la siguiente pide.'} },
-  { id:'m23', x:290, y:620, cat:'iglesia', title:'Sal y luz del mundo', ref:'Mateo 5:13-16', mtRef:'5:14', verses:[{ref:'Mateo 5:14-16',text:'Vosotros sois la luz del mundo; una ciudad asentada sobre un monte no se puede esconder... Así alumbre vuestra luz delante de los hombres, para que vean vuestras buenas obras, y glorifiquen a vuestro Padre que está en los cielos.'},{ref:'Isaías 42:6',text:'Yo Jehová te he llamado en justicia, y te sostendré por tu mano; y te guardaré y te pondré por pacto al pueblo, por luz de las naciones.'}], comment:{author:'Juan Calvino · Mt 5:14',text:'La Iglesia es luz en Cristo y por Cristo. No tiene luz propia; refleja la del Sol de justicia. La luz no se esconde. La santidad secreta contradice el designio de Cristo: el Evangelio debe manifestarse en obras.'} },
-  { id:'m24', x:500, y:620, cat:'cristo', title:'Cumplimiento de la Ley', ref:'Mateo 5:17-20', mtRef:'5:17', verses:[{ref:'Mateo 5:17',text:'No penséis que he venido para abrogar la ley o los profetas; no he venido para abrogar, sino para cumplir.'},{ref:'Mateo 3:15',text:'Porque así conviene que cumplamos toda justicia.'}], comment:{author:'Hilario de Poitiers · Mt 5:17',text:'Cristo no destruye la Ley, sino que la lleva a plenitud. La Ley apuntaba a él; él la llena de sentido. Los tipos se cumplen; la letra se trueca en Espíritu. La justicia del Reino supera la de los fariseos en hondura, no en abolición.'} },
-  { id:'m25', x:80, y:720, cat:'iglesia', title:'Antítesis · "Habéis oído... pero yo os digo"', ref:'Mateo 5:21-48', mtRef:'5:21', verses:[{ref:'Mateo 5:21-22',text:'Oísteis que fue dicho a los antiguos: No matarás... pero yo os digo que cualquiera que se enoje contra su hermano, será culpable de juicio.'},{ref:'Mateo 5:27-28',text:'Oísteis que fue dicho: No cometerás adulterio. Pero yo os digo que cualquiera que mira a una mujer para codiciarla, ya adulteró con ella en su corazón.'}], comment:{author:'Crisóstomo · Mt 5:22',text:'Cristo no contradice a Moisés, sino que va a la raíz. La Ley prohibía el acto; Cristo juzga el deseo. La justicia del Reino es interior. La autoridad con que enseña ("yo digo") supera a la de los profetas.'} },
-  { id:'m26', x:290, y:720, cat:'iglesia', title:'Padre Nuestro', ref:'Mateo 6:9-13', mtRef:'6:9', verses:[{ref:'Mateo 6:9-10',text:'Vosotros, pues, oraréis así: Padre nuestro que estás en los cielos, santificado sea tu nombre. Venga tu reino. Hágase tu voluntad, como en el cielo, así también en la tierra.'},{ref:'Lucas 11:2-4',text:'Cuando oréis, decid: Padre nuestro que estás en los cielos...'}], comment:{author:'Tertuliano · De Oratione',text:'El Padre Nuestro es compendio de todo el Evangelio. Comienza con la paternidad de Dios, sigue con su santificación, pide el Reino, somete la voluntad, y solo después clama por el pan, el perdón y la victoria sobre el mal.'} },
+  { id:'m1', x:80, y:80, cat:'at', title:'Genealogía · Hijo de David', ref:'Mateo 1:1-17', mtRef:'1:1', verses:[{ref:'Mateo 1:1',text:'Libro de la genealogía de Jesucristo, hijo de David, hijo de Abraham.'},{ref:'2 Samuel 7:12-13',text:'Y cuando tus días sean cumplidos, y duermas con tus padres, yo levantaré después de ti a uno de tu linaje, el cual procederá de tus entrañas, y afirmaré su reino. El edificará casa a mi nombre, y yo afirmaré para siempre el trono de su reino.'}], comment:{author:'Juan Calvino · Mt 1:1',text:'Mateo abre con la genealogía para probar que Cristo es el cumplimiento de las promesas mesiánicas. Hijo de David: rey legítimo. Hijo de Abraham: heredero del pacto. Las dos líneas convergen en él.'} },
+  { id:'m2', x:290, y:80, cat:'pacto', title:'Nacimiento virginal', ref:'Mateo 1:18-25', mtRef:'1:23', verses:[{ref:'Mateo 1:23',text:'He aquí, una virgen concebirá y dará a luz un hijo,<br> Y llamarás su nombre Emanuel,<br> que traducido es: Dios con nosotros.'},{ref:'Isaías 7:14',text:'Por tanto, el Señor mismo os dará señal: He aquí que la virgen concebirá, y dará a luz un hijo, y llamará su nombre Emanuel.'}], comment:{author:'Jerónimo · Mt 1:23',text:'La profecía de Isaías se cumple literalmente. La palabra hebrea almah y la griega parthenos señalan una virgen verdadera. Emmanuel no es título, sino realidad: Dios habita corporalmente en Cristo.'} },
+  { id:'m3', x:500, y:80, cat:'at', title:'Magos de Oriente', ref:'Mateo 2:1-12', mtRef:'2:1', verses:[{ref:'Mateo 2:2',text:'diciendo: ¿Dónde está el rey de los judíos, que ha nacido? Porque su estrella hemos visto en el oriente, y venimos a adorarle.'},{ref:'Números 24:17',text:'Lo veré, mas no ahora;<br> Lo miraré, mas no de cerca;<br> Saldrá ESTRELLA de Jacob,<br> Y se levantará cetro de Israel,<br> Y herirá las sienes de Moab,<br> Y destruirá a todos los hijos de Set.'}], comment:{author:'Agustín de Hipona · Mt 2:2',text:'Los magos gentiles adoran al Rey de los judíos. La estrella que vieron en Oriente era signo de que las naciones serían llamadas. Israel no le reconoció; los gentiles le buscaron. La gracia rompe fronteras.'} },
+  { id:'m4', x:80, y:180, cat:'at', title:'Huida a Egipto', ref:'Mateo 2:13-15', mtRef:'2:15', verses:[{ref:'Mateo 2:15',text:'y estuvo allá hasta la muerte de Herodes; para que se cumpliese lo que dijo el Señor por medio del profeta, cuando dijo: De Egipto llamé a mi Hijo.'},{ref:'Oseas 11:1',text:'Cuando Israel era muchacho, yo lo amé, y de Egipto llamé a mi hijo.'}], comment:{author:'Matthew Henry · Mt 2:15',text:'Cristo repite la historia de Israel. Como Israel bajó a Egipto y fue llamado de allá, así Cristo. Es el verdadero Israel que cumple lo que el pueblo antiguo solo fue en figura.'} },
+  { id:'m5', x:290, y:180, cat:'cristo', title:'Matanza de inocentes', ref:'Mateo 2:16-18', mtRef:'2:18', verses:[{ref:'Mateo 2:18',text:'Voz fue oída en Ramá,<br> Grande lamentación, lloro y gemido;<br> Raquel que llora a sus hijos,<br> Y no quiso ser consolada, porque perecieron.'},{ref:'Jeremías 31:15',text:'Así ha dicho Jehová: Voz fue oída en Ramá, llanto y lloro amargo; Raquel que lamenta por sus hijos, y no quiso ser consolada acerca de sus hijos, porque perecieron.'}], comment:{author:'R.T. France · Mt 2:18',text:'Mateo cita a Jeremías para mostrar que el sufrimiento de los inocentes no es derrota, sino cumplimiento. El Mesías nace en medio de violencia, como toda la historia de la salvación: la luz brilla en las tinieblas.'} },
+  { id:'m6', x:500, y:180, cat:'at', title:'Nazareo · Nazaret', ref:'Mateo 2:19-23', mtRef:'2:23', verses:[{ref:'Mateo 2:23',text:'y vino y habitó en la ciudad que se llama Nazaret, para que se cumpliese lo que fue dicho por los profetas, que habría de ser llamado nazareno.'},{ref:'Jueces 13:5',text:'Pues he aquí que concebirás y darás a luz un hijo; y navaja no pasará sobre su cabeza, porque el niño será nazareo a Dios desde su nacimiento, y él comenzará a salvar a Israel de mano de los filisteos.'}], comment:{author:'Craig Keener · Mt 2:23',text:'Mateo combina varias profecías. Nazareno evoca al nazareo (consagrado), pero también al "Renuevo" (netzer, Is 11:1). Jesús es el consagrado y el renuevo davidico a la vez.'} },
+  { id:'m7', x:1000, y:80, cat:'at', title:'Juan Bautista · Voz en el desierto', ref:'Mateo 3:1-12', mtRef:'3:3', verses:[{ref:'Mateo 3:3',text:'Pues éste es aquel de quien habló el profeta Isaías, cuando dijo: par Voz del que clama en el desierto:<br> Preparad el camino del Señor,<br> Enderezad sus sendas.'},{ref:'Isaías 40:3',text:'Voz que clama en el desierto: Preparad camino a Jehová; enderezad calzada en la soledad a nuestro Dios.'}], comment:{author:'Crisóstomo · Mt 3:3',text:'Juan es la voz; Cristo es la Palabra. Juan prepara; Cristo llega. El desierto es figura del corazón estéril que será hecho camino del Señor. El AT termina donde comienza el Evangelio.'} },
+  { id:'m8', x:1210, y:80, cat:'cristo', title:'Bautismo de Jesús', ref:'Mateo 3:13-17', mtRef:'3:16-17', verses:[{ref:'Mateo 3:16-17',text:'Y Jesús, después que fue bautizado, subió luego del agua; y he aquí cielos le fueron abiertos, y vio al Espíritu de Dios que descendía como paloma, y venía sobre él. Y hubo una voz de los cielos, que decía: Este es mi Hijo amado, en quien tengo complacencia.'},{ref:'Salmo 2:7',text:'Yo publicaré el decreto;<br> Jehová me ha dicho: Mi hijo eres tú;<br> Yo te engendré hoy.'},{ref:'Isaías 42:1',text:'He aquí mi siervo, yo le sostendré; mi escogido, en quien mi alma tiene contentamiento; he puesto sobre él mi Espíritu; él traerá justicia a las naciones.'}], comment:{author:'Hilario de Poitiers · Mt 3:17',text:'En el bautismo se manifiesta la Trinidad: el Padre habla, el Hijo es ungido, el Espíritu desciende. Cristo no se bautiza por pecado propio, sino para santificar las aguas y cumplir toda justicia.'} },
+  { id:'m9', x:1420, y:80, cat:'cristo', title:'Tentación en el desierto', ref:'Mateo 4:1-11', mtRef:'4:4', verses:[{ref:'Mateo 4:4',text:'Él respondió y dijo: Escrito está: No sólo de pan vivirá el hombre, sino de toda palabra que sale de la boca de Dios.'},{ref:'Deuteronomio 8:3',text:'Y te afligió, y te hizo tener hambre, y te sustentó con maná, comida que no conocías tú, ni tus padres la habían conocido, para hacerte saber que no sólo de pan vivirá el hombre, mas de todo lo que sale de la boca de Jehová vivirá el hombre.'}], comment:{author:'Agustín de Hipona · Mt 4:4',text:'Cristo vence donde Israel cayó. Cuarenta días contra cuarenta años. Cada tentación respondida con Deuteronomio: la Palabra es espada del Espíritu. El segundo Adán deshace la caída del primero.'} },
+  { id:'m10', x:1000, y:180, cat:'iglesia', title:'Llamado de los primeros discípulos', ref:'Mateo 4:18-22', mtRef:'4:19', verses:[{ref:'Mateo 4:19',text:'Y les dijo: Venid en pos de mí, y os haré pescadores de hombres.'},{ref:'Jeremías 16:16',text:'He aquí que yo envío muchos pescadores, dice Jehová, y los pescarán, y después enviaré muchos cazadores, y los cazarán por todo monte y por todo collado, y por las cavernas de los peñascos.'}], comment:{author:'Matthew Henry · Mt 4:19',text:'Cristo no ofrece doctrina primero, sino persona: "venid en pos de mí". El discipulado comienza con seguimiento, no con intelecto. Pescadores de hombres: oficio humilde transformado en ministerio de salvación.'} },
+  { id:'m11', x:1210, y:180, cat:'iglesia', title:'Inicio del ministerio en Galilea', ref:'Mateo 4:12-17', mtRef:'4:17', verses:[{ref:'Mateo 4:17',text:'Desde entonces comenzó Jesús a predicar, y a decir: Arrepentíos, porque el reino de los cielos se ha acercado.'},{ref:'Isaías 9:1-2',text:'Mas no habrá siempre oscuridad para la que está ahora en angustia, tal como la aflicción que le vino en el tiempo que livianamente tocaron la primera vez a la tierra de Zabulón y a la tierra de Neftalí; pues al fin llenará de gloria el camino del mar, de aquel lado del Jordán, en Galilea de los gentiles. El pueblo que andaba en tinieblas vio gran luz; los que moraban en tierra de sombra de muerte, luz resplandeció sobre ellos.'}], comment:{author:'D.A. Carson · Mt 4:17',text:'Galilea de los gentiles: región despreciada por los judíos piadosos. Allí comienza la luz. El Reino se acerca a los marginados, cumpliendo la profecía de Isaías. El arrepentimiento es la puerta.'} },
+  { id:'m12', x:1420, y:180, cat:'pacto', title:'Cumplimiento de la luz', ref:'Mateo 4:14-16', mtRef:'4:14', verses:[{ref:'Mateo 4:14-16',text:'para que se cumpliese lo dicho por el profeta Isaías, cuando dijo: Tierra de Zabulón y tierra de Neftalí,<br> Camino del mar, al otro lado del Jordán,<br> alilea de los gentiles; El pueblo asentado en tinieblas vio gran luz;<br> Y a los asentados en región de sombra de muerte,<br> Luz les resplandeció.'},{ref:'Isaías 9:1-2',text:'Mas no habrá siempre oscuridad para la que está ahora en angustia, tal como la aflicción que le vino en el tiempo que livianamente tocaron la primera vez a la tierra de Zabulón y a la tierra de Neftalí; pues al fin llenará de gloria el camino del mar, de aquel lado del Jordán, en Galilea de los gentiles. El pueblo que andaba en tinieblas vio gran luz; los que moraban en tierra de sombra de muerte, luz resplandeció sobre ellos.'}], comment:{author:'Jerónimo · Mt 4:15',text:'La geografía es teología. Cristo no elige Jerusalén sino Galilea. La luz llega a los que estaban lejos. La salvación es para los gentiles también, no solo para Israel.'} },
+  { id:'m13', x:1920, y:80, cat:'esperanza', title:'Discurso del Monte de los Olivos', ref:'Mateo 24:1-14', mtRef:'24:14', verses:[{ref:'Mateo 24:14',text:'Y será predicado este evangelio del reino en todo el mundo, para testimonio a todas las naciones; y entonces vendrá el fin.'},{ref:'Daniel 12:7',text:'Y oí al varón vestido de lino, que estaba sobre las aguas del río, el cual alzó su diestra y su siniestra al cielo, y juró por el que vive por los siglos, que será por tiempo, tiempos, y la mitad de un tiempo. Y cuando se acabe la dispersión del poder del pueblo santo, todas estas cosas serán cumplidas.'}], comment:{author:'John Owen · Mt 24:14',text:'Jesús combina profecía del 70 d.C. (destrucción del templo) con la consumación final. La predicación del Evangelio a todas las naciones es condición y señal. La Iglesia tiene tarea misionera hasta el fin.'} },
+  { id:'m14', x:2130, y:80, cat:'esperanza', title:'Señales de los tiempos', ref:'Mateo 24:32-35', mtRef:'24:32', verses:[{ref:'Mateo 24:32-33',text:'De la higuera aprended la parábola: Cuando ya su rama está tierna, y brotan las hojas, sabéis que el verano está cerca. Así también vosotros, cuando veáis todas estas cosas, conoced que está cerca, a las puertas.'},{ref:'Isaías 28:4',text:'Y será la flor caduca de la hermosura de su gloria que está sobre la cabeza del valle fértil, como la fruta temprana, la primera del verano, la cual, apenas la ve el que la mira, se la traga tan luego como la tiene a mano.'}], comment:{author:'R.T. France · Mt 24:32',text:'Las señales no son para calcular fechas, sino para discernir tiempos. La higuera simboliza a Israel: cuando vean las señales, el verano está cerca. La vigilancia activa, no la especulación.'} },
+  { id:'m15', x:2340, y:80, cat:'esperanza', title:'El día y la hora nadie sabe', ref:'Mateo 24:36-44', mtRef:'24:36', verses:[{ref:'Mateo 24:36',text:'Pero del día y la hora nadie sabe, ni aun los ángeles de los cielos, sino sólo mi Padre.'},{ref:'1 Tesalonicenses 5:2',text:'Porque vosotros sabéis perfectamente que el día del Señor vendrá así como ladrón en la noche;'}], comment:{author:'Crisóstomo · Mt 24:36',text:'Cristo se humilla en su conocimiento, ocultando a los ángeles y a los hombres el día. No es ignorancia, sino pedagogía: si supiéramos el día, viviríamos en negligencia. La incertidumbre es escuela de vigilancia.'} },
+  { id:'m16', x:1920, y:180, cat:'iglesia', title:'Parábola de las diez vírgenes', ref:'Mateo 25:1-13', mtRef:'25:13', verses:[{ref:'Mateo 25:13',text:'Velad, pues, porque no sabéis el día ni la hora en que el Hijo del Hombre ha de venir.'},{ref:'Cantares 5:2',text:'Yo dormía, pero mi corazón velaba.<br> Es la voz de mi amado que llama:<br> Abreme, hermana mía, amiga mía, paloma mía, perfecta mía,<br> Porque mi cabeza está llena de rocío,<br> Mis cabellos de las gotas de la noche.'}], comment:{author:'Agustín de Hipona · Mt 25:13',text:'Las cinco vírgenes necias tienen lámpara pero no aceite: la fe sin obras. Las prudentes llevan aceite: caridad, vida interior, Espíritu. El Esposo tarda; solo las preparadas entran a las bodas.'} },
+  { id:'m17', x:2130, y:180, cat:'iglesia', title:'Parábola de los talentos', ref:'Mateo 25:14-30', mtRef:'25:21', verses:[{ref:'Mateo 25:21',text:'Y su señor le dijo: Bien, buen siervo y fiel; sobre poco has sido fiel, sobre mucho te pondré; entra en el gozo de tu señor.'},{ref:'Lucas 16:10',text:'El que es fiel en lo muy poco, también en lo más es fiel; y el que en lo muy poco es injusto, también en lo más es injusto.'}], comment:{author:'Matthew Henry · Mt 25:21',text:'Cada siervo recibe según su capacidad. No todos igual, pero todos responsables. El talento enterrado es la vida desperdiciada. La fidelidad en lo poco abre puertas a lo mucho: el gozo del Señor.'} },
+  { id:'m18', x:2340, y:180, cat:'esperanza', title:'Juicio de las naciones · Ovejas y cabritos', ref:'Mateo 25:31-46', mtRef:'25:40', verses:[{ref:'Mateo 25:40',text:'Y respondiendo el Rey, les dirá: De cierto os digo que en cuanto lo hicisteis a uno de estos mis hermanos más pequeños, a mí lo hicisteis.'},{ref:'Proverbios 19:17',text:'A Jehová presta el que da al pobre,<br> Y el bien que ha hecho, se lo volverá a pagar.'}], comment:{author:'Juan Calvino · Mt 25:40',text:'Cristo se identifica con sus hermanos más pequeños. Lo que se hace a ellos, a él se hace. El juicio final no es por conocimiento doctrinal, sino por misericordia vivida. La fe verdadera produce obras de amor.'} },
+  { id:'m19', x:1920, y:280, cat:'cristo', title:'Hijo del Hombre · Juez de vivos y muertos', ref:'Mateo 25:31', mtRef:'25:31', verses:[{ref:'Mateo 25:31',text:'Cuando el Hijo del Hombre venga en su gloria, y todos los santos ángeles con él, entonces se sentará en su trono de gloria,'},{ref:'Daniel 7:13-14',text:'Miraba yo en la visión de la noche, y he aquí con las nubes del cielo venía uno como un hijo de hombre, que vino hasta el Anciano de días, y le hicieron acercarse delante de él. Y le fue dado dominio, gloria y reino, para que todos los pueblos, naciones y lenguas le sirvieran; su dominio es dominio eterno, que nunca pasará, y su reino uno que no será destruido.'}], comment:{author:'Jerónimo · Mt 25:31',text:'El Hijo del Hombre de Daniel se sienta en trono de gloria. La humillación de Belén y Getsemaní se trueca en exaltación. Cristo es Juez universal; el AT lo anunció, el NT lo confirma.'} },
+  { id:'m20', x:2130, y:280, cat:'esperanza', title:'Cielos nuevos y tierra nueva', ref:'Mateo 19:28', mtRef:'19:28', verses:[{ref:'Mateo 19:28',text:'Y Jesús les dijo: De cierto os digo que en la regeneración, cuando el Hijo del Hombre se siente en el trono de su gloria, vosotros que me habéis seguido también os sentaréis sobre doce tronos, para juzgar a las doce tribus de Israel.'},{ref:'Isaías 65:17-19',text:'Porque he aquí que yo crearé nuevos cielos y nueva tierra; y de lo primero no habrá memoria, ni más vendrá al pensamiento. Mas os gozaréis y os alegraréis para siempre en las cosas que yo he creado; porque he aquí que yo traigo a Jerusalén alegría, y a su pueblo gozo. Y me alegraré con Jerusalén, y me gozaré con mi pueblo; y nunca más se oirán en ella voz de lloro, ni voz de clamor.'}], comment:{author:'D.A. Carson · Mt 19:28',text:'La regeneración es la renovación cósmica. Cristo sienta a sus apóstoles en tronos: la Iglesia juzga a Israel según el cumplimiento. El Reino escatológico incluye restauración de la creación.'} },
+  { id:'m21', x:2340, y:280, cat:'esperanza', title:'Venida del Hijo del Hombre', ref:'Mateo 24:27', mtRef:'24:27', verses:[{ref:'Mateo 24:27',text:'Porque como el relámpago que sale del oriente y se muestra hasta el occidente, así será también la venida del Hijo del Hombre.'},{ref:'Malaquías 4:2',text:'Mas a vosotros los que teméis mi nombre, nacerá el Sol de justicia, y en sus alas traerá salvación; y saldréis, y saltaréis como becerros de la manada.'}], comment:{author:'Crisóstomo · Mt 24:27',text:'La venida de Cristo será visible como relámpago. No oculta en el desierto ni en cámaras secretas. Su manifestación será universal, no local. Todo ojo le verá.'} },
+  { id:'m22', x:80, y:620, cat:'iglesia', title:'Bienaventuranzas', ref:'Mateo 5:3-12', mtRef:'5:3', verses:[{ref:'Mateo 5:3-4',text:'Bienaventurados los pobres en espíritu, porque de ellos es el reino de los cielos. Bienaventurados los que lloran, porque ellos recibirán consolación.'},{ref:'Salmo 37:11',text:'Pero los mansos heredarán la tierra,<br> Y se recrearán con abundancia de paz.'},{ref:'Isaías 61:1-2',text:'El Espíritu de Jehová el Señor está sobre mí, porque me ungió Jehová; me ha enviado a predicar buenas nuevas a los abatidos, a vendar a los quebrantados de corazón, a publicar libertad a los cautivos, y a los presos apertura de la cárcel; a proclamar el año de la buena voluntad de Jehová, y el día de venganza del Dios nuestro; a consolar a todos los enlutados;'}], comment:{author:'Agustín de Hipona · Sermón Monte',text:'Las bienaventuranzas son siete gradas de subida al Reino. Empiezan en la pobreza (reconocer indigencia espiritual) y terminan en la paz (perfecta conformidad con Dios). Cada una promete lo que la siguiente pide.'} },
+  { id:'m23', x:290, y:620, cat:'iglesia', title:'Sal y luz del mundo', ref:'Mateo 5:13-16', mtRef:'5:14', verses:[{ref:'Mateo 5:14-16',text:'Vosotros sois la luz del mundo; una ciudad asentada sobre un monte no se puede esconder. Ni se enciende una luz y se pone debajo de un almud, sino sobre el candelero, y alumbra a todos los que están en casa. Así alumbre vuestra luz delante de los hombres, para que vean vuestras buenas obras, y glorifiquen a vuestro Padre que están los cielos.'},{ref:'Isaías 42:6',text:'Yo Jehová te he llamado en justicia, y te sostendré por la mano; te guardaré y te pondré por pacto al pueblo, por luz de las naciones,'}], comment:{author:'Juan Calvino · Mt 5:14',text:'La Iglesia es luz en Cristo y por Cristo. No tiene luz propia; refleja la del Sol de justicia. La luz no se esconde. La santidad secreta contradice el designio de Cristo: el Evangelio debe manifestarse en obras.'} },
+  { id:'m24', x:500, y:620, cat:'cristo', title:'Cumplimiento de la Ley', ref:'Mateo 5:17-20', mtRef:'5:17', verses:[{ref:'Mateo 5:17',text:'No penséis que he venido para abrogar la ley o los profetas; no he venido para abrogar, sino para cumplir.'},{ref:'Mateo 3:15',text:'Pero Jesús le respondió: Deja ahora, porque así conviene que cumplamos toda justicia. Entonces le dejó.'}], comment:{author:'Hilario de Poitiers · Mt 5:17',text:'Cristo no destruye la Ley, sino que la lleva a plenitud. La Ley apuntaba a él; él la llena de sentido. Los tipos se cumplen; la letra se trueca en Espíritu. La justicia del Reino supera la de los fariseos en hondura, no en abolición.'} },
+  { id:'m25', x:80, y:720, cat:'iglesia', title:'Antítesis · "Habéis oído... pero yo os digo"', ref:'Mateo 5:21-48', mtRef:'5:21', verses:[{ref:'Mateo 5:21-22',text:'Oísteis que fue dicho a los antiguos: No matarás; y cualquiera que matare será culpable de juicio. Pero yo os digo que cualquiera que se enoje contra su hermano, será culpable de juicio; y cualquiera que diga: Necio, a su hermano, será culpable ante el concilio; y cualquiera que le diga: Fatuo, quedará expuesto al infierno de fuego.'},{ref:'Mateo 5:27-28',text:'Oísteis que fue dicho: No cometerás adulterio. Pero yo os digo que cualquiera que mira a una mujer para codiciarla, ya adulteró con ella en su corazón.'}], comment:{author:'Crisóstomo · Mt 5:22',text:'Cristo no contradice a Moisés, sino que va a la raíz. La Ley prohibía el acto; Cristo juzga el deseo. La justicia del Reino es interior. La autoridad con que enseña ("yo digo") supera a la de los profetas.'} },
+  { id:'m26', x:290, y:720, cat:'iglesia', title:'Padre Nuestro', ref:'Mateo 6:9-13', mtRef:'6:9', verses:[{ref:'Mateo 6:9-10',text:'Vosotros, pues, oraréis así: Padre nuestro que estás en los cielos, santificado sea tu nombre. Venga tu reino. Hágase tu voluntad, como en el cielo, así también en la tierra.'},{ref:'Lucas 11:2-4',text:'Y les dijo: Cuando oréis, decid: Padre nuestro que estás en los cielos, santificado sea tu nombre. Venga tu reino. Hágase tu voluntad, como en el cielo, así también en la tierra. El pan nuestro de cada día, dánoslo hoy. Y perdónanos nuestros pecados, porque también nosotros perdonamos a todos los que nos deben. Y no nos metas en tentación, mas líbranos del mal.'}], comment:{author:'Tertuliano · De Oratione',text:'El Padre Nuestro es compendio de todo el Evangelio. Comienza con la paternidad de Dios, sigue con su santificación, pide el Reino, somete la voluntad, y solo después clama por el pan, el perdón y la victoria sobre el mal.'} },
   { id:'m27', x:500, y:720, cat:'iglesia', title:'Limosna, oración, ayuno · en secreto', ref:'Mateo 6:1-18', mtRef:'6:1', verses:[{ref:'Mateo 6:1',text:'Guardaos de hacer vuestra justicia delante de los hombres, para ser vistos de ellos; de otra manera no tendréis recompensa de vuestro Padre que está en los cielos.'},{ref:'Mateo 6:6',text:'Mas tú, cuando ores, entra en tu aposento, y cerrada la puerta, ora a tu Padre que está en secreto; y tu Padre que ve en lo secreto te recompensará en público.'}], comment:{author:'Matthew Henry · Mt 6:1',text:'Tres pilares de la piedad judía: limosna, oración, ayuno. Cristo no los abole, sino que los purifica. El hipócrita busca aplauso humano; el creyente busca al Padre que ve en secreto. La recompensa celestial supera a la terrenal.'} },
-  { id:'m28', x:80, y:820, cat:'pacto', title:'Tesoros en el cielo', ref:'Mateo 6:19-21', mtRef:'6:20', verses:[{ref:'Mateo 6:20-21',text:'Sino haceos tesoros en el cielo, donde ni la polilla ni el orín corrompen, y donde ladrones no minan ni hurtan. Porque donde esté vuestro tesoro, allí estará también vuestro corazón.'},{ref:'Proverbios 8:21',text:'Para que haga heredar yo verdades, y llenar sus tesoros.'}], comment:{author:'Juan Calvino · Mt 6:21',text:'El corazón sigue al tesoro. Si tu tesoro está en la tierra, tu corazón se hace terrenal; si está en el cielo, tu corazón se eleva. La caridad es la única inversión eterna: lo que damos, lo guardamos.'} },
-  { id:'m29', x:290, y:820, cat:'iglesia', title:'No juzguéis · la viga y la paja', ref:'Mateo 7:1-5', mtRef:'7:1', verses:[{ref:'Mateo 7:1-2',text:'No juzguéis, para que no seáis juzgados. Porque con el juicio con que juzgáis, seréis juzgados, y con la medida con que medís, os será medido.'},{ref:'Romanos 2:1',text:'Por lo cual eres inexcusable, oh hombre, quienquiera que seas tú que juzgas; pues en lo que juzgas a otro, te condenas a ti mismo.'}], comment:{author:'Agustín de Hipona · Mt 7:1',text:'Cristo no prohíbe juzgar con discernimiento (cf. Mt 7:6, 15), sino juzgar con hipocresía. El que tiene una viga en su ojo no puede ver la paja en el del hermano. Sánate primero; luego ayuda al otro.'} },
-  { id:'m30', x:500, y:820, cat:'pacto', title:'Buscad primeramente el Reino', ref:'Mateo 6:33', mtRef:'6:33', verses:[{ref:'Mateo 6:33',text:'Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.'},{ref:'Proverbios 3:9-10',text:'Honra a Jehová con tus bienes, y con las primicias de todos tus frutos; y serán llenos tus graneros con abundancia.'}], comment:{author:'Crisóstomo · Mt 6:33',text:'El orden del Reino invierte el nuestro. Buscamos primero el pan; Cristo nos dice: buscad el Reino y el pan vendrá añadido. Dios no niega lo necesario a los que le buscan primero. La jerarquía libera de la ansiedad.'} },
-  { id:'m31', x:1000, y:620, cat:'cristo', title:'Reino de los cielos', ref:'Mateo 4:17 · 13:11', mtRef:'4:17', verses:[{ref:'Mateo 4:17',text:'Arrepentíos, porque el reino de los cielos se ha acercado.'},{ref:'Mateo 6:10',text:'Venga tu reino. Hágase tu voluntad, como en el cielo, así también en la tierra.'},{ref:'Daniel 2:44',text:'Y el Dios del cielo levantará un reino que no será jamás destruido.'}], comment:{author:'D.A. Carson · Mt 4:17',text:'El Reino es el tema central de Mateo (32 menciones). No es solo escatológico, sino ya presente en Cristo. La basileia es el reinado soberano de Dios manifestado en persona, palabras y obras de Jesús.'} },
-  { id:'m32', x:1210, y:620, cat:'cristo', title:'Hijo del Hombre', ref:'Mateo 8:20 · 16:13', mtRef:'8:20', verses:[{ref:'Mateo 8:20',text:'Jesús le dijo: Las zorras tienen guaridas, y las aves del cielo nidos; mas el Hijo del Hombre no tiene dónde recostar su cabeza.'},{ref:'Daniel 7:13-14',text:'Y he aquí con las nubes del cielo venía uno como un hijo de hombre.'}], comment:{author:'Jerónimo · Mt 8:20',text:'El título favorito de Cristo para sí mismo. Combina humildad (hijo de hombre = ser humano) y gloria (Daniel 7). Jesús evita "Mesías" con sus connotaciones políticas y se define desde la profecía de Daniel.'} },
-  { id:'m33', x:1420, y:620, cat:'cristo', title:'Mesías · Ungido', ref:'Mateo 16:16', mtRef:'16:16', verses:[{ref:'Mateo 16:16',text:'Respondiendo Simón, dijo: Tú eres el Cristo, el Hijo del Dios viviente.'},{ref:'Salmo 2:2',text:'El rey que pusieron Jehová y su Ungido.'},{ref:'Mateo 1:1',text:'Libro de la genealogía de Jesucristo, hijo de David, hijo de Abraham.'}], comment:{author:'Craig Keener · Mt 16:16',text:'La confesión de Pedro es centro del Evangelio. "Cristo" = Mesías, el Ungido prometido. Pero Jesús redefine el mesianismo: no conquistador político, sino Siervo sufriente que irá a la cruz (16:21).'} },
-  { id:'m34', x:1000, y:720, cat:'cristo', title:'Autoridad de perdonar pecados', ref:'Mateo 9:1-8', mtRef:'9:6', verses:[{ref:'Mateo 9:6',text:'Pues para que sepáis que el Hijo del Hombre tiene potestad en la tierra para perdonar pecados —dice entonces al paralítico—: Levántate, toma tu cama, y vete a tu casa.'},{ref:'Isaías 43:25',text:'Yo, yo soy el que borro tus rebeliones por amor de mí mismo.'}], comment:{author:'Hilario de Poitiers · Mt 9:6',text:'Solo Dios puede perdonar pecados. Jesús perdona como Dios, no en nombre de Dios. La sanidad del paralítico es signo visible del perdón invisible. Cristo prueba lo invisible con lo visible.'} },
-  { id:'m35', x:1210, y:720, cat:'cristo', title:'Señor del día de reposo', ref:'Mateo 12:1-8', mtRef:'12:8', verses:[{ref:'Mateo 12:8',text:'Porque el Hijo del Hombre es Señor del día de reposo.'},{ref:'Génesis 2:3',text:'Y bendijo Dios el día séptimo, y lo santificó, porque en él reposó de toda la obra que había hecho en la creación.'}], comment:{author:'Crisóstomo · Mt 12:8',text:'Cristo reclama autoridad sobre el día más sagrado de Israel. El sábado fue hecho para el hombre, no el hombre para el sábado. Cristo es Señor de la Ley misma, porque él es el Dios que dio la Ley.'} },
-  { id:'m36', x:1420, y:720, cat:'cristo', title:'Cristo greater que el templo', ref:'Mateo 12:6', mtRef:'12:6', verses:[{ref:'Mateo 12:6',text:'Pues os digo que uno mayor que el templo está aquí.'},{ref:'Ageo 2:9',text:'La gloria postrera de esta casa será mayor que la primera.'}], comment:{author:'Matthew Henry · Mt 12:6',text:'El templo era el lugar de la presencia de Dios. Cristo es la verdadera presencia, mayor que el edificio. Si los sacerdotes servían en el templo en sábado sin culpa, ¡cuánto más los discípulos del Señor del templo!'} },
-  { id:'m37', x:1000, y:820, cat:'cristo', title:'Cumplimiento de la profecía', ref:'Mateo 11:2-6', mtRef:'11:5', verses:[{ref:'Mateo 11:5',text:'Los ciegos ven, y los cojos andan; los leprosos son limpiados, y los sordos oyen; los muertos son resucitados, y a los pobres es anunciado el evangelio.'},{ref:'Isaías 35:5-6',text:'Entonces los ojos de los ciegos serán abiertos, y los oídos de los sordos se abrirán. Entonces el cojo saltará como un ciervo, y cantará la lengua del mudo.'}], comment:{author:'Agustín de Hipona · Mt 11:5',text:'A Juan en la cárcel, Jesús responde con Isaías 35. Las señales del Mesías son las profetizadas. Cristo no se proclama a sí mismo con palabras; deja que las obras hablen. El AT se cumple visiblemente.'} },
-  { id:'m38', x:1210, y:820, cat:'cristo', title:'Yugo suave', ref:'Mateo 11:28-30', mtRef:'11:29', verses:[{ref:'Mateo 11:29-30',text:'Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestra alma; porque mi yugo es fácil, y ligera mi carga.'},{ref:'Jeremías 6:16',text:'Paraos en los caminos, y mirad, y preguntad por las sendas antiguas, cuál sea el buen camino, y andad por él, y hallaréis descanso para vuestra alma.'}], comment:{author:'Crisóstomo · Mt 11:29',text:'El yugo de Cristo es suave porque él mismo lo lleva con nosotros. No es ausencia de carga, sino carga compartida. La humildad es el aprendizaje: no ideas nuevas, sino un corazón nuevo.'} },
-  { id:'m39', x:1420, y:820, cat:'pacto', title:'Nuevo pacto en mi sangre', ref:'Mateo 26:26-28', mtRef:'26:28', verses:[{ref:'Mateo 26:28',text:'Porque esto es mi sangre del nuevo pacto, que por muchos es derramada para remisión de los pecados.'},{ref:'Jeremías 31:31',text:'He aquí que vienen días, dice Jehová, en los cuales haré nuevo pacto con la casa de Israel y con la casa de Judá.'},{ref:'Éxodo 24:8',text:'Entonces Moisés tomó la sangre, y roció sobre el pueblo, y dijo: He aquí la sangre del pacto que Jehová ha hecho con vosotros.'}], comment:{author:'Juan Calvino · Mt 26:28',text:'La última cena instituye el nuevo pacto prometido por Jeremías. La sangre de Cristo sustituye a la de los animales. El pacto es "para remisión de pecados": no mejora moral, sino expiación. La Iglesia celebra este memorial.'} },
-  { id:'m40', x:1920, y:620, cat:'iglesia', title:'Parábola del sembrador', ref:'Mateo 13:1-23', mtRef:'13:23', verses:[{ref:'Mateo 13:23',text:'Mas el que fue sembrado en buena tierra, éste es el que oye y entiende la palabra, y da fruto; y produce uno a ciento, y otro a sesenta, y otro a treinta.'},{ref:'Isaías 55:10-11',text:'Porque como desciende de los cielos la lluvia y la nieve, y no vuelve allá, sino que riega la tierra... así será mi palabra que sale de mi boca.'}], comment:{author:'Agustín de Hipona · Mt 13:23',text:'La Palabra es única, pero los corazones son cuatro. La diferencia no está en la semilla, sino en el suelo. La buena tierra no es mérito, sino corazón preparado por la gracia. El fruto varía: treinta, sesenta, ciento.'} },
+  { id:'m28', x:80, y:820, cat:'pacto', title:'Tesoros en el cielo', ref:'Mateo 6:19-21', mtRef:'6:20', verses:[{ref:'Mateo 6:20-21',text:'sino haceos tesoros en el cielo, donde ni la polilla ni el orín corrompen, y donde ladrones no minan ni hurtan. Porque donde esté vuestro tesoro, allí estará también vuestro corazón.'},{ref:'Proverbios 8:21',text:'Para hacer que los que me aman tengan su heredad,<br> Y que yo llene sus tesoros.'}], comment:{author:'Juan Calvino · Mt 6:21',text:'El corazón sigue al tesoro. Si tu tesoro está en la tierra, tu corazón se hace terrenal; si está en el cielo, tu corazón se eleva. La caridad es la única inversión eterna: lo que damos, lo guardamos.'} },
+  { id:'m29', x:290, y:820, cat:'iglesia', title:'No juzguéis · la viga y la paja', ref:'Mateo 7:1-5', mtRef:'7:1', verses:[{ref:'Mateo 7:1-2',text:'No juzguéis, para que no seáis juzgados. Porque con el juicio con que juzgáis, seréis juzgados, y con la medida con que medís, os será medido.'},{ref:'Romanos 2:1',text:'Por lo cual eres inexcusable, oh hombre, quienquiera que seas tú que juzgas; pues en lo que juzgas a otro, te condenas a ti mismo; porque tú que juzgas haces lo mismo.'}], comment:{author:'Agustín de Hipona · Mt 7:1',text:'Cristo no prohíbe juzgar con discernimiento (cf. Mt 7:6, 15), sino juzgar con hipocresía. El que tiene una viga en su ojo no puede ver la paja en el del hermano. Sánate primero; luego ayuda al otro.'} },
+  { id:'m30', x:500, y:820, cat:'pacto', title:'Buscad primeramente el Reino', ref:'Mateo 6:33', mtRef:'6:33', verses:[{ref:'Mateo 6:33',text:'Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.'},{ref:'Proverbios 3:9-10',text:'Honra a Jehová con tus bienes,<br> Y con las primicias de todos tus frutos; Y serán llenos tus graneros con abundancia,<br> Y tus lagares rebosarán de mosto.'}], comment:{author:'Crisóstomo · Mt 6:33',text:'El orden del Reino invierte el nuestro. Buscamos primero el pan; Cristo nos dice: buscad el Reino y el pan vendrá añadido. Dios no niega lo necesario a los que le buscan primero. La jerarquía libera de la ansiedad.'} },
+  { id:'m31', x:1000, y:620, cat:'cristo', title:'Reino de los cielos', ref:'Mateo 4:17 · 13:11', mtRef:'4:17', verses:[{ref:'Mateo 4:17',text:'Desde entonces comenzó Jesús a predicar, y a decir: Arrepentíos, porque el reino de los cielos se ha acercado.'},{ref:'Mateo 6:10',text:'Venga tu reino. Hágase tu voluntad, como en el cielo, así también en la tierra.'},{ref:'Daniel 2:44',text:'Y en los días de estos reyes el Dios del cielo levantará un reino que no será jamás destruido, ni será el reino dejado a otro pueblo; desmenuzará y consumirá a todos estos reinos, pero él permanecerá para siempre,'}], comment:{author:'D.A. Carson · Mt 4:17',text:'El Reino es el tema central de Mateo (32 menciones). No es solo escatológico, sino ya presente en Cristo. La basileia es el reinado soberano de Dios manifestado en persona, palabras y obras de Jesús.'} },
+  { id:'m32', x:1210, y:620, cat:'cristo', title:'Hijo del Hombre', ref:'Mateo 8:20 · 16:13', mtRef:'8:20', verses:[{ref:'Mateo 8:20',text:'Jesús le dijo: Las zorras tienen guaridas, y las aves del cielo nidos; mas el Hijo del Hombre no tiene dónde recostar su cabeza.'},{ref:'Daniel 7:13-14',text:'Miraba yo en la visión de la noche, y he aquí con las nubes del cielo venía uno como un hijo de hombre, que vino hasta el Anciano de días, y le hicieron acercarse delante de él. Y le fue dado dominio, gloria y reino, para que todos los pueblos, naciones y lenguas le sirvieran; su dominio es dominio eterno, que nunca pasará, y su reino uno que no será destruido.'}], comment:{author:'Jerónimo · Mt 8:20',text:'El título favorito de Cristo para sí mismo. Combina humildad (hijo de hombre = ser humano) y gloria (Daniel 7). Jesús evita "Mesías" con sus connotaciones políticas y se define desde la profecía de Daniel.'} },
+  { id:'m33', x:1420, y:620, cat:'cristo', title:'Mesías · Ungido', ref:'Mateo 16:16', mtRef:'16:16', verses:[{ref:'Mateo 16:16',text:'Respondiendo Simón Pedro, dijo: Tú eres el Cristo, el Hijo del Dios viviente.'},{ref:'Salmo 2:2',text:'Se levantarán los reyes de la tierra,<br> Y príncipes consultarán unidos<br> Contra Jehová y contra su ungido, diciendo:'},{ref:'Mateo 1:1',text:'Libro de la genealogía de Jesucristo, hijo de David, hijo de Abraham.'}], comment:{author:'Craig Keener · Mt 16:16',text:'La confesión de Pedro es centro del Evangelio. "Cristo" = Mesías, el Ungido prometido. Pero Jesús redefine el mesianismo: no conquistador político, sino Siervo sufriente que irá a la cruz (16:21).'} },
+  { id:'m34', x:1000, y:720, cat:'cristo', title:'Autoridad de perdonar pecados', ref:'Mateo 9:1-8', mtRef:'9:6', verses:[{ref:'Mateo 9:6',text:'Pues para que sepáis que el Hijo del Hombre tiene potestad en la tierra para perdonar pecados (dice entonces al paralítico): Levántate, toma tu cama, y vete a tu casa.'},{ref:'Isaías 43:25',text:'Yo, yo soy el que borro tus rebeliones por amor de mí mismo, y no me acordaré de tus pecados.'}], comment:{author:'Hilario de Poitiers · Mt 9:6',text:'Solo Dios puede perdonar pecados. Jesús perdona como Dios, no en nombre de Dios. La sanidad del paralítico es signo visible del perdón invisible. Cristo prueba lo invisible con lo visible.'} },
+  { id:'m35', x:1210, y:720, cat:'cristo', title:'Señor del día de reposo', ref:'Mateo 12:1-8', mtRef:'12:8', verses:[{ref:'Mateo 12:8',text:'porque el Hijo del Hombre es Señor del día de reposo.'},{ref:'Génesis 2:3',text:'Y bendijo Dios al día séptimo, y lo santificó, porque en él reposó de toda la obra que había hecho en la creación.'}], comment:{author:'Crisóstomo · Mt 12:8',text:'Cristo reclama autoridad sobre el día más sagrado de Israel. El sábado fue hecho para el hombre, no el hombre para el sábado. Cristo es Señor de la Ley misma, porque él es el Dios que dio la Ley.'} },
+  { id:'m36', x:1420, y:720, cat:'cristo', title:'Cristo greater que el templo', ref:'Mateo 12:6', mtRef:'12:6', verses:[{ref:'Mateo 12:6',text:'Pues os digo que uno mayor que el templo está aquí.'},{ref:'Ageo 2:9',text:'La gloria postrera de esta casa será mayor que la primera, ha dicho Jehová de los ejércitos; y daré paz en este lugar, dice Jehová de los ejércitos.'}], comment:{author:'Matthew Henry · Mt 12:6',text:'El templo era el lugar de la presencia de Dios. Cristo es la verdadera presencia, mayor que el edificio. Si los sacerdotes servían en el templo en sábado sin culpa, ¡cuánto más los discípulos del Señor del templo!'} },
+  { id:'m37', x:1000, y:820, cat:'cristo', title:'Cumplimiento de la profecía', ref:'Mateo 11:2-6', mtRef:'11:5', verses:[{ref:'Mateo 11:5',text:'Los ciegos ven, los cojos andan, los leprosos son limpiados, los sordos oyen, los muertos son resucitados, y a los pobres es anunciado el evangelio;'},{ref:'Isaías 35:5-6',text:'Entonces los ojos de los ciegos serán abiertos, y los oídos de los sordos se abrirán. Entonces el cojo saltará como un ciervo, y cantará la lengua del mudo; porque aguas serán cavadas en el desierto, y torrentes en la soledad.'}], comment:{author:'Agustín de Hipona · Mt 11:5',text:'A Juan en la cárcel, Jesús responde con Isaías 35. Las señales del Mesías son las profetizadas. Cristo no se proclama a sí mismo con palabras; deja que las obras hablen. El AT se cumple visiblemente.'} },
+  { id:'m38', x:1210, y:820, cat:'cristo', title:'Yugo suave', ref:'Mateo 11:28-30', mtRef:'11:29', verses:[{ref:'Mateo 11:29-30',text:'Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas; porque mi yugo es fácil, y ligera mi carga.'},{ref:'Jeremías 6:16',text:'Así dijo Jehová: Paraos en los caminos, y mirad, y preguntad por las sendas antiguas, cuál sea el buen camino, y andad por él, y hallaréis descanso para vuestra alma. Mas dijeron: No andaremos.'}], comment:{author:'Crisóstomo · Mt 11:29',text:'El yugo de Cristo es suave porque él mismo lo lleva con nosotros. No es ausencia de carga, sino carga compartida. La humildad es el aprendizaje: no ideas nuevas, sino un corazón nuevo.'} },
+  { id:'m39', x:1420, y:820, cat:'pacto', title:'Nuevo pacto en mi sangre', ref:'Mateo 26:26-28', mtRef:'26:28', verses:[{ref:'Mateo 26:28',text:'porque esto es mi sangre del nuevo pacto, que por muchos es derramada para remisión de los pecados.'},{ref:'Jeremías 31:31',text:'He aquí que vienen días, dice Jehová, en los cuales haré nuevo pacto con la casa de Israel y con la casa de Judá.'},{ref:'Éxodo 24:8',text:'Entonces Moisés tomó la sangre y roció sobre el pueblo, y dijo: He aquí la sangre del pacto que Jehová ha hecho con vosotros sobre todas estas cosas.'}], comment:{author:'Juan Calvino · Mt 26:28',text:'La última cena instituye el nuevo pacto prometido por Jeremías. La sangre de Cristo sustituye a la de los animales. El pacto es "para remisión de pecados": no mejora moral, sino expiación. La Iglesia celebra este memorial.'} },
+  { id:'m40', x:1920, y:620, cat:'iglesia', title:'Parábola del sembrador', ref:'Mateo 13:1-23', mtRef:'13:23', verses:[{ref:'Mateo 13:23',text:'Mas el que fue sembrado en buena tierra, éste es el que oye y entiende la palabra, y da fruto; y produce a ciento, a sesenta, y a treinta por uno.'},{ref:'Isaías 55:10-11',text:'Porque como desciende de los cielos la lluvia y la nieve, y no vuelve allá, sino que riega la tierra, y la hace germinar y producir, y da semilla al que siembra, y pan al que come, así será mi palabra que sale de mi boca; no volverá a mí vacía, sino que hará lo que yo quiero, y será prosperada en aquello para que la envié.'}], comment:{author:'Agustín de Hipona · Mt 13:23',text:'La Palabra es única, pero los corazones son cuatro. La diferencia no está en la semilla, sino en el suelo. La buena tierra no es mérito, sino corazón preparado por la gracia. El fruto varía: treinta, sesenta, ciento.'} },
   { id:'m41', x:2130, y:620, cat:'pacto', title:'Trigo y cizaña', ref:'Mateo 13:24-30, 36-43', mtRef:'13:30', verses:[{ref:'Mateo 13:30',text:'Dejad crecer juntamente lo uno y lo otro hasta la siega; y al tiempo de la siega yo diré a los segadores: Recoged primero la cizaña, y atadla en manojos para quemarla; pero recoged el trigo en mi granero.'},{ref:'Malaquías 3:18',text:'Entonces os volveréis, y discerniréis la diferencia entre el justo y el malo, entre el que sirve a Dios y el que no le sirve.'}], comment:{author:'Jerónimo · Mt 13:30',text:'El Reino no purga inmediatamente el mal. Convive con la cizaña hasta la siega. Cristo prohíbe el celo inquisitorial: arrancar la cizaña es dañar el trigo. El juicio final separará; la Iglesia es campo mixto.'} },
-  { id:'m42', x:2340, y:620, cat:'pacto', title:'Grano de mostaza', ref:'Mateo 13:31-32', mtRef:'13:32', verses:[{ref:'Mateo 13:32',text:'El cual a la verdad es la más pequeña de todas las semillas; pero cuando ha crecido, es la mayor de las hortalizas, y se hace árbol, de tal manera que vienen las aves del cielo y hacen nidos en sus ramas.'},{ref:'Ezequiel 17:23',text:'En el monte alto de Israel lo plantaré, y echará ramas, y dará fruto, y se hará magnífico cedro; y habitarán debajo de él todas las aves de toda especie.'}], comment:{author:'Crisóstomo · Mt 13:32',text:'El Reino comienza insignificante: una semilla, doce pescadores, una cruz. Crecerá hasta cobijar a las naciones. Las aves (gentiles) anidarán en sus ramas. La pequeñez es signo de grandeza futura.'} },
-  { id:'m43', x:1920, y:720, cat:'pacto', title:'Levadura', ref:'Mateo 13:33', mtRef:'13:33', verses:[{ref:'Mateo 13:33',text:'Otra parábola les dijo: El reino de los cielos es semejante a la levadura que tomó una mujer, y escondió en tres medidas de harina, hasta que todo leudó.'},{ref:'1 Corintios 5:6-7',text:'¿No sabéis que un poco de levadura leuda toda la masa?'}], comment:{author:'Matthew Henry · Mt 13:33',text:'La levadura obra oculta pero transformadora. El Reino no se impone por fuerza, sino que penetra. Tres medidas: mucha harina (cf. Gn 18:6). La Iglesia transforma el mundo desde dentro, no desde fuera.'} },
-  { id:'m44', x:2130, y:720, cat:'iglesia', title:'Tesoro escondido', ref:'Mateo 13:44', mtRef:'13:44', verses:[{ref:'Mateo 13:44',text:'Además, el reino de los cielos es semejante a un tesoro escondido en un campo, el cual un hombre halla, y luego esconde por gozo del mismo; va y vende todo lo que tiene, y compra aquel campo.'},{ref:'Proverbios 2:4',text:'Si como a la plata la buscares, y la escudriñares como a tesoros.'}], comment:{author:'Juan Calvino · Mt 13:44',text:'El Reino vale más que todo lo que se posee. No es mérito encontrarlo, sino gracia. Pero una vez hallado, exige renuncia gozosa. La fe no es cálculo: el que ve el tesoro vende todo sin tristeza.'} },
-  { id:'m45', x:2340, y:720, cat:'iglesia', title:'Perla de gran precio', ref:'Mateo 13:45-46', mtRef:'13:46', verses:[{ref:'Mateo 13:46',text:'Y habiendo hallado una perla preciosa, fue y vendió todo lo que tenía, y la compró.'},{ref:'Job 28:18',text:'No se mencionará el coral ni el cristal; porque la sabiduría es mejor que las piedras preciosas.'}], comment:{author:'Agustín de Hipona · Mt 13:46',text:'La perla es Cristo, o el Reino, o la fe. Una sola cosa necesaria. El mercader la encuentra buscándola, como el tesoro por casualidad: ambas son formas de gracia. Vendlo todo = la conversión entera.'} },
-  { id:'m46', x:1920, y:820, cat:'esperanza', title:'Red echada en el mar', ref:'Mateo 13:47-50', mtRef:'13:49', verses:[{ref:'Mateo 13:49',text:'Así será en el fin del siglo: saldrán los ángeles, y apartarán a los malos de entre los justos.'},{ref:'Mateo 25:32',text:'Y serán reunidas delante de él todas las naciones; y apartará los unos de los otros, como aparta el pastor las ovejas de los cabritos.'}], comment:{author:'R.T. France · Mt 13:49',text:'La red recoge de todo; el juicio separa al final. La Iglesia visible contiene peces buenos y malos. No nos toca a nosotros separar ahora, sino predicar. La separación es escatológica, obra de ángeles, no de hombres.'} },
-  { id:'m47', x:2130, y:820, cat:'pacto', title:'Parábola de los labradores', ref:'Mateo 21:33-46', mtRef:'21:43', verses:[{ref:'Mateo 21:43',text:'Por tanto os digo, que el reino de Dios será quitado de vosotros, y será dado a gente que produzca los frutos de él.'},{ref:'Isaías 5:1-7',text:'Ahora cantaré por mi amado el cantar de mi amado a su viña.'}], comment:{author:'D.A. Carson · Mt 21:43',text:'La viña es Israel (Isaías 5). Los labradores son los líderes. Los siervos son los profetas. El Hijo es Cristo. La piedra rechazada se vuelve cabeza del ángulo. El Reino pasa a los gentiles productores de fruto.'} },
-  { id:'m48', x:2340, y:820, cat:'pacto', title:'Bodas del hijo del rey', ref:'Mateo 22:1-14', mtRef:'22:2', verses:[{ref:'Mateo 22:2',text:'El reino de los cielos es semejante a un rey que hizo fiesta de bodas a su hijo.'},{ref:'Isaías 25:6-9',text:'Jehová de los ejércitos hará a todos los pueblos en este monte banquete de manjares suculentos... y tragará a la muerte para siempre.'}], comment:{author:'Crisóstomo · Mt 22:2',text:'Las bodas del Cordero reúnen a todos: primero los invitados (Israel) que rehusaron; luego los de los caminos (gentiles). Pero no basta entrar: hace falta el vestido de boda (justicia de Cristo). Muchos llamados, pocos escogidos.'} },
-  { id:'m49', x:80, y:1160, cat:'iglesia', title:'Gran Comisión', ref:'Mateo 28:16-20', mtRef:'28:19', verses:[{ref:'Mateo 28:19-20',text:'Por tanto, id, y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo; enseñándoles que guarden todas las cosas que os he mandado; y he aquí yo estoy con vosotros todos los días, hasta el fin del mundo. Amén.'},{ref:'Daniel 7:14',text:'Y se le dio dominio, gloria y reino, para que todos los pueblos, naciones y lenguas le sirvieran.'}], comment:{author:'Juan Calvino · Mt 28:19',text:'Cristo envía a todas las naciones, cumpliendo Daniel 7. El bautismo trinitario marca la entrada al Reino. La enseñanza es continua: no solo convertir, sino discipular. La presencia de Cristo garantiza la misión hasta el fin.'} },
-  { id:'m50', x:290, y:1160, cat:'iglesia', title:'Comisión de los Doce', ref:'Mateo 10:1-15', mtRef:'10:7', verses:[{ref:'Mateo 10:7-8',text:'Y yendo, predicad, diciendo: El reino de los cielos se ha acercado. Sanad enfermos, limpiad leprosos, resucitad muertos, echad fuera demonios; de gracia recibisteis, dad de gracia.'},{ref:'Números 11:25',text:'Y descendió Jehová en la nube, y le habló; y tomó del espíritu que estaba en él, y lo puso en los setenta varones ancianos.'}], comment:{author:'Hilario de Poitiers · Mt 10:7',text:'Los Doce reciben autoridad para continuar el ministerio de Cristo. Predican el mismo mensaje: Reino cercano. Las señales confirman la Palabra. La gratuidad es ley: nada se cobró, nada se debe cobrar.'} },
-  { id:'m51', x:500, y:1160, cat:'iglesia', title:'Misión de los Setenta', ref:'Mateo 9:35-38', mtRef:'9:37', verses:[{ref:'Mateo 9:37-38',text:'Entonces dijo a sus discípulos: A la verdad la mies es mucha, mas los obreros pocos. Rogad, pues, al Señor de la mies, que envíe obreros a su mies.'},{ref:'Lucas 10:2',text:'La mies es mucha, mas los obreros pocos; rogad, pues, al Señor de la mies que envíe obreros a su mies.'}], comment:{author:'Matthew Henry · Mt 9:37',text:'La mies es abundante; los obreros escasos. La solución no es estratégica, sino de oración. Pedir al Señor de la mies que envíe. La vocación nace de la intercesión. La urgencia espiritual precede al método.'} },
-  { id:'m52', x:80, y:1260, cat:'cristo', title:'Sanidad del leproso', ref:'Mateo 8:1-4', mtRef:'8:3', verses:[{ref:'Mateo 8:3',text:'Jesús extendió la mano y le tocó, diciendo: Quiero; sé limpio. Y al instante su lepra desapareció.'},{ref:'Levítico 14:1-32',text:'Esta es la ley de la plaga de la lepra...'}], comment:{author:'Jerónimo · Mt 8:3',text:'Jesús toca al intocable. La lepra era exclusión total: religiosa, social, familiar. Cristo no solo cura; restaura. El toque impuro no contamina al Santo; el Santo purifica lo impuro. Cumple la Ley enviando al sacerdote.'} },
-  { id:'m53', x:290, y:1260, cat:'cristo', title:'Siervo del centurión', ref:'Mateo 8:5-13', mtRef:'8:10', verses:[{ref:'Mateo 8:10-11',text:'De cierto os digo, que no he hallado tanta fe como ésta en Israel. Y os digo que vendrán muchos del oriente y del occidente, y se sentarán con Abraham e Isaac y Jacob en el reino de los cielos.'},{ref:'Isaías 49:12',text:'He aquí éstos vendrán de lejos; y he aquí éstos del norte y del occidente, y éstos de la tierra de Sinim.'}], comment:{author:'Crisóstomo · Mt 8:10',text:'Un gentil romano enseña a Israel qué es fe. Cristo encuentra más fe en el centurión que en todo Israel. Las naciones entrarán al banquete de Abraham. La gracia no conoce fronteras étnicas.'} },
-  { id:'m54', x:500, y:1260, cat:'cristo', title:'Calma la tempestad', ref:'Mateo 8:23-27', mtRef:'8:27', verses:[{ref:'Mateo 8:27',text:'Y los hombres se maravillaron, diciendo: ¿Qué hombre es éste, que aun los vientos y el mar le obedecen?'},{ref:'Salmo 89:9',text:'Tú tienes dominio sobre la bravura del mar; cuando se levantan sus ondas, tú las sosegas.'},{ref:'Salmo 107:29',text:'El reduce la tempestad a sosiego, y sus ondas se apaciguan.'}], comment:{author:'Agustín de Hipona · Mt 8:27',text:'Los salmos atribuyen a Dios el calmar el mar. Cristo lo hace con una palabra. Los discípulos preguntan: ¿qué hombre es este? La respuesta es teológica: este hombre es Dios. La creación reconoce a su Creador.'} },
-  { id:'m55', x:80, y:1360, cat:'cristo', title:'Libera a los endemoniados', ref:'Mateo 8:28-34', mtRef:'8:29', verses:[{ref:'Mateo 8:29',text:'Y clamaron diciendo: ¿Qué tenemos que ver contigo, Jesús, Hijo de Dios? ¿Has venido aquí para atormentarnos antes de tiempo?'},{ref:'Marcos 5:7',text:'Y clamando a gran voz, dijo: ¿Qué tengo que ver contigo, Jesús, Hijo del Dios Altísimo?'}], comment:{author:'Hilario de Poitiers · Mt 8:29',text:'Los demonios confiesan lo que los hombres tardan en reconocer: Jesús es Hijo de Dios. "Antes de tiempo" indica que hay un día de juicio señalado. Cristo ya tiene autoridad sobre los poderes oscuros.'} },
-  { id:'m56', x:290, y:1360, cat:'cristo', title:'Resurrección de la hija de Jairo', ref:'Mateo 9:18-26', mtRef:'9:25', verses:[{ref:'Mateo 9:25',text:'Pero cuando la gente había sido echada fuera, entró, y tomó de la mano a la niña, y ella se levantó.'},{ref:'1 Reyes 17:21-22',text:'Y se tendió sobre el niño tres veces, y clamó a Jehová... y Jehová oyó la voz de Elías.'}], comment:{author:'Matthew Henry · Mt 9:25',text:'Cristo toma la mano impura (cadáver) y da vida. Como Elías y Eliseo, pero con autoridad propia, no en oración a Dios. La muerte no puede resistir su voz. Es primicia de la resurrección final.'} },
-  { id:'m57', x:500, y:1360, cat:'iglesia', title:'Multiplicación de panes', ref:'Mateo 14:13-21', mtRef:'14:19', verses:[{ref:'Mateo 14:19',text:'Y tomando los cinco panes y los dos peces, y mirando al cielo, bendijo, y partió y dio los panes a los discípulos, y los discípulos a la multitud.'},{ref:'2 Reyes 4:42-44',text:'Y él dijo: Da a la gente para que coma. Porque así ha dicho Jehová: Comerán, y sobrará.'}], comment:{author:'Crisóstomo · Mt 14:19',text:'Cinco panes, cinco mil alimentados. Cristo repite el milagro de Eliseo, pero mayor. La abundancia mesiánica (Sal 23 mesa preparada). Los discípulos son mediadores: reciben de Cristo, dan al pueblo.'} },
-  { id:'m58', x:1000, y:1160, cat:'cristo', title:'Roca · Confesión de Pedro', ref:'Mateo 16:13-20', mtRef:'16:18', verses:[{ref:'Mateo 16:18',text:'Y yo también te digo, que tú eres Pedro, y sobre esta roca edificaré mi iglesia; y las puertas del Hades no prevalecerán contra ella.'},{ref:'Salmo 118:22',text:'La piedra que desecharon los edificadores ha venido a ser cabeza del ángulo.'}], comment:{author:'Agustín de Hipona · Mt 16:18',text:'La confesión de Pedro es la roca: "Tú eres el Cristo". Sobre esta fe, Cristo edifica. Pedro es el primer confesor, no el fundamento único. Las puertas del Hades = poder de la muerte, que no podrá detener a la Iglesia.'} },
-  { id:'m59', x:1210, y:1160, cat:'iglesia', title:'Llaves del Reino · Atar y desatar', ref:'Mateo 16:19', mtRef:'16:19', verses:[{ref:'Mateo 16:19',text:'Y a ti te daré las llaves del reino de los cielos; y todo lo que ates en la tierra será atado en los cielos; y todo lo que desates en la tierra será desatado en los cielos.'},{ref:'Isaías 22:22',text:'Y pondré la llave de la casa de David sobre su hombro; y abrirá, y nadie cerrará; cerrará, y nadie abrirá.'}], comment:{author:'Juan Calvino · Mt 16:19',text:'Las llaves son el ministerio de la Palabra: predicar el Evangelio, retener o remitir pecados. No es poder arbitrario, sino declaración del juicio de Dios. La Iglesia no crea verdad; la reconoce y la administra.'} },
-  { id:'m60', x:1420, y:1160, cat:'cristo', title:'Primera predicción de la pasión', ref:'Mateo 16:21-23', mtRef:'16:21', verses:[{ref:'Mateo 16:21',text:'Desde entonces comenzó Jesús a declarar a sus discípulos que le era necesario ir a Jerusalén y padecer mucho de los ancianos, de los principales sacerdotes y de los escribas; y ser muerto, y resucitar al tercer día.'},{ref:'Salmo 22:1',text:'Dios mío, Dios mío, ¿por qué me has desamparado?'}], comment:{author:'Crisóstomo · Mt 16:21',text:'A partir de la confesión de Pedro, Jesús abre el libro de su pasión. Necesidad: el Mesías debe padecer. Pedro es Pedro según la carne: escandalizado. Satanás = tropiezo. La cruz antes que la corona.'} },
+  { id:'m42', x:2340, y:620, cat:'pacto', title:'Grano de mostaza', ref:'Mateo 13:31-32', mtRef:'13:32', verses:[{ref:'Mateo 13:32',text:'el cual a la verdad es la más pequeña de todas las semillas; pero cuando ha crecido, es la mayor de las hortalizas, y se hace árbol, de tal manera que vienen las aves del cielo y hacen nidos en sus ramas.'},{ref:'Ezequiel 17:23',text:'En el monte alto de Israel lo plantaré, y alzará ramas, y dará fruto, y se hará magnífico cedro; y habitarán debajo de él todas las aves de toda especie; a la sombra de sus ramas habitarán.'}], comment:{author:'Crisóstomo · Mt 13:32',text:'El Reino comienza insignificante: una semilla, doce pescadores, una cruz. Crecerá hasta cobijar a las naciones. Las aves (gentiles) anidarán en sus ramas. La pequeñez es signo de grandeza futura.'} },
+  { id:'m43', x:1920, y:720, cat:'pacto', title:'Levadura', ref:'Mateo 13:33', mtRef:'13:33', verses:[{ref:'Mateo 13:33',text:'Otra parábola les dijo: El reino de los cielos es semejante a la levadura que tomó una mujer, y escondió en tres medidas de harina, hasta que todo fue leudado.'},{ref:'1 Corintios 5:6-7',text:'No es buena vuestra jactancia. ¿No sabéis que un poco de levadura leuda toda la masa? Limpiaos, pues, de la vieja levadura, para que seáis nueva masa, sin levadura como sois; porque nuestra pascua, que es Cristo, ya fue sacrificada por nosotros.'}], comment:{author:'Matthew Henry · Mt 13:33',text:'La levadura obra oculta pero transformadora. El Reino no se impone por fuerza, sino que penetra. Tres medidas: mucha harina (cf. Gn 18:6). La Iglesia transforma el mundo desde dentro, no desde fuera.'} },
+  { id:'m44', x:2130, y:720, cat:'iglesia', title:'Tesoro escondido', ref:'Mateo 13:44', mtRef:'13:44', verses:[{ref:'Mateo 13:44',text:'Además, el reino de los cielos es semejante a un tesoro escondido en un campo, el cual un hombre halla, y lo esconde de nuevo; y gozoso por ello va y vende todo lo que tiene, y compra aquel campo.'},{ref:'Proverbios 2:4',text:'Si como a la plata la buscares,<br> Y la escudriñares como a tesoros,'}], comment:{author:'Juan Calvino · Mt 13:44',text:'El Reino vale más que todo lo que se posee. No es mérito encontrarlo, sino gracia. Pero una vez hallado, exige renuncia gozosa. La fe no es cálculo: el que ve el tesoro vende todo sin tristeza.'} },
+  { id:'m45', x:2340, y:720, cat:'iglesia', title:'Perla de gran precio', ref:'Mateo 13:45-46', mtRef:'13:46', verses:[{ref:'Mateo 13:46',text:'que habiendo hallado una perla preciosa, fue y vendió todo lo que tenía, y la compró.'},{ref:'Job 28:18',text:'No se hará mención de coral ni de perlas;<br> La sabiduría es mejor que las piedras preciosas.'}], comment:{author:'Agustín de Hipona · Mt 13:46',text:'La perla es Cristo, o el Reino, o la fe. Una sola cosa necesaria. El mercader la encuentra buscándola, como el tesoro por casualidad: ambas son formas de gracia. Vendlo todo = la conversión entera.'} },
+  { id:'m46', x:1920, y:820, cat:'esperanza', title:'Red echada en el mar', ref:'Mateo 13:47-50', mtRef:'13:49', verses:[{ref:'Mateo 13:49',text:'Asíserá al fin del siglo: saldrán los ángeles, y apartarán a los malos de entre los justos,'},{ref:'Mateo 25:32',text:'y serán reunidas delante de él todas las naciones; y apartarálos unos de los otros, como aparta el pastor las ovejas de los cabritos.'}], comment:{author:'R.T. France · Mt 13:49',text:'La red recoge de todo; el juicio separa al final. La Iglesia visible contiene peces buenos y malos. No nos toca a nosotros separar ahora, sino predicar. La separación es escatológica, obra de ángeles, no de hombres.'} },
+  { id:'m47', x:2130, y:820, cat:'pacto', title:'Parábola de los labradores', ref:'Mateo 21:33-46', mtRef:'21:43', verses:[{ref:'Mateo 21:43',text:'Por tanto os digo, que el reino de Dios será quitado de vosotros, y será dado a gente que produzca los frutos de él.'},{ref:'Isaías 5:1-7',text:'Ahora cantaré por mi amado el cantar de mi amado a su viña. Tenía mi amado una viña en una ladera fértil. La había cercado y despedregado y plantado de vides escogidas; había edificado en medio de ella una torre, y hecho también en ella un lagar; y esperaba que diese uvas, y dio uvas silvestres. Ahora, pues, vecinos de Jerusalén y varones de Judá, juzgad ahora entre mí y mi viña. ¿Qué más se podía hacer a mi viña, que yo no haya hecho en ella? ¿Cómo, esperando yo que diese uvas, ha dado uvas silvestres? Os mostraré, pues, ahora lo que haré yo a mi viña: Le quitaré su vallado, y será consumida; aportillaré su cerca, y será hollada. Haré que quede desierta; no será podada ni cavada, y crecerán el cardo y los espinos; y aun a las nubes mandaré que no derramen lluvia sobre ella. Ciertamente la viña de Jehová de los ejércitos es la casa de Israel, y los hombres de Judá planta deliciosa suya. Esperaba juicio, y he aquí vileza; justicia, y he aquí clamor.'}], comment:{author:'D.A. Carson · Mt 21:43',text:'La viña es Israel (Isaías 5). Los labradores son los líderes. Los siervos son los profetas. El Hijo es Cristo. La piedra rechazada se vuelve cabeza del ángulo. El Reino pasa a los gentiles productores de fruto.'} },
+  { id:'m48', x:2340, y:820, cat:'pacto', title:'Bodas del hijo del rey', ref:'Mateo 22:1-14', mtRef:'22:2', verses:[{ref:'Mateo 22:2',text:'El reino de los cielos es semejante a un rey que hizo fiesta de bodas a su hijo;'},{ref:'Isaías 25:6-9',text:'Y Jehová de los ejércitos hará en este monte a todos los pueblos banquete de manjares suculentos, banquete de vinos refinados, de gruesos tuétanos y de vinos purificados. Y destruirá en este monte la cubierta con que están cubiertos todos los pueblos, y el velo que envuelve a todas las naciones. Destruirá a la muerte para siempre; y enjugará Jehová el Señor toda lágrima de todos los rostros; y quitará la afrenta de su pueblo de toda la tierra; porque Jehová lo ha dicho. Y se dirá en aquel día: He aquí, éste es nuestro Dios, le hemos esperado, y nos salvará; éste es Jehová a quien hemos esperado, nos gozaremos y nos alegraremos en su salvación.'}], comment:{author:'Crisóstomo · Mt 22:2',text:'Las bodas del Cordero reúnen a todos: primero los invitados (Israel) que rehusaron; luego los de los caminos (gentiles). Pero no basta entrar: hace falta el vestido de boda (justicia de Cristo). Muchos llamados, pocos escogidos.'} },
+  { id:'m49', x:80, y:1160, cat:'iglesia', title:'Gran Comisión', ref:'Mateo 28:16-20', mtRef:'28:19', verses:[{ref:'Mateo 28:19-20',text:'Por tanto, id, y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo; enseñándoles que guarden todas las cosas que os he mandado; y he aquí yo estoy con vosotros todos los días, hasta el fin del mundo. Amén.'},{ref:'Daniel 7:14',text:'Y le fue dado dominio, gloria y reino, para que todos los pueblos, naciones y lenguas le sirvieran; su dominio es dominio eterno, que nunca pasará, y su reino uno que no será destruido.'}], comment:{author:'Juan Calvino · Mt 28:19',text:'Cristo envía a todas las naciones, cumpliendo Daniel 7. El bautismo trinitario marca la entrada al Reino. La enseñanza es continua: no solo convertir, sino discipular. La presencia de Cristo garantiza la misión hasta el fin.'} },
+  { id:'m50', x:290, y:1160, cat:'iglesia', title:'Comisión de los Doce', ref:'Mateo 10:1-15', mtRef:'10:7', verses:[{ref:'Mateo 10:7-8',text:'Y yendo, predicad, diciendo: El reino de los cielos se ha acercado. Sanad enfermos, limpiad leprosos, resucitad muertos, echad fuera demonios; de gracia recibisteis, dad de gracia.'},{ref:'Números 11:25',text:'Entonces Jehová descendió en la nube, y le habló; y tomó del espíritu que estaba en él, y lo puso en los setenta varones ancianos; y cuando posó sobre ellos el espíritu, profetizaron, y no cesaron.'}], comment:{author:'Hilario de Poitiers · Mt 10:7',text:'Los Doce reciben autoridad para continuar el ministerio de Cristo. Predican el mismo mensaje: Reino cercano. Las señales confirman la Palabra. La gratuidad es ley: nada se cobró, nada se debe cobrar.'} },
+  { id:'m51', x:500, y:1160, cat:'iglesia', title:'Misión de los Setenta', ref:'Mateo 9:35-38', mtRef:'9:37', verses:[{ref:'Mateo 9:37-38',text:'Entonces dijo a sus discípulos: A la verdad la mies es mucha, mas los obreros pocos. Rogad, pues, al Señor de la mies, que envíe obreros a su mies.'},{ref:'Lucas 10:2',text:'Y les decía: La mies a la verdad es mucha, mas los obreros pocos; por tanto, rogad al Señor de la mies que envíe obreros a su mies.'}], comment:{author:'Matthew Henry · Mt 9:37',text:'La mies es abundante; los obreros escasos. La solución no es estratégica, sino de oración. Pedir al Señor de la mies que envíe. La vocación nace de la intercesión. La urgencia espiritual precede al método.'} },
+  { id:'m52', x:80, y:1260, cat:'cristo', title:'Sanidad del leproso', ref:'Mateo 8:1-4', mtRef:'8:3', verses:[{ref:'Mateo 8:3',text:'Jesús extendió la mano y le tocó, diciendo: Quiero; sé limpio. Y al instante su lepra desapareció.'},{ref:'Levítico 14:1-32',text:'Y habló Jehová a Moisés, diciendo: Esta será la ley para el leproso cuando se limpiare: Será traído al sacerdote, y éste saldrá fuera del campamento y lo examinará; y si ve que está sana la plaga de la lepra del leproso, el sacerdote mandará luego que se tomen para el que se purifica dos avecillas vivas, limpias, y madera de cedro, grana e hisopo. Y mandará el sacerdote matar una avecilla en un vaso de barro sobre aguas corrientes. Después tomará la avecilla viva, el cedro, la grana y el hisopo, y los mojará con la avecilla viva en la sangre de la avecilla muerta sobre las aguas corrientes; y rociará siete veces sobre el que se purifica de la lepra, y le declarará limpio; y soltará la avecilla viva en el campo. Y el que se purifica lavará sus vestidos, y raerá todo su pelo, y se lavará con agua, y será limpio; y después entrará en el campamento, y morará fuera de su tienda siete días. Y el séptimo día raerá todo el pelo de su cabeza, su barba y las cejas de sus ojos y todo su pelo, y lavará sus vestidos, y lavará su cuerpo en agua, y será limpio. El día octavo tomará dos corderos sin defecto, y una cordera de un año sin tacha, y tres décimas de efa de flor de harina para ofrenda amasada con aceite, y un log de aceite. Y el sacerdote que le purifica presentará delante de Jehová al que se ha de limpiar, con aquellas cosas, a la puerta del tabernáculo de reunión; y tomará el sacerdote un cordero y lo ofrecerá por la culpa, con el log de aceite, y lo mecerá como ofrenda mecida delante de Jehová. Y degollará el cordero en el lugar donde se degüella el sacrificio por el pecado y el holocausto, en el lugar del santuario; porque como la víctima por el pecado, así también la víctima por la culpa es del sacerdote; es cosa muy sagrada. Y el sacerdote tomará de la sangre de la víctima por la culpa, y la pondrá el sacerdote sobre el lóbulo de la oreja derecha del que se purifica, sobre el pulgar de su mano derecha y sobre el pulgar de su pie derecho. Asimismo el sacerdote tomará del log de aceite, y lo echará sobre la palma de su mano izquierda, y mojará su dedo derecho en el aceite que tiene en su mano izquierda, y esparcirá del aceite con su dedo siete veces delante de Jehová. Y de lo que quedare del aceite que tiene en su mano, pondrá el sacerdote sobre el lóbulo de la oreja derecha del que se purifica, sobre el pulgar de su mano derecha y sobre el pulgar de su pie derecho, encima de la sangre del sacrificio por la culpa. Y lo que quedare del aceite que tiene en su mano, lo pondrá sobre la cabeza del que se purifica; y hará el sacerdote expiación por él delante de Jehová. Ofrecerá luego el sacerdote el sacrificio por el pecado, y hará expiación por el que se ha de purificar de su inmundicia; y después degollará el holocausto, y hará subir el sacerdote el holocausto y la ofrenda sobre el altar. Así hará el sacerdote expiación por él, y será limpio. Mas si fuere pobre, y no tuviere para tanto, entonces tomará un cordero para ser ofrecido como ofrenda mecida por la culpa, para reconciliarse, y una décima de efa de flor de harina amasada con aceite para ofrenda, y un log de aceite, y dos tórtolas o dos palominos, según pueda; uno será para expiación por el pecado, y el otro para holocausto. Al octavo día de su purificación traerá estas cosas al sacerdote, a la puerta del tabernáculo de reunión, delante de Jehová. Y el sacerdote tomará el cordero de la expiación por la culpa, y el log de aceite, y los mecerá el sacerdote como ofrenda mecida delante de Jehová. Luego degollará el cordero de la culpa, y el sacerdote tomará de la sangre de la culpa, y la pondrá sobre el lóbulo de la oreja derecha del que se purifica, sobre el pulgar de su mano derecha y sobre el pulgar de su pie derecho. Y el sacerdote echará del aceite sobre la palma de su mano izquierda; y con su dedo derecho el sacerdote rociará del aceite que tiene en su mano izquierda, siete veces delante de Jehová. También el sacerdote pondrá del aceite que tiene en su mano sobre el lóbulo de la oreja derecha del que se purifica, sobre el pulgar de su mano derecha y sobre el pulgar de su pie derecho, en el lugar de la sangre de la culpa. Y lo que sobre del aceite que el sacerdote tiene en su mano, lo pondrá sobre la cabeza del que se purifica, para reconciliarlo delante de Jehová. Asimismo ofrecerá una de las tórtolas o uno de los palominos, según pueda. Uno en sacrificio de expiación por el pecado, y el otro en holocausto, además de la ofrenda; y hará el sacerdote expiación por el que se ha de purificar, delante de Jehová. Esta es la ley para el que hubiere tenido plaga de lepra, y no tuviere más para su purificación.'}], comment:{author:'Jerónimo · Mt 8:3',text:'Jesús toca al intocable. La lepra era exclusión total: religiosa, social, familiar. Cristo no solo cura; restaura. El toque impuro no contamina al Santo; el Santo purifica lo impuro. Cumple la Ley enviando al sacerdote.'} },
+  { id:'m53', x:290, y:1260, cat:'cristo', title:'Siervo del centurión', ref:'Mateo 8:5-13', mtRef:'8:10', verses:[{ref:'Mateo 8:10-11',text:'Al oírlo Jesús, se maravilló, y dijo a los que le seguían: De cierto os digo, que ni aun en Israel he hallado tanta fe. Y os digo que vendrán muchos del oriente y del occidente, y se sentarán con Abraham e Isaac y Jacob en el reino de los cielos;'},{ref:'Isaías 49:12',text:'He aquí éstos vendrán de lejos; y he aquí éstos del norte y del occidente, y éstos de la tierra de Sinim.'}], comment:{author:'Crisóstomo · Mt 8:10',text:'Un gentil romano enseña a Israel qué es fe. Cristo encuentra más fe en el centurión que en todo Israel. Las naciones entrarán al banquete de Abraham. La gracia no conoce fronteras étnicas.'} },
+  { id:'m54', x:500, y:1260, cat:'cristo', title:'Calma la tempestad', ref:'Mateo 8:23-27', mtRef:'8:27', verses:[{ref:'Mateo 8:27',text:'Y los hombres se maravillaron, diciendo: ¿Qué hombre es éste, que aun los vientos y el mar le obedecen?'},{ref:'Salmo 89:9',text:'Tú tienes dominio sobre la braveza del mar;<br> Cuando se levantan sus ondas, tú las sosiegas.'},{ref:'Salmo 107:29',text:'Cambia la tempestad en sosiego,<br> Y se apaciguan sus ondas.'}], comment:{author:'Agustín de Hipona · Mt 8:27',text:'Los salmos atribuyen a Dios el calmar el mar. Cristo lo hace con una palabra. Los discípulos preguntan: ¿qué hombre es este? La respuesta es teológica: este hombre es Dios. La creación reconoce a su Creador.'} },
+  { id:'m55', x:80, y:1360, cat:'cristo', title:'Libera a los endemoniados', ref:'Mateo 8:28-34', mtRef:'8:29', verses:[{ref:'Mateo 8:29',text:'Y clamaron diciendo: ¿Qué tienes con nosotros, Jesús, Hijo de Dios? ¿Has venido acá para atormentarnos antes de tiempo?'},{ref:'Marcos 5:7',text:'Y clamando a gran voz, dijo: ¿Qué tienes conmigo, Jesús, Hijo del Dios Altísimo? Te conjuro por Dios que no me atormentes.'}], comment:{author:'Hilario de Poitiers · Mt 8:29',text:'Los demonios confiesan lo que los hombres tardan en reconocer: Jesús es Hijo de Dios. "Antes de tiempo" indica que hay un día de juicio señalado. Cristo ya tiene autoridad sobre los poderes oscuros.'} },
+  { id:'m56', x:290, y:1360, cat:'cristo', title:'Resurrección de la hija de Jairo', ref:'Mateo 9:18-26', mtRef:'9:25', verses:[{ref:'Mateo 9:25',text:'Pero cuando la gente había sido echada fuera, entró, y tomó de la mano a la niña, y ella se levantó.'},{ref:'1 Reyes 17:21-22',text:'Y se tendió sobre el niño tres veces, y clamó a Jehová y dijo: Jehová Dios mío, te ruego que hagas volver el alma de este niño a él. Y Jehová oyó la voz de Elías, y el alma del niño volvió a él, y revivió.'}], comment:{author:'Matthew Henry · Mt 9:25',text:'Cristo toma la mano impura (cadáver) y da vida. Como Elías y Eliseo, pero con autoridad propia, no en oración a Dios. La muerte no puede resistir su voz. Es primicia de la resurrección final.'} },
+  { id:'m57', x:500, y:1360, cat:'iglesia', title:'Multiplicación de panes', ref:'Mateo 14:13-21', mtRef:'14:19', verses:[{ref:'Mateo 14:19',text:'Entonces mandóa la gente recostarse sobre la hierba; y tomando los cinco panes y los dos peces, y levantando los ojos al cielo, bendijo, y partió y dio los panes a los discípulos, y los discípulos a la multitud.'},{ref:'2 Reyes 4:42-44',text:'Vino entonces un hombre de Baal-salisa, el cual trajo al varón de Dios panes de primicias, veinte panes de cebada, y trigo nuevo en su espiga. Y él dijo: Da a la gente para que coma. Y respondió su sirviente: ¿Cómo pondré esto delante de cien hombres? Pero él volvió a decir: Da a la gente para que coma, porque así ha dicho Jehová: Comerán, y sobrará. Entonces lo puso delante de ellos, y comieron, y les sobró, conforme a la palabra de Jehová.'}], comment:{author:'Crisóstomo · Mt 14:19',text:'Cinco panes, cinco mil alimentados. Cristo repite el milagro de Eliseo, pero mayor. La abundancia mesiánica (Sal 23 mesa preparada). Los discípulos son mediadores: reciben de Cristo, dan al pueblo.'} },
+  { id:'m58', x:1000, y:1160, cat:'cristo', title:'Roca · Confesión de Pedro', ref:'Mateo 16:13-20', mtRef:'16:18', verses:[{ref:'Mateo 16:18',text:'Y yo también te digo, que tú eres Pedro, y sobre esta roca edificaré mi iglesia; y las puertas del Hades no prevalecerán contra ella.'},{ref:'Salmo 118:22',text:'La piedra que desecharon los edificadores<br> Ha venido a ser cabeza del ángulo.'}], comment:{author:'Agustín de Hipona · Mt 16:18',text:'La confesión de Pedro es la roca: "Tú eres el Cristo". Sobre esta fe, Cristo edifica. Pedro es el primer confesor, no el fundamento único. Las puertas del Hades = poder de la muerte, que no podrá detener a la Iglesia.'} },
+  { id:'m59', x:1210, y:1160, cat:'iglesia', title:'Llaves del Reino · Atar y desatar', ref:'Mateo 16:19', mtRef:'16:19', verses:[{ref:'Mateo 16:19',text:'Y a ti te daré las llaves del reino de los cielos; y todo lo que atares en la tierra será atado en los cielos; y todo lo que desatares en la tierra será desatado en los cielos.'},{ref:'Isaías 22:22',text:'Y pondré la llave de la casa de David sobre su hombro; y abrirá, y nadie cerrará; cerrará, y nadie abrirá.'}], comment:{author:'Juan Calvino · Mt 16:19',text:'Las llaves son el ministerio de la Palabra: predicar el Evangelio, retener o remitir pecados. No es poder arbitrario, sino declaración del juicio de Dios. La Iglesia no crea verdad; la reconoce y la administra.'} },
+  { id:'m60', x:1420, y:1160, cat:'cristo', title:'Primera predicción de la pasión', ref:'Mateo 16:21-23', mtRef:'16:21', verses:[{ref:'Mateo 16:21',text:'Desde entonces comenzó Jesús a declarar a sus discípulos que le era necesario ir a Jerusalén y padecer mucho de los ancianos, de los principales sacerdotes y de los escribas; y ser muerto, y resucitar al tercer día.'},{ref:'Salmo 22:1',text:'Dios mío, Dios mío, ¿por qué me has desamparado?<br> ¿Por qué estás tan lejos de mi salvación, y de las palabras de mi clamor?'}], comment:{author:'Crisóstomo · Mt 16:21',text:'A partir de la confesión de Pedro, Jesús abre el libro de su pasión. Necesidad: el Mesías debe padecer. Pedro es Pedro según la carne: escandalizado. Satanás = tropiezo. La cruz antes que la corona.'} },
   { id:'m61', x:1000, y:1260, cat:'iglesia', title:'Tomar la cruz · Negarse a sí mismo', ref:'Mateo 16:24-26', mtRef:'16:24', verses:[{ref:'Mateo 16:24',text:'Entonces Jesús dijo a sus discípulos: Si alguno quiere venir en pos de mí, niéguese a sí mismo, y tome su cruz, y sígame.'},{ref:'Lucas 14:27',text:'Y el que no lleva su cruz y viene en pos de mí, no puede ser mi discípulo.'}], comment:{author:'Matthew Henry · Mt 16:24',text:'La cruz era instrumento de vergüenza y muerte. Cristo la convierte en símbolo de discipulado. Negarse a sí mismo es soltar el yo como centro. Tomar la cruz es aceptar el juicio del yo. Seguir es confiar en quien va delante.'} },
-  { id:'m62', x:1210, y:1260, cat:'cristo', title:'Transfiguración', ref:'Mateo 17:1-9', mtRef:'17:5', verses:[{ref:'Mateo 17:5',text:'Mientras él aún hablaba, una nube de luz los cubrió; y he aquí una voz desde la nube, que decía: Este es mi Hijo amado, en quien tengo complacencia; a él oíd.'},{ref:'Éxodo 24:15-16',text:'Entonces subió Moisés al monte, y una nube cubrió el monte. Y la gloria de Jehová reposó sobre el monte Sinaí.'}], comment:{author:'Jerónimo · Mt 17:5',text:'Cristo muestra su gloria antes de la cruz, para fortalecer a los discípulos. Moisés (Ley) y Elías (Profetas) testifican. La voz del Padre repite el bautismo, añadiendo: oídle. Cristo supera a la Ley y a los Profetas.'} },
-  { id:'m63', x:1420, y:1260, cat:'iglesia', title:'Oveja perdida · 99 justos', ref:'Mateo 18:10-14', mtRef:'18:14', verses:[{ref:'Mateo 18:14',text:'Así, no es la voluntad de vuestro Padre que está en los cielos, que se pierda uno de estos pequeños.'},{ref:'Ezequiel 34:11-16',text:'Porque así ha dicho Jehová el Señor: He aquí yo, yo mismo iré a buscar mis ovejas, y las recaudaré.'}], comment:{author:'Agustín de Hipona · Mt 18:14',text:'La oveja perdida es el pecador. El Pastor no espera que vuelva, sino que sale a buscarla. Las 99 en el monte son los justos. La voluntad del Padre es que ninguno se pierda: el Evangelio es de búsqueda, no de espera.'} },
-  { id:'m64', x:1000, y:1360, cat:'iglesia', title:'Setenta veces siete · Perdón', ref:'Mateo 18:21-35', mtRef:'18:22', verses:[{ref:'Mateo 18:22',text:'Jesús le dijo: No te digo hasta siete, sino aun hasta setenta veces siete.'},{ref:'Génesis 4:24',text:'Si Caín será vengado siete veces, verdaderamente Lamec setenta veces siete.'}], comment:{author:'Crisóstomo · Mt 18:22',text:'Lamec prometió venganza setenta veces siete; Cristo promete perdón setenta veces siete. El Evangelio invierte el orden caído. El perdón no tiene límite, porque el nuestro ha sido infinito. La parábola del siervo cruel lo confirma.'} },
-  { id:'m65', x:1210, y:1360, cat:'iglesia', title:'Disciplina en la Iglesia', ref:'Mateo 18:15-20', mtRef:'18:20', verses:[{ref:'Mateo 18:20',text:'Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos.'},{ref:'Deuteronomio 19:15',text:'No se tomará en cuenta a un solo testigo contra ninguno que cometa pecado... en boca de dos o de tres testigos consistirá el asunto.'}], comment:{author:'Juan Calvino · Mt 18:20',text:'La disciplina es proceso de restauración, no de castigo. Testigos, Iglesia, oración. La presencia de Cristo en medio de dos o tres no es genérica: es su presencia judicial en la disciplina. La Iglesia es su tribunal de gracia.'} },
-  { id:'m66', x:1420, y:1360, cat:'iglesia', title:'Niños · el mayor en el Reino', ref:'Mateo 18:1-5', mtRef:'18:3', verses:[{ref:'Mateo 18:3',text:'De cierto os digo, que si no os volvéis y os hacéis como niños, no entraréis en el reino de los cielos.'},{ref:'Salmo 131:2',text:'Ciertamente me he comportado y he acallado mi alma, como un niño destetado de su madre; como un niño destetado está mi alma.'}], comment:{author:'Hilario de Poitiers · Mt 18:3',text:'El niño es figura de dependencia y confianza. El Reino no se entra por mérito, sino por humildad. Volverse como niño es reconocer la propia pobreza espiritual (Bienaventuranza 1). Cristo se identifica con el niño: recibirlo es recibir a Cristo.'} },
-  { id:'m67', x:1920, y:1160, cat:'cristo', title:'Unción en Betania', ref:'Mateo 26:6-13', mtRef:'26:12', verses:[{ref:'Mateo 26:12',text:'Porque derramando este perfume sobre mi cuerpo, lo ha hecho a fin de prepararme para la sepultura.'},{ref:'Cantares 1:3',text:'Tus ungüentos tienen buen olor; tu nombre es ungüento derramado.'}], comment:{author:'Matthew Henry · Mt 26:12',text:'La mujer unge a Jesús para su sepultura sin saberlo. Su amor es profético. Criticada por los discípulos, defendida por Cristo. El Evangelio se predicará y se recordará su obra. La devoción precede a la doctrina.'} },
-  { id:'m68', x:2130, y:1160, cat:'iglesia', title:'Última Cena · Pascua', ref:'Mateo 26:17-30', mtRef:'26:26', verses:[{ref:'Mateo 26:26-28',text:'Y mientras comían, tomó Jesús el pan, y bendijo, y lo partió, y dio a sus discípulos, y dijo: Tomad, comed; esto es mi cuerpo. Y tomando la copa, y habiendo dado gracias, les dio, diciendo: Bebed de ella todos; porque esto es mi sangre del nuevo pacto.'},{ref:'Éxodo 12:11',text:'Y lo comeréis así: ceñidos vuestros lomos, vuestro calzado en vuestros pies, y vuestro bordón en vuestra mano; y lo comeréis apresuradamente. Es la Pascua de Jehová.'}], comment:{author:'Crisóstomo · Mt 26:26',text:'Cristo transforma la Pascua. El pan y la copa son ahora su cuerpo y su sangre. El verdadero Cordero pascual es él. La Cena es memorial de su muerte, pero también banquete anticipado del Reino (cf. 26:29).'} },
-  { id:'m69', x:2340, y:1160, cat:'cristo', title:'Getsemaní · "Hágase tu voluntad"', ref:'Mateo 26:36-46', mtRef:'26:39', verses:[{ref:'Mateo 26:39',text:'Yendo un poco adelante, se postró sobre su rostro, orando y diciendo: Padre mío, si es posible, pase de mí esta copa; pero no sea como yo quiero, sino como tú.'},{ref:'Salmo 42:6',text:'Dios mío, mi alma está abatida en mí; por tanto, de ti me acordaré.'}], comment:{author:'Agustín de Hipona · Mt 26:39',text:'Cristo ora como hombre verdadero. La copa es la ira de Dios sobre el pecado. No rehúsa la voluntad del Padre, sino que la abraza. La oración de Getsemaní es modelo: "no como yo quiero, sino como tú". La obediencia hasta la cruz.'} },
-  { id:'m70', x:1920, y:1260, cat:'iglesia', title:'Negación de Pedro', ref:'Mateo 26:69-75', mtRef:'26:75', verses:[{ref:'Mateo 26:75',text:'Entonces Pedro se acordó de las palabras de Jesús, que le había dicho: Antes que cante el gallo, me negarás tres veces. Y saliendo fuera, lloró amargamente.'},{ref:'Zacarías 13:7',text:'Levántate, oh espada, contra el pastor, y contra el hombre compañero mío, dice Jehová de los ejércitos. Hiere al pastor, y serán dispersadas las ovejas.'}], comment:{author:'Jerónimo · Mt 26:75',text:'El gallo canta y Pedro llora. La caída del apóstol es consuelo para todos los caídos. La mirada de Cristo (Lc 22:61) precede al llanto. La gracia restaurará a Pedro en el mar de Galilea (Jn 21). El pecado no tiene la última palabra.'} },
-  { id:'m71', x:2130, y:1260, cat:'cristo', title:'Juicio ante Pilato', ref:'Mateo 27:11-26', mtRef:'27:11', verses:[{ref:'Mateo 27:11',text:'Jesús, entonces, estaba en pie delante del gobernador; y éste le preguntó, diciendo: ¿Eres tú el Rey de los judíos? Y Jesús le dijo: Tú lo dices.'},{ref:'Isaías 53:7',text:'Angustiado él, y afligido, no abrió su boca; como cordero fue llevado al matadero.'}], comment:{author:'Juan Calvino · Mt 27:11',text:'Cristo ante Pilato es el Siervo silencioso. Confiesa su realeza, pero redefine: "mi reino no es de este mundo" (Jn 18:36). Barrabás es liberado; el Justo condenado. El gran intercambio: culpable libre, inocente muerto.'} },
-  { id:'m72', x:2340, y:1260, cat:'cristo', title:'Crucifixión · "Dios mío, ¿por qué?"', ref:'Mateo 27:27-56', mtRef:'27:46', verses:[{ref:'Mateo 27:46',text:'Cerca de la hora novena, Jesús clamó a gran voz, diciendo: Eli, Eli, ¿lama sabactani? Esto es: Dios mío, Dios mío, ¿por qué me has desamparado?'},{ref:'Salmo 22:1',text:'Dios mío, Dios mío, ¿por qué me has desamparado? ¿Por qué estás tan lejos de mi salvación, de mi clamor y de las palabras de mi garganta?'}], comment:{author:'Crisóstomo · Mt 27:46',text:'Cristo clama el inicio del Salmo 22. No abandono metafísico, sino judicial: carga el pecado de los suyos. El Padre vuelve su rostro para reconciliar al mundo. La oscuridad es santo juicio. En este grito nace la salvación.'} },
-  { id:'m73', x:1920, y:1360, cat:'at', title:'Velo del templo rasgado', ref:'Mateo 27:51', mtRef:'27:51', verses:[{ref:'Mateo 27:51',text:'Y he aquí, el velo del templo se rasgó en dos, de arriba abajo; y la tierra tembló, y las rocas se partieron.'},{ref:'Hebreos 10:19-20',text:'Por el camino nuevo y vivo que él nos abrió a través del velo, esto es, de su carne.'}], comment:{author:'Hilario de Poitiers · Mt 27:51',text:'El velo que separaba el Lugar Santísimo se rasga desde arriba: obra de Dios, no del hombre. La muerte de Cristo abre el acceso al Padre. El templo antiguo caduca; el verdadero Santuario es el cuerpo de Cristo.'} },
-  { id:'m74', x:2130, y:1360, cat:'cristo', title:'Sepultura y resurrección', ref:'Mateo 27:57-28:10', mtRef:'28:6', verses:[{ref:'Mateo 28:6',text:'No está aquí, pues ha resucitado, como dijo. Venid, ved el lugar donde fue puesto el Señor.'},{ref:'Salmo 16:10',text:'Porque no dejarás mi alma en el Hades, ni permitirás que tu Santo vea corrupción.'},{ref:'Jonás 1:17',text:'Y Jehová preparó un gran pez para que tragase a Jonás; y estuvo Jonás en el vientre del pez tres días y tres noches.'}], comment:{author:'Juan Calvino · Mt 28:6',text:'La tumba vacía es prueba de la victoria. Cristo resucita por su propio poder (Jn 10:18), pero el Padre le levanta (Hch 2:24). Cumple el Salmo 16 y la señal de Jonás. Las mujeres son primeras testigos: la gracia invierte el orden social.'} },
-  { id:'m75', x:2340, y:1360, cat:'iglesia', title:'Comisión · "Bautizándolos"', ref:'Mateo 28:16-20', mtRef:'28:18', verses:[{ref:'Mateo 28:18',text:'Y Jesús se acercó y les habló, diciendo: Toda potestad me es dada en el cielo y en la tierra.'},{ref:'Daniel 7:14',text:'Y se le dio dominio, gloria y reino, para que todos los pueblos, naciones y lenguas le sirvieran; su dominio es dominio eterno.'}], comment:{author:'D.A. Carson · Mt 28:18',text:'Cristo resucitado reclama autoridad universal. Cumple Daniel 7. La Gran Comisión fluye de la autoridad: porque tiene todo poder, envía a todas las naciones. La promesa de su presencia acompaña la misión hasta el fin del siglo.'} }
+  { id:'m62', x:1210, y:1260, cat:'cristo', title:'Transfiguración', ref:'Mateo 17:1-9', mtRef:'17:5', verses:[{ref:'Mateo 17:5',text:'Mientras él aún hablaba, una nube de luz los cubrió; y he aquí una voz desde la nube, que decía: Este es mi Hijo amado, en quien tengo complacencia; a él oíd.'},{ref:'Éxodo 24:15-16',text:'Entonces Moisés subió al monte, y una nube cubrió el monte. Y la gloria de Jehová reposó sobre el monte Sinaí, y la nube lo cubrió por seis días; y al séptimo día llamó a Moisés de en medio de la nube.'}], comment:{author:'Jerónimo · Mt 17:5',text:'Cristo muestra su gloria antes de la cruz, para fortalecer a los discípulos. Moisés (Ley) y Elías (Profetas) testifican. La voz del Padre repite el bautismo, añadiendo: oídle. Cristo supera a la Ley y a los Profetas.'} },
+  { id:'m63', x:1420, y:1260, cat:'iglesia', title:'Oveja perdida · 99 justos', ref:'Mateo 18:10-14', mtRef:'18:14', verses:[{ref:'Mateo 18:14',text:'Así, no es la voluntad de vuestro Padre que está en los cielos, que se pierda uno de estos pequeños.'},{ref:'Ezequiel 34:11-16',text:'Porque así ha dicho Jehová el Señor: He aquí yo, yo mismo iré a buscar mis ovejas, y las reconoceré. Como reconoce su rebaño el pastor el día que está en medio de sus ovejas esparcidas, así reconoceré mis ovejas, y las libraré de todos los lugares en que fueron esparcidas el día del nublado y de la oscuridad. Y yo las sacaré de los pueblos, y las juntaré de las tierras; las traeré a su propia tierra, y las apacentaré en los montes de Israel, por las riberas, y en todos los lugares habitados del país. En buenos pastos las apacentaré, y en los altos montes de Israel estará su aprisco; allí dormirán en buen redil, y en pastos suculentos serán apacentadas sobre los montes de Israel. Yo apacentaré mis ovejas, y yo les daré aprisco, dice Jehová el Señor. Yo buscaré la perdida, y haré volver al redil la descarriada; vendaré la perniquebrada, y fortaleceré la débil; mas a la engordada y a la fuerte destruiré; las apacentaré con justicia.'}], comment:{author:'Agustín de Hipona · Mt 18:14',text:'La oveja perdida es el pecador. El Pastor no espera que vuelva, sino que sale a buscarla. Las 99 en el monte son los justos. La voluntad del Padre es que ninguno se pierda: el Evangelio es de búsqueda, no de espera.'} },
+  { id:'m64', x:1000, y:1360, cat:'iglesia', title:'Setenta veces siete · Perdón', ref:'Mateo 18:21-35', mtRef:'18:22', verses:[{ref:'Mateo 18:22',text:'Jesús le dijo: No te digo hasta siete, sino aun hasta setenta veces siete.'},{ref:'Génesis 4:24',text:'Si siete veces será vengado Caín,<br> Lamec en verdad setenta veces siete lo será.'}], comment:{author:'Crisóstomo · Mt 18:22',text:'Lamec prometió venganza setenta veces siete; Cristo promete perdón setenta veces siete. El Evangelio invierte el orden caído. El perdón no tiene límite, porque el nuestro ha sido infinito. La parábola del siervo cruel lo confirma.'} },
+  { id:'m65', x:1210, y:1360, cat:'iglesia', title:'Disciplina en la Iglesia', ref:'Mateo 18:15-20', mtRef:'18:20', verses:[{ref:'Mateo 18:20',text:'Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos.'},{ref:'Deuteronomio 19:15',text:'No se tomará en cuenta a un solo testigo contra ninguno en cualquier delito ni en cualquier pecado, en relación con cualquiera ofensa cometida. Sólo por el testimonio de dos o tres testigos se mantendrá la acusación.'}], comment:{author:'Juan Calvino · Mt 18:20',text:'La disciplina es proceso de restauración, no de castigo. Testigos, Iglesia, oración. La presencia de Cristo en medio de dos o tres no es genérica: es su presencia judicial en la disciplina. La Iglesia es su tribunal de gracia.'} },
+  { id:'m66', x:1420, y:1360, cat:'iglesia', title:'Niños · el mayor en el Reino', ref:'Mateo 18:1-5', mtRef:'18:3', verses:[{ref:'Mateo 18:3',text:'y dijo: De cierto os digo, que si no os volvéis y os hacéis como niños, no entraréis en el reino de los cielos.'},{ref:'Salmo 131:2',text:'En verdad que me he comportado y he acallado mi alma<br> Como un niño destetado de su madre;<br> Como un niño destetado está mi alma.'}], comment:{author:'Hilario de Poitiers · Mt 18:3',text:'El niño es figura de dependencia y confianza. El Reino no se entra por mérito, sino por humildad. Volverse como niño es reconocer la propia pobreza espiritual (Bienaventuranza 1). Cristo se identifica con el niño: recibirlo es recibir a Cristo.'} },
+  { id:'m67', x:1920, y:1160, cat:'cristo', title:'Unción en Betania', ref:'Mateo 26:6-13', mtRef:'26:12', verses:[{ref:'Mateo 26:12',text:'Porque al derramar este perfume sobre mi cuerpo, lo ha hecho a fin de prepararme para la sepultura.'},{ref:'Cantares 1:3',text:'A más del olor de tus suaves ungüentos,<br> Tu nombre es como ungüento derramado;<br> Por eso las doncellas te aman.'}], comment:{author:'Matthew Henry · Mt 26:12',text:'La mujer unge a Jesús para su sepultura sin saberlo. Su amor es profético. Criticada por los discípulos, defendida por Cristo. El Evangelio se predicará y se recordará su obra. La devoción precede a la doctrina.'} },
+  { id:'m68', x:2130, y:1160, cat:'iglesia', title:'Última Cena · Pascua', ref:'Mateo 26:17-30', mtRef:'26:26', verses:[{ref:'Mateo 26:26-28',text:'Y mientras comían, tomó Jesús el pan, y bendijo, y lo partió, y dio a sus discípulos, y dijo: Tomad, comed; esto es mi cuerpo. Y tomando la copa, y habiendo dado gracias, les dio, diciendo: Bebed de ella todos; porque esto es mi sangre del nuevo pacto, que por muchos es derramada para remisión de los pecados.'},{ref:'Éxodo 12:11',text:'Y lo comeréis así: ceñidos vuestros lomos, vuestro calzado en vuestros pies, y vuestro bordón en vuestra mano; y lo comeréis apresuradamente; es la Pascua de Jehová.'}], comment:{author:'Crisóstomo · Mt 26:26',text:'Cristo transforma la Pascua. El pan y la copa son ahora su cuerpo y su sangre. El verdadero Cordero pascual es él. La Cena es memorial de su muerte, pero también banquete anticipado del Reino (cf. 26:29).'} },
+  { id:'m69', x:2340, y:1160, cat:'cristo', title:'Getsemaní · "Hágase tu voluntad"', ref:'Mateo 26:36-46', mtRef:'26:39', verses:[{ref:'Mateo 26:39',text:'Yendo un poco adelante, se postró sobre su rostro, orando y diciendo: Padre mío, si es posible, pase de mí esta copa; pero no sea como yo quiero, sino como tú.'},{ref:'Salmo 42:6',text:'Dios mío, mi alma está abatida en mí;<br> Me acordaré, por tanto, de ti desde la tierra del Jordán,<br> Y de los hermonitas, desde el monte de Mizar.'}], comment:{author:'Agustín de Hipona · Mt 26:39',text:'Cristo ora como hombre verdadero. La copa es la ira de Dios sobre el pecado. No rehúsa la voluntad del Padre, sino que la abraza. La oración de Getsemaní es modelo: "no como yo quiero, sino como tú". La obediencia hasta la cruz.'} },
+  { id:'m70', x:1920, y:1260, cat:'iglesia', title:'Negación de Pedro', ref:'Mateo 26:69-75', mtRef:'26:75', verses:[{ref:'Mateo 26:75',text:'Entonces Pedro se acordó de las palabras de Jesús, que le había dicho: Antes que cante el gallo, me negarás tres veces. Y saliendo fuera, lloró amargamente.'},{ref:'Zacarías 13:7',text:'Levántate, oh espada, contra el pastor, y contra el hombre compañero mío, dice Jehová de los ejércitos. Hiere al pastor, y serán dispersadas las ovejas; y haré volver mi mano contra los pequeñitos.'}], comment:{author:'Jerónimo · Mt 26:75',text:'El gallo canta y Pedro llora. La caída del apóstol es consuelo para todos los caídos. La mirada de Cristo (Lc 22:61) precede al llanto. La gracia restaurará a Pedro en el mar de Galilea (Jn 21). El pecado no tiene la última palabra.'} },
+  { id:'m71', x:2130, y:1260, cat:'cristo', title:'Juicio ante Pilato', ref:'Mateo 27:11-26', mtRef:'27:11', verses:[{ref:'Mateo 27:11',text:'Jesús, pues, estaba en pie delante del gobernador; y éste le preguntó, diciendo: ¿Eres tú el Rey de los judíos? Y Jesús le dijo: Tú lo dices.'},{ref:'Isaías 53:7',text:'Angustiado él, y afligido, no abrió su boca; como cordero fue llevado al matadero; y como oveja delante de sus trasquiladores, enmudeció, y no abrió su boca.'}], comment:{author:'Juan Calvino · Mt 27:11',text:'Cristo ante Pilato es el Siervo silencioso. Confiesa su realeza, pero redefine: "mi reino no es de este mundo" (Jn 18:36). Barrabás es liberado; el Justo condenado. El gran intercambio: culpable libre, inocente muerto.'} },
+  { id:'m72', x:2340, y:1260, cat:'cristo', title:'Crucifixión · "Dios mío, ¿por qué?"', ref:'Mateo 27:27-56', mtRef:'27:46', verses:[{ref:'Mateo 27:46',text:'Cerca de la hora novena, Jesús clamó a gran voz, diciendo: Elí, Elí, ¿lama sabactani? Esto es: Dios mío, Dios mío, ¿por qué me has desamparado?'},{ref:'Salmo 22:1',text:'Dios mío, Dios mío, ¿por qué me has desamparado?<br> ¿Por qué estás tan lejos de mi salvación, y de las palabras de mi clamor?'}], comment:{author:'Crisóstomo · Mt 27:46',text:'Cristo clama el inicio del Salmo 22. No abandono metafísico, sino judicial: carga el pecado de los suyos. El Padre vuelve su rostro para reconciliar al mundo. La oscuridad es santo juicio. En este grito nace la salvación.'} },
+  { id:'m73', x:1920, y:1360, cat:'at', title:'Velo del templo rasgado', ref:'Mateo 27:51', mtRef:'27:51', verses:[{ref:'Mateo 27:51',text:'Y he aquí, el velo del templo se rasgó en dos, de arriba abajo; y la tierra tembló, y las rocas se partieron;'},{ref:'Hebreos 10:19-20',text:'Así que, hermanos, teniendo libertad para entrar en el Lugar Santísimo por la sangre de Jesucristo, por el camino nuevo y vivo que él nos abrió a través del velo, esto es, de su carne,'}], comment:{author:'Hilario de Poitiers · Mt 27:51',text:'El velo que separaba el Lugar Santísimo se rasga desde arriba: obra de Dios, no del hombre. La muerte de Cristo abre el acceso al Padre. El templo antiguo caduca; el verdadero Santuario es el cuerpo de Cristo.'} },
+  { id:'m74', x:2130, y:1360, cat:'cristo', title:'Sepultura y resurrección', ref:'Mateo 27:57-28:10', mtRef:'28:6', verses:[{ref:'Mateo 28:6',text:'No está aquí, pues ha resucitado, como dijo. Venid, ved el lugar donde fue puesto el Señor.'},{ref:'Salmo 16:10',text:'Porque no dejarás mi alma en el Seol,<br> Ni permitirás que tu santo vea corrupción.'},{ref:'Jonás 1:17',text:'Pero Jehová tenía preparado un gran pez que tragase a Jonás; y estuvo Jonás en el vientre del pez tres días y tres noches.'}], comment:{author:'Juan Calvino · Mt 28:6',text:'La tumba vacía es prueba de la victoria. Cristo resucita por su propio poder (Jn 10:18), pero el Padre le levanta (Hch 2:24). Cumple el Salmo 16 y la señal de Jonás. Las mujeres son primeras testigos: la gracia invierte el orden social.'} },
+  { id:'m75', x:2340, y:1360, cat:'iglesia', title:'Comisión · "Bautizándolos"', ref:'Mateo 28:16-20', mtRef:'28:18', verses:[{ref:'Mateo 28:18',text:'Y Jesús se acercó y les habló diciendo: Toda potestad me es dada en el cielo y en la tierra.'},{ref:'Daniel 7:14',text:'Y le fue dado dominio, gloria y reino, para que todos los pueblos, naciones y lenguas le sirvieran; su dominio es dominio eterno, que nunca pasará, y su reino uno que no será destruido.'}], comment:{author:'D.A. Carson · Mt 28:18',text:'Cristo resucitado reclama autoridad universal. Cumple Daniel 7. La Gran Comisión fluye de la autoridad: porque tiene todo poder, envía a todas las naciones. La promesa de su presencia acompaña la misión hasta el fin del siglo.'} }
 ];
 
 // ============================================================
@@ -5829,7 +5840,7 @@ const BOOK_NAME_VARIANTS = {
   '2co': ['2 Corintios', '2 Co', '2Co'],
   'gal': ['Gálatas', 'Gal', 'Gál', 'Ga'],
   'efe': ['Efesios', 'Ef'],
-  'flp': ['Filipenses', 'Fil', 'Flp', 'Fp'],
+  'fil': ['Filipenses', 'Fil', 'Flp', 'Fp'],
   'col': ['Colosenses', 'Col'],
   '1te': ['1 Tesalonicenses', '1 Ts', '1Te', '1 Tes'],
   '2te': ['2 Tesalonicenses', '2 Ts', '2Te', '2 Tes'],
@@ -6073,17 +6084,17 @@ const ADDITIONAL_COMMENTS = {
       "text": "Mateo comienza con la genealogía para mostrar a los judíos que Cristo es verdaderamente hijo de David y de Abraham, cumpliendo las promesas. La genealogía incluye mujeres pecadoras (Tamar, Rahab, Betsabé) para mostrar que la gracia ya operaba en el linaje davídico."
     },
     {
-      "author": "R.T. France · Comentario a Mateo",
+      "author": "Síntesis basada en R.T. France (Comentario a Mateo)",
       "text": "La genealogía está estructurada en tres grupos de catorce: Abraham a David, David al exilio, exilio a Cristo. La repetición de 14 no es accidental: en gematría hebrea, las letras del nombre \"David\" (DWD) suman 14. Mateo enfatiza: este es el hijo de David, el Mesías prometido."
     }
   ],
   "m2": [
     {
-      "author": "León Magno · Tomo a Flaviano",
+      "author": "Síntesis basada en León Magno (Tomo a Flaviano)",
       "text": "Cristo nació de madre virgen sin padre humano, concebido por el Espíritu Santo. Verdadero Dios y verdadero hombre. No perdió lo que era al asumir lo que no era. Emmanuel: Dios verdaderamente con nosotros."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo cita Is 7:14 con la LXX \"parthenos\" (virgen). El nacimiento virginal es esencial cristológicamente: asegura que Jesús no heredó la naturaleza pecaminosa de Adán, y que el Niño es verdaderamente el Hijo de Dios encarnado, no un hombre adoptado."
     }
   ],
@@ -6093,7 +6104,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Los magos gentiles adoran al Rey de los judíos. Israel no le reconoció; los gentiles le buscaron. La gracia rompe fronteras: el Rey de los judíos es el Salvador del mundo. Los dones (oro, incienso, mirra) confiesan proféticamente al Rey, al Dios, al que ha de morir."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "Los magos no eran reyes, sino astrólogos-philósofos persas. Su venida cumple la profecía de Números 24:17 (estrella de Jacob) y anticipa la conversión de los gentiles. Su adoración contrasta con la hostilidad de Herodes y la indiferencia de Jerusalén."
     }
   ],
@@ -6103,7 +6114,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo repite la historia de Israel. Como Israel bajó a Egipto y fue llamado de allá, así Cristo. Es el verdadero Israel que cumple lo que el pueblo antiguo solo fue en figura. La huida a Egipto cumple Oseas 11:1: \"de Egipto llamé a mi Hijo\"."
     },
     {
-      "author": "R.T. France · Comentario a Mateo",
+      "author": "Síntesis basada en R.T. France (Comentario a Mateo)",
       "text": "Mateo 2:15 cita Oseas 11:1 aplicándolo a Cristo. La cita original se refería al Éxodo de Israel. Mateo usa tipología: Cristo es el verdadero Israel, que reproduce la historia del pueblo y la cumple."
     }
   ],
@@ -6113,7 +6124,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Mateo cita a Jeremías para mostrar que el sufrimiento de los inocentes no es derrota, sino cumplimiento. El Mesías nace en medio de violencia, como toda la historia de la salvación. La luz brilla en las tinieblas, y las tinieblas no la pueden vencer."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "La cita de Jeremías 31:15 (Raquel llorando por sus hijos) en Mateo 2:18 es tipológica. Raquel representa a Israel. El llanto por los inocentes de Belén se conecta con el llanto de Israel en el exilio. Pero el contexto de Jeremías 31 es promesa: el nuevo pacto viene."
     }
   ],
@@ -6123,7 +6134,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Mateo combina varias profecías. Nazareno evoca al nazareo (consagrado, Jue 13:5), pero también al \"Renuevo\" (netzer, Is 11:1). Jesús es el consagrado y el renuevo davídico a la vez. La humildad de Nazaret esconde la gloria del Renuevo prometido."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "Mateo 2:23 dice que Jesús habitaría en Nazaret \"para que se cumpliese lo que fue dicho por los profetas\". No hay una sola cita del AT que diga \"será llamado nazareno\". Mateo combina varias alusiones: el nazareo (Jue 13:5), el netzer de Isaías 11:1 (renuevo davídico)."
     }
   ],
@@ -6133,7 +6144,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Juan es la voz; Cristo es la Palabra. Juan prepara; Cristo llega. El desierto es figura del corazón estéril que será hecho camino del Señor. El AT termina donde comienza el Evangelio."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 3:3 cita Isaías 40:3 aplicándolo a Juan el Bautista. La voz clama en el desierto: preparen el camino del Señor. Juan es el heraldo del Rey que viene. Su ministerio en el desierto simboliza que el antiguo sistema está terminando."
     }
   ],
@@ -6143,17 +6154,17 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo no se bautiza por necesidad de purificación, sino para santificar las aguas del bautismo. Cumple toda justicia. En el bautismo se manifiesta la Trinidad: el Padre habla, el Hijo es ungido, el Espíritu desciende como paloma."
     },
     {
-      "author": "Herman Ridderbos · El Matrimonio del Cordero",
+      "author": "Síntesis basada en Herman Ridderbos (El Matrimonio del Cordero)",
       "text": "El bautismo de Jesús es su ungimiento oficial para el oficio mesiánico. La voz del Padre combina el Salmo 2:7 (\"mi Hijo eres tú\") e Isaías 42:1 (\"mi siervo, en quien tengo complacencia\"). Jesús es anunciado como Rey-Siervo."
     }
   ],
   "m9": [
     {
-      "author": "Gregorio Magno · Cuarenta Homilías sobre Evangelios",
+      "author": "Síntesis basada en Gregorio Magno (Cuarenta Homilías sobre Evangelios)",
       "text": "Cristo es tentado en el desierto como Adán en el paraíso. Adán cayó en abundancia; Cristo vence en hambre. Donde Israel cayó en el desierto, Cristo es obediente. Cada tentación respondida con Deuteronomio: la Palabra es espada del Espíritu."
     },
     {
-      "author": "Thomas Goodwin · Cristo desplegado",
+      "author": "Síntesis basada en Thomas Goodwin (Cristo desplegado)",
       "text": "Cristo fue tentado en todo como nosotros, pero sin pecado. Las tres tentaciones resumen todas las tentaciones humanas: apetito (pan), presunción (tirarse del templo), ambición (reinos del mundo). Cristo vence donde Adán cayó, donde Israel cayó."
     }
   ],
@@ -6163,7 +6174,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo no ofrece doctrina primero, sino persona: \"venid en pos de mí\". El discipulado comienza con seguimiento, no con intelecto. Pescadores de hombres: oficio humilde transformado en ministerio de salvación."
     },
     {
-      "author": "John Stott · Llamados a Salvar",
+      "author": "Síntesis basada en John Stott (Llamados a Salvar)",
       "text": "Mateo 4:19 muestra el llamado de los primeros discípulos: \"venid en pos de mí, y os haré pescadores de hombres\". El discipulado comienza con seguimiento, no con comprensión intelectual. Cristo transforma oficios humildes en ministerios de salvación."
     }
   ],
@@ -6173,7 +6184,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La geografía es teología. Cristo no elige Jerusalén sino Galilea. La luz llega a los que estaban lejos. La salvación es para los gentiles también, no solo para Israel. Cumple la profecía de Isaías 9:1-2."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 4:14-16 cita Isaías 9:1-2 para mostrar que Galilea de los gentiles vería gran luz. Cristo comienza su ministerio en una región despreciada, cumpliendo profecía. El mensaje: \"arrepentíos, porque el reino de los cielos se ha acercado\" inauguró la nueva era."
     }
   ],
@@ -6183,7 +6194,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Mateo cita Isaías para mostrar que Galilea, despreciada por los judíos piadosos, sería la primera en recibir la luz. Cristo no elige Jerusalén sino Galilea. La salvación es para los marginados, cumpliendo la profecía."
     },
     {
-      "author": "R.T. France · Comentario a Mateo",
+      "author": "Síntesis basada en R.T. France (Comentario a Mateo)",
       "text": "Mateo 4:14-16 cumple Isaías 9:1-2. \"El pueblo asentado en tinieblas vio gran luz\". Galilea de los gentiles, región despreciada, es la primera en recibir el Evangelio. La geografía es teología: Cristo comienza donde el mundo espera menos."
     }
   ],
@@ -6193,7 +6204,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El discurso del Monte de los Olivos combina profecía del 70 d.C. con la consumación final. La predicación del Evangelio a todas las naciones es condición y señal. La Iglesia tiene tarea misionera hasta el fin."
     },
     {
-      "author": "N.T. Wright · Jesús y la Victoria de Dios",
+      "author": "Síntesis basada en N.T. Wright (Jesús y la Victoria de Dios)",
       "text": "Mateo 24 combina elementos del 70 d.C. (destrucción de Jerusalén) con la consumación cósmica. Jesús profetiza el juicio sobre Israel incrédulo. La predicación \"en todo el mundo\" (24:14) es condición para el fin: la Iglesia tiene tarea misionera hasta la consumación."
     }
   ],
@@ -6203,7 +6214,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Las señales no son para calcular fechas, sino para discernir tiempos. La higuera simboliza a Israel: cuando vean las señales, el verano está cerca. La vigilancia activa, no la especulación. \"El cielo y la tierra pasarán, pero mis palabras no pasarán\"."
     },
     {
-      "author": "R.T. France · Comentario a Mateo",
+      "author": "Síntesis basada en R.T. France (Comentario a Mateo)",
       "text": "Mateo 24:32-35 usa la parábola de la higuera: cuando las ramas se ponen tiernas, el verano está cerca. Las señales son dadas para discernimiento, no para calcular fechas. Cristo afirma: \"el cielo y la tierra pasarán, pero mis palabras no pasarán\"."
     }
   ],
@@ -6213,7 +6224,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo se humilla en su conocimiento, ocultando a los ángeles y a los hombres el día. No es ignorancia, sino pedagogía: si supiéramos el día, viviríamos en negligencia. La incertidumbre es escuela de vigilancia. Estad preparados."
     },
     {
-      "author": "Anthony Hoekema · La Biblia y el Futuro",
+      "author": "Síntesis basada en Anthony Hoekema (La Biblia y el Futuro)",
       "text": "Mateo 24:36 afirma que \"del día y la hora nadie sabe, ni aun los ángeles, sino solo mi Padre\". La incertidumbre del tiempo mantiene a la Iglesia vigilante. Si supiéramos la fecha, la tentación sería negligencia. Velar es la vocación escatológica."
     }
   ],
@@ -6223,17 +6234,17 @@ const ADDITIONAL_COMMENTS = {
       "text": "Las cinco vírgenes necias tienen lámpara pero no aceite: la fe sin obras. Las prudentes llevan aceite: caridad, vida interior, Espíritu. El Esposo tarda; solo las preparadas entran a las bodas. Velad, porque no sabéis el día ni la hora."
     },
     {
-      "author": "Herman Bavinck · Nuevos Comentarios a Heidelberg",
+      "author": "Síntesis basada en Herman Bavinck (Nuevos Comentarios a Heidelberg)",
       "text": "La parábola de las diez vírgenes (Mt 25:1-13) enseña la necesidad de preparación personal para la venida del Esposo. El aceite representa la vida interior, el Espíritu, la gracia. Las vírgenes necias tenían lámpara (apariencia) pero no aceite (realidad)."
     }
   ],
   "m17": [
     {
-      "author": "Gregorio Magno · Parábolas del Evangelio",
+      "author": "Síntesis basada en Gregorio Magno (Parábolas del Evangelio)",
       "text": "Cada siervo recibe según su capacidad. No todos igual, pero todos responsables. El talento enterrado es la vida desperdiciada. La fidelidad en lo poco abre puertas a lo mucho: el gozo del Señor. El siervo inútil es echado a las tinieblas exteriores."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "La parábola de los talentos (Mt 25:14-30) enseña la responsabilidad del pueblo de Dios durante la ausencia del Señor. Cada siervo recibe según su capacidad, pero todos son responsables. El talento enterrado representa la vida desperdiciada por miedo al Señor \"duro\"."
     }
   ],
@@ -6243,7 +6254,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo se identifica con sus hermanos más pequeños. Lo que se hace a ellos, a él se hace. El juicio final no es por conocimiento doctrinal, sino por misericordia vivida. La fe verdadera produce obras de amor. Los justos no sabían que servían a Cristo."
     },
     {
-      "author": "John Stott · La Cruz de Cristo",
+      "author": "Síntesis basada en John Stott (La Cruz de Cristo)",
       "text": "Mateo 25:40 (\"en cuanto lo hicisteis a uno de estos mis hermanos más pequeños, a mí lo hicisteis\") muestra la identificación de Cristo con los necesitados. El juicio final se basa en obras de misericordia, no como mérito, sino como evidencia de fe verdadera."
     }
   ],
@@ -6253,7 +6264,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El Hijo del Hombre de Daniel se sienta en trono de gloria. La humillación de Belén y Getsemaní se trueca en exaltación. Cristo es Juez universal; el AT lo anunció, el NT lo confirma. Las ovejas a su derecha, los cabritos a su izquierda."
     },
     {
-      "author": "N.T. Wright · La Resurrección del Hijo de Dios",
+      "author": "Síntesis basada en N.T. Wright (La Resurrección del Hijo de Dios)",
       "text": "Mateo 25:31 describe al \"Hijo del Hombre viniendo en su gloria\" para juzgar a las naciones. Esto cumple Daniel 7:13-14: el que recibe dominio eterno ahora juzga a todos los pueblos. Cristo es Señor escatológico."
     }
   ],
@@ -6263,7 +6274,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La regeneración es la renovación cósmica. Cristo sienta a sus apóstoles en tronos: la Iglesia juzga a Israel según el cumplimiento. El Reino escatológico incluye restauración de la creación. En la regeneración, todas las cosas son hechas nuevas."
     },
     {
-      "author": "Anthony Hoekema · La Biblia y el Futuro",
+      "author": "Síntesis basada en Anthony Hoekema (La Biblia y el Futuro)",
       "text": "Mateo 19:28 (\"en la regeneración, cuando el Hijo del Hombre se siente en el trono de su gloria\") describe la renovación cósmica escatológica. \"Regeneración\" (palingenesia) es el nuevo nacimiento del cosmos. El Reino incluye nueva creación."
     }
   ],
@@ -6273,7 +6284,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La venida de Cristo será visible como relámpago. No oculta en el desierto ni en cámaras secretas. Su manifestación será universal, no local. Todo ojo le verá. No os dejéis engañar por falsos cristos que dicen \"aquí está\" o \"allí está\"."
     },
     {
-      "author": "Anthony Hoekema · La Biblia y el Futuro",
+      "author": "Síntesis basada en Anthony Hoekema (La Biblia y el Futuro)",
       "text": "Mateo 24:27 describe la parusía como relámpago que cruza el cielo: visible, instantáneo, universal. Esto contrasta con los falsos mesías que aparecen en secreto (24:26). La venida de Cristo será manifiesta a todos, no escondida."
     }
   ],
@@ -6283,7 +6294,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Las bienaventuranzas son siete gradas de subida al Reino. Comienzan en la pobreza de espíritu (reconocer indigencia) y terminan en la paz (perfecta conformidad con Dios). Cada una pide lo que la siguiente promete. El Reino es ya y no todavía."
     },
     {
-      "author": "D. Martyn Lloyd-Jones · Estudios en el Sermón del Monte",
+      "author": "Síntesis basada en D. Martyn Lloyd-Jones (Estudios en el Sermón del Monte)",
       "text": "Las bienaventuranzas (Mt 5:3-12) no son un código opcional, sino la descripción de la naturaleza del cristiano. La pobreza de espíritu es la primera porque es la puerta: hasta reconocer nuestra indigencia, no podemos recibir el Reino."
     }
   ],
@@ -6293,7 +6304,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo no dice \"vosotros debéis ser sal y luz\", sino \"vosotros sois sal y luz\". La identidad precede al mandamiento. La sal preserva de corrupción; la luz disipa tinieblas. Si la sal pierde su sabor, ya no sirve para nada."
     },
     {
-      "author": "John Stott · Contracultura Cristiana",
+      "author": "Síntesis basada en John Stott (Contracultura Cristiana)",
       "text": "La Iglesia es alternativa a la sociedad caída. Sal preserva contra la corrupción cultural; luz expone la oscuridad espiritual. Ambas metáforas implican contraste: la sal solo preserva si es distinta de la carne; la luz solo alumbra si es distinta de la oscuridad."
     }
   ],
@@ -6303,7 +6314,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo no deshace la Ley, sino que la lleva a plenitud. La Ley apuntaba a él; él la llena de sentido. Los tipos se cumplen; la letra se trueca en Espíritu. La justicia del Reino supera a la de los fariseos en hondura, no en abolición."
     },
     {
-      "author": "Sinclair Ferguson · El Sermón del Monte",
+      "author": "Síntesis basada en Sinclair Ferguson (El Sermón del Monte)",
       "text": "Mateo 5:17-20 afirma que Cristo \"no vino para abrogar la ley, sino para cumplir\". \"Cumplir\" (plēroō) tiene doble sentido: realizar los tipos proféticos y profundizar los mandamientos éticos. La justicia del Reino supera a la farisaica en interioridad."
     }
   ],
@@ -6313,17 +6324,17 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo no contradice a Moisés, sino que va a la raíz. La Ley prohibía el acto; Cristo juzga el deseo. La justicia del Reino es interior. La autoridad con que enseña (\"yo digo\") supera a la de los profetas: ellos decían \"así dice Jehová\"; Cristo dice \"yo os digo\"."
     },
     {
-      "author": "Sinclair Ferguson · El Sermón del Monte",
+      "author": "Síntesis basada en Sinclair Ferguson (El Sermón del Monte)",
       "text": "Las seis antítesis (ira, lujuria, divorcio, juramento, venganza, amor a enemigos) muestran que la justicia del Reino va más allá de la externa. No es abolición de la Ley, sino intensificación: del acto al motivo, de la letra al espíritu. Cristo no rebaja la Ley, la eleva."
     }
   ],
   "m26": [
     {
-      "author": "Tertuliano · De Oratione",
+      "author": "Síntesis basada en Tertuliano (De Oratione)",
       "text": "El Padre Nuestro es compendio de todo el Evangelio. Comienza con la paternidad de Dios, sigue con su santificación, pide el Reino, somete la voluntad, y solo después clama por el pan, el perdón y la victoria sobre el mal. El orden importa."
     },
     {
-      "author": "Joachim Jeremias · Las Palabras de Jesús",
+      "author": "Síntesis basada en Joachim Jeremias (Las Palabras de Jesús)",
       "text": "El Padre Nuestro en arameo probablemente decía \"Abba\" — término familiar infantil. Era revolucionario: los judíos evitaban \"Padre\" por respeto. Jesús lo usa directamente: Abba. Esta intimidad filial es la novedad del Evangelio: en Cristo, podemos llamar a Dios \"Abba, Padre\"."
     }
   ],
@@ -6333,7 +6344,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Tres pilares de la piedad judía: limosna, oración, ayuno. Cristo no los abole, sino que los purifica. El hipócrita busca aplauso humano; el creyente busca al Padre que ve en secreto. La recompensa celestial supera a la terrenal."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 6:1-18 trata las tres prácticas de piedad del judaísmo: limosna, oración, ayuno. Cristo no las abole, sino que las purifica de hipocresía. El hipócrita busca aplauso humano; el verdadero creyente busca al Padre \"que ve en lo secreto\"."
     }
   ],
@@ -6343,7 +6354,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El corazón sigue al tesoro. Si tu tesoro está en la tierra, tu corazón se hace terrenal; si está en el cielo, tu corazón se eleva. La caridad es la única inversión eterna: lo que damos, lo guardamos."
     },
     {
-      "author": "John Piper · Future Grace",
+      "author": "Síntesis basada en John Piper (Future Grace)",
       "text": "Mateo 6:19-21 enseña que \"donde esté vuestro tesoro, allí estará también vuestro corazón\". El corazón sigue al tesoro, no viceversa. Si atesoramos en la tierra, nuestro corazón se apega a lo temporal. Si atesoramos en el cielo, nuestro corazón se eleva."
     }
   ],
@@ -6353,7 +6364,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo no prohíbe juzgar con discernimiento (cf. Mt 7:6, 15), sino juzgar con hipocresía. El que tiene una viga en su ojo no puede ver la paja en el del hermano. Sánate primero; luego ayuda al otro. La medida con que medimos será la que se nos aplique."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 7:1-5 no prohíbe el juicio moral, sino el juicio hipócrita. Cristo mismo manda discernir a los falsos profetas (Mt 7:15-20). Lo que condena es juzgar a otros con estándares que uno mismo no cumple: la viga propia ignorada mientras se señala la paja ajena."
     }
   ],
@@ -6363,17 +6374,17 @@ const ADDITIONAL_COMMENTS = {
       "text": "El orden del Reino invierte el nuestro. Buscamos primero el pan; Cristo nos dice: buscad el Reino y el pan vendrá añadido. Dios no niega lo necesario a los que le buscan primero. La jerarquía libera de la ansiedad."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 6:33 (\"buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas\") invierte la jerarquía natural. No buscar primero el pan, sino el Reino. La promesa no es riqueza, sino provisión necesaria. La ansiedad se cura con jerarquía correcta."
     }
   ],
   "m31": [
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "El Reino es el tema central de Mateo (32 menciones de \"reino de los cielos\"). No es solo escatológico, sino ya presente en Cristo. La basileia es el reinado soberano de Dios manifestado en persona, palabras y obras de Jesús. Es ya y no todavía."
     },
     {
-      "author": "George Ladd · Evangelio del Reino",
+      "author": "Síntesis basada en George Ladd (Evangelio del Reino)",
       "text": "El Reino de Dios en Mateo no es un territorio, sino un reinado dinámico. Es la soberanía de Dios invadiendo la historia humana en Cristo. Por eso los milagros son señales del Reino: la enfermedad, el demonio, la muerte retroceden donde el Rey llega."
     }
   ],
@@ -6383,7 +6394,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El título \"Hijo del Hombre\" es el preferido de Cristo para sí mismo. Combina humildad (hijo de hombre = ser humano) y gloria (Daniel 7:13). Jesús evita \"Mesías\" con connotaciones políticas y se define desde Daniel 7."
     },
     {
-      "author": "Geerhardus Vos · Teología Bíblica",
+      "author": "Síntesis basada en Geerhardus Vos (Teología Bíblica)",
       "text": "El \"Hijo del Hombre\" de Daniel 7 es figura colectiva (los santos) e individual (un representante). Cristo lo aplica a sí mismo: él es el Hijo del Hombre que recibe el reino. Pero añade: el Hijo del Hombre debe padecer antes de reinar (Mt 16:21)."
     }
   ],
@@ -6393,7 +6404,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Pedro confiesa lo que la carne y la sangre no revelaron: Cristo es el Mesías, el Hijo del Dios viviente. Esta confesión es la roca de la Iglesia. Las puertas del Hades no prevalecerán: la Iglesia no morirá, porque su Cabeza ya resucitó."
     },
     {
-      "author": "Oscar Cullmann · Pedro, discípulo, apóstol, mártir",
+      "author": "Síntesis basada en Oscar Cullmann (Pedro, discípulo, apóstol, mártir)",
       "text": "La confesión de Pedro en Cesarea de Filipo es el punto de inflexión del Evangelio de Mateo. Hasta aquí: Cristo revelado en obras. Desde aquí: Cristo revelado en palabra, y el anuncio de la cruz. Pedro confiesa correctamente pero malinterpreta qué significa ser Cristo."
     }
   ],
@@ -6403,7 +6414,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Solo Dios puede perdonar pecados. Jesús perdona como Dios, no en nombre de Dios. La sanidad del paralítico es signo visible del perdón invisible. Cristo prueba lo invisible con lo visible. Los escriblas se escandalizan: solo Dios perdona."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "Mateo 9:1-8 muestra a Cristo reclamando autoridad de perdonar pecados, atributo divino. Los escribas tienen razón teológica: solo Dios perdona. La respuesta de Cristo: sanar al paralítico como evidencia visible de su autoridad invisible para perdonar."
     }
   ],
@@ -6413,7 +6424,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo reclama autoridad sobre el día más sagrado de Israel. El sábado fue hecho para el hombre, no el hombre para el sábado. Cristo es Señor de la Ley misma, porque él es el Dios que dio la Ley. Los discípulos tienen permiso real para hacer lo que los sacerdotes hacían en el templo."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 12:1-8 muestra a Cristo reclamando señorío sobre el sábado. El argumento: David comió pan sagrado en necesidad (1 Samuel 21), los sacerdotes profanan el sábado en el templo y son inocentes. Pues \"uno mayor que el templo está aquí\". Cristo es Señor del sábado."
     }
   ],
@@ -6423,7 +6434,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El templo era el lugar de la presencia de Dios. Cristo es la verdadera presencia, mayor que el edificio. Si los sacerdotes servían en el templo en sábado sin culpa, ¡cuánto más los discípulos del Señor del templo! Cristo supera toda institución del AT."
     },
     {
-      "author": "G.K. Beale · El Templo y la Misión de la Iglesia",
+      "author": "Síntesis basada en G.K. Beale (El Templo y la Misión de la Iglesia)",
       "text": "Mateo 12:6 (\"uno mayor que el templo está aquí\") afirma la superioridad de Cristo sobre el templo. El templo era el lugar de la presencia de Dios; Cristo es esa presencia encarnada. Si el templo justificaba a los sacerdotes en el sábado, Cristo justifica a sus discípulos."
     }
   ],
@@ -6433,7 +6444,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "A Juan en la cárcel, Jesús responde con Isaías 35. Las señales del Mesías son las profetizadas. Cristo no se proclama a sí mismo con palabras; deja que las obras hablen. Los ciegos ven, los cojos andan, los leprosos son limpiados: el AT se cumple visiblemente."
     },
     {
-      "author": "R.T. France · Comentario a Mateo",
+      "author": "Síntesis basada en R.T. France (Comentario a Mateo)",
       "text": "Mateo 11:2-6 responde a Juan el Bautista con citas de Isaías 35:5-6 y 61:1. Las señales mesiánicas (ciegos ven, cojos andan, leprosos limpiados, sordos oyen, muertos resucitan, pobres evangelizados) son las profetizadas. Cristo cumple el AT visiblemente."
     }
   ],
@@ -6443,7 +6454,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El yugo de Cristo es suave porque él mismo lo lleva con nosotros. No es ausencia de carga, sino carga compartida. La humildad es el aprendizaje: no ideas nuevas, sino un corazón nuevo. Venid a mí los cargados, y yo os haré descansar."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 11:28-30 invita a los cansados a tomar el yugo de Cristo. El yugo era instrumento de trabajo para animales de carga; Cristo lo transforma en descanso. \"Aprended de mí, que soy manso y humilde de corazón\". El descanso no es inactividad, sino discipulado bajo el Maestro manso."
     }
   ],
@@ -6453,7 +6464,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo transforma la Pascua. El pan y la copa son ahora su cuerpo y su sangre. El verdadero Cordero pascual es él. La Cena es memorial de su muerte, pero también banquete anticipado del Reino (Mt 26:29). No beberé más de este fruto de la vid hasta aquel día."
     },
     {
-      "author": "Herman Bavinck · Nuevos Comentarios a Heidelberg",
+      "author": "Síntesis basada en Herman Bavinck (Nuevos Comentarios a Heidelberg)",
       "text": "La Cena del Señor (Mt 26:26-28) instituye el nuevo pacto con sangre. Cristo no solo enseña, sino que instituye un sacramento: signo y sello del pacto. \"Para perdón de pecados\" — el nuevo pacto se funda en expiación. No hay pacto sin sangre (Heb 9:22)."
     }
   ],
@@ -6463,7 +6474,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La Palabra es única, pero los corazones son cuatro. La diferencia no está en la semilla, sino en el suelo. El camino = corazón endurecido. Pedregal = superficial. Espinos = dividido. Buena tierra = preparado por la gracia. El fruto varía: 30, 60, 100."
     },
     {
-      "author": "Klyne Snodgrass · Historias con Intención",
+      "author": "Síntesis basada en Klyne Snodgrass (Historias con Intención)",
       "text": "La parábola del sembrador (Mt 13:1-23) es clave hermenéutica para todas las parábolas: explica por qué algunas personas responden y otras no. La semilla es la Palabra del Reino. Los cuatro suelos representan cuatro respuestas humanas, no cuatro tipos de personas inmutables."
     }
   ],
@@ -6473,7 +6484,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La parábola del trigo y la cizaña enseña que el Reino convive con el mal hasta el juicio final. Cristo prohíbe el celo inquisitorial: arrancar la cizaña daña el trigo. La Iglesia visible es campo mixto; la separación es escatológica."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "La parábola del trigo y la cizaña (Mt 13:24-30, 36-43) enseña que el Reino convive con el mal hasta el juicio final. Cristo prohíbe el celo inquisitorial. La Iglesia visible es campo mixto; la separación es escatológica, obra de ángeles, no de hombres."
     }
   ],
@@ -6483,7 +6494,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El Reino no purga inmediatamente el mal. Convive con la cizaña hasta la siega. Cristo prohíbe el celo inquisitorial: arrancar la cizaña es dañar el trigo. El juicio final separará; la Iglesia es campo mixto."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "La parábola del trigo y la cizaña (Mt 13:24-30, 36-43) enseña que el Reino convive con el mal hasta el juicio final. Cristo prohíbe el celo inquisitorial: arrancar la cizaña (falsos creyentes) daña el trigo (verdaderos creyentes). La Iglesia visible es campo mixto."
     }
   ],
@@ -6493,7 +6504,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La levadura obra oculta pero transformadora. El Reino no se impone por fuerza, sino que penetra. Tres medidas: mucha harina. La Iglesia transforma el mundo desde dentro, no desde fuera."
     },
     {
-      "author": "George Ladd · Evangelio del Reino",
+      "author": "Síntesis basada en George Ladd (Evangelio del Reino)",
       "text": "La parábola de la levadura (Mt 13:33) enseña que el Reino crece de forma oculta pero transformadora. Tres medidas de harina era cantidad enorme (cf. Gn 18:6): la levadura penetra todo. El Reino no se impone por fuerza externa, sino que transforma desde dentro."
     }
   ],
@@ -6503,7 +6514,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El Reino vale más que todo lo que se posee. No es mérito encontrarlo, sino gracia. Pero una vez hallado, exige renuncia gozosa. El que ve el tesoro vende todo sin tristeza. La fe no es cálculo: el que ve el tesoro vende todo."
     },
     {
-      "author": "Klyne Snodgrass · Historias con Intención",
+      "author": "Síntesis basada en Klyne Snodgrass (Historias con Intención)",
       "text": "La parábola del tesoro escondido (Mt 13:44) enseña el valor inestimable del Reino. El hallazgo es casual (no se buscaba), pero la respuesta es total: vende todo. La gracia del Reino es inmerecida, pero la respuesta a la gracia es absoluta."
     }
   ],
@@ -6513,7 +6524,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La perla es Cristo, o el Reino, o la fe. Una sola cosa necesaria. El mercader la encuentra buscándola, como el tesoro por casualidad: ambas son formas de gracia. Vendlo todo = la conversión entera. No hay parcialidad en el Reino."
     },
     {
-      "author": "Klyne Snodgrass · Historias con Intención",
+      "author": "Síntesis basada en Klyne Snodgrass (Historias con Intención)",
       "text": "La parábola de la perla de gran precio (Mt 13:45-46) muestra el valor supremo del Reino. A diferencia del tesoro (hallado casualmente), la perla es buscada por un mercader. Ambas parábolas enseñan lo mismo: el Reino vale más que todo, y quien lo encuentra vende todo."
     }
   ],
@@ -6523,7 +6534,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La red recoge de todo; el juicio separa al final. La Iglesia visible contiene peces buenos y malos. No nos toca a nosotros separar ahora, sino predicar. La separación es escatológica, obra de ángeles, no de hombres."
     },
     {
-      "author": "R.T. France · Comentario a Mateo",
+      "author": "Síntesis basada en R.T. France (Comentario a Mateo)",
       "text": "La parábola de la red (Mt 13:47-50) refuerza la del trigo y la cizaña: el Reino convive con el mal hasta el juicio final. La red recoge todo tipo de peces; la separación se hace al final, por ángeles. La Iglesia visible es mixta; Dios juzga al final."
     }
   ],
@@ -6533,7 +6544,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La viña es Israel. Los labradores son los líderes. Los siervos son los profetas. El Hijo es Cristo. La piedra rechazada se vuelve cabeza del ángulo. El Reino pasa a los gentiles productores de fruto."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "La parábola de los labradores (Mt 21:33-46) es alegoría: la viña es Israel (Is 5), los labradores son los líderes, los siervos son los profetas, el Hijo es Cristo. La piedra rechazada (Sal 118:22) se vuelve cabeza del ángulo. El Reino pasa a gentiles productores de fruto."
     }
   ],
@@ -6543,7 +6554,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Las bodas del Cordero reúnen a todos: primero los invitados (Israel) que rehusaron; luego los de los caminos (gentiles). Pero no basta entrar: hace falta el vestido de boda (justicia de Cristo). Muchos llamados, pocos escogidos."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "La parábola de las bodas del hijo del rey (Mt 22:1-14) combina invitación universal (todos, buenos y malos) con exigencia particular (vestido de boda). Los primeros invitados (Israel) rehusaron; los segundos (gentiles) entraron. Pero no todos los que entran son elegidos: el vestido representa la justicia de Cristo."
     }
   ],
@@ -6553,7 +6564,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo resucitado reclama autoridad universal. Cumple Daniel 7:14. La Gran Comisión fluye de la autoridad: porque tiene todo poder, envía a todas las naciones. El bautismo trinitario marca la entrada al Reino. La enseñanza es continua. La promesa de presencia acompaña la misión."
     },
     {
-      "author": "John Stott · La Misión Cristiana en el Mundo Moderno",
+      "author": "Síntesis basada en John Stott (La Misión Cristiana en el Mundo Moderno)",
       "text": "La Gran Comisión (Mt 28:16-20) tiene cuatro elementos: ir, hacer discípulos, bautizar, enseñar. El verbo principal es \"mathēteusate\" (haced discípulos) — los demás son participios subordinados. La misión es integral: conversión + comunión + formación. La promesa \"yo estoy con vosotros\" garantiza que la misión no fracasará."
     }
   ],
@@ -6563,7 +6574,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Los Doce reciben autoridad para continuar el ministerio de Cristo. Predican el mismo mensaje: Reino cercano. Las señales confirman la Palabra. La gratuidad es ley: nada se cobró, nada se debe cobrar. Obra de gracia, no de comercio."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "Mateo 10:1-15 muestra la comisión de los Doce. Reciben autoridad sobre espíritus inmundos y enfermedades. Predican: \"el reino de los cielos se ha acercado\". La instrucción: no llevar oro ni plata ni alforja; depender de la hospitalidad. El obrero es digno de su alimento."
     }
   ],
@@ -6573,7 +6584,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La mies es abundante; los obreros escasos. La solución no es estratégica, sino de oración. Pedir al Señor de la mies que envíe obreros. La vocación nace de la intercesión. La urgencia espiritual precede al método."
     },
     {
-      "author": "John Stott · La Misión Cristiana",
+      "author": "Síntesis basada en John Stott (La Misión Cristiana)",
       "text": "Mateo 9:35-38 muestra a Cristo con compasión por las multitudes \"como ovejas sin pastor\". La mies es mucha, los obreros pocos. La solución: orar al Señor de la mies. La vocación misionera nace de la intercesión. El capítulo 10 sigue: la oración se responde con envío."
     }
   ],
@@ -6583,7 +6594,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo toca al intocable. La lepra era exclusión total: religiosa, social, familiar. Cristo no solo cura; restaura. El toque impuro no contamina al Santo; el Santo purifica lo impuro. Cumple la Ley enviando al sacerdote."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "La sanidad del leproso (Mt 8:1-4) muestra a Cristo tocando al intocable. La lepra causaba exclusión total: religiosa, social, familiar. Cristo no se contamina al tocar; purifica. El mandato de mostrar al sacerdote cumple la Ley (Lv 14), pero testifica que el verdadero purificador ha venido."
     }
   ],
@@ -6593,7 +6604,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Un gentil romano enseña a Israel qué es fe. Cristo encuentra más fe en el centurión que en todo Israel. Las naciones entrarán al banquete de Abraham. La gracia no conoce fronteras étnicas. Muchos vendrán del oriente y del occidente."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "La sanidad del siervo del centurión (Mt 8:5-13) incluye la primera afirmación explícita de la inclusión de los gentiles: \"muchos vendrán del oriente y del occidente, y se sentarán con Abraham... en el reino de los cielos\". Un gentil romano enseña a Israel qué es fe."
     }
   ],
@@ -6603,7 +6614,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Los salmos atribuyen a Dios el calmar el mar. Cristo lo hace con una palabra. Los discípulos preguntan: ¿qué hombre es este? La respuesta es teológica: este hombre es Dios. La creación reconoce a su Creador."
     },
     {
-      "author": "Richard Bauckham · Jesús y el Dios de Israel",
+      "author": "Síntesis basada en Richard Bauckham (Jesús y el Dios de Israel)",
       "text": "La calma de la tempestad (Mt 8:23-27) atribuye a Cristo lo que el AT atribuía solo a Yahvé (Sal 89:9, 107:29). Los discípulos preguntan: \"¿qué hombre es este?\". La respuesta es teológicamente explosiva: este hombre es Dios. Cristo tiene autoridad divina sobre el caos."
     }
   ],
@@ -6613,7 +6624,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Los demonios confiesan lo que los hombres tardan en reconocer: Jesús es Hijo de Dios. \"Antes de tiempo\" indica que hay un día de juicio señalado. Cristo ya tiene autoridad sobre los poderes oscuros. Los demonios le ruegan."
     },
     {
-      "author": "G.K. Beale · El Libro de las Revelaciones",
+      "author": "Síntesis basada en G.K. Beale (El Libro de las Revelaciones)",
       "text": "La liberación de los endemoniados gadarenos (Mt 8:28-34) muestra a Cristo con autoridad sobre los poderes demoníacos. Los demonios confiesan: \"Jesús, Hijo de Dios\" — lo que los hombres aún no reconocen. Cristo ya ejerce autoridad escatológica sobre los poderes."
     }
   ],
@@ -6623,7 +6634,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo toma la mano impura (cadáver) y da vida. Como Elías y Eliseo, pero con autoridad propia, no en oración a Dios. La muerte no puede resistir su voz. Es primicia de la resurrección final. La niña se levanta."
     },
     {
-      "author": "N.T. Wright · La Resurrección del Hijo de Dios",
+      "author": "Síntesis basada en N.T. Wright (La Resurrección del Hijo de Dios)",
       "text": "La resurrección de la hija de Jairo (Mt 9:18-26) muestra a Cristo con autoridad sobre la muerte. Como Elías (1 R 17) y Eliseo (2 R 4), pero con autoridad propia, no en oración a Dios. Cristo toma la mano del cadáver y da vida. Es primicia de la resurrección final."
     }
   ],
@@ -6633,7 +6644,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cinco panes, cinco mil alimentados. Cristo repite el milagro de Eliseo, pero mayor. La abundancia mesiánica. Los discípulos son mediadores: reciben de Cristo, dan al pueblo. Cristo bendice, parte, da; los discípulos distribuyen."
     },
     {
-      "author": "Herman Ridderbos · El Matrimonio del Cordero",
+      "author": "Síntesis basada en Herman Ridderbos (El Matrimonio del Cordero)",
       "text": "La multiplicación de panes (Mt 14:13-21) cumple el tipo de Eliseo (2 R 4:42-44) pero lo supera. Cristo es el verdadero dador de pan mesiánico. Los doce canastos sobrantes representan a las doce tribus: hay abundancia para todo Israel. Anticipa la Cena del Señor."
     }
   ],
@@ -6643,7 +6654,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Pedro confiesa: \"Tú eres el Cristo, el Hijo del Dios viviente\". Cristo responde: \"sobre esta roca edificaré mi iglesia\". ¿Qué roca? No la persona de Pedro, sino la confesión de Pedro. La fe de Pedro es la primera piedra de la Iglesia."
     },
     {
-      "author": "R.C. Sproul · La Verdad del Evangelio",
+      "author": "Síntesis basada en R.C. Sproul (La Verdad del Evangelio)",
       "text": "El juego de palabras en Mateo 16:18 es significativo: \"Petros\" (piedra, masc.) y \"petra\" (roca maciza, fem.). Cristo edifica sobre la roca, no sobre la piedrita. La lectura más bíblica y ecuménica: la confesión \"Cristo es el Hijo de Dios\" es la roca fundacional."
     }
   ],
@@ -6653,7 +6664,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Las llaves son el ministerio de la Palabra: predicar el Evangelio, retener o remitir pecados. No es poder arbitrario, sino declaración del juicio de Dios. La Iglesia no crea verdad; la reconoce y la administra. Atar y desatar = interpretar la Escritura con autoridad."
     },
     {
-      "author": "Herman Ridderbos · El Matrimonio del Cordero",
+      "author": "Síntesis basada en Herman Ridderbos (El Matrimonio del Cordero)",
       "text": "Las llaves del Reino (Mt 16:19) representan autoridad de administración. En el judaísmo, \"atar y desatar\" significaba interpretar la ley y excomulgar o readmitir. Cristo da esta autoridad a Pedro (y a la Iglesia, Mt 18:18). No es poder arbitrario, sino ministerio de la Palabra."
     }
   ],
@@ -6663,7 +6674,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "A partir de la confesión de Pedro, Jesús abre el libro de su pasión. Necesidad: el Mesías debe padecer. Pedro es Pedro según la carne: escandalizado. Satanás = tropiezo. La cruz antes que la corona. \"¡Quítate de delante de mí, Satanás!\"."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 16:21 marca el punto de inflexión del Evangelio: \"desde entonces comenzó Jesús a declarar... que le era necesario ir a Jerusalén y padecer... y ser muerto, y resucitar al tercer día\". Pedro, que acaba de confesar, ahora reprende. La cruz es escándalo aun para los discípulos."
     }
   ],
@@ -6673,7 +6684,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La cruz era instrumento de vergüenza y muerte. Cristo la convierte en símbolo de discipulado. Negarse a sí mismo es soltar el yo como centro. Tomar la cruz es aceptar el juicio del yo. Seguir es confiar en quien va delante."
     },
     {
-      "author": "Dietrich Bonhoeffer · El Precio del Discipulado",
+      "author": "Síntesis basada en Dietrich Bonhoeffer (El Precio del Discipulado)",
       "text": "Mateo 16:24 (\"si alguno quiere venir en pos de mí, niéguese a sí mismo, y tome su cruz, y sígame\") define el discipulado. La cruz no es una carga general, sino muerte al yo. \"Cuando Cristo llama a un hombre, le llama a venir y morir\". La gracia barata es negación de la cruz."
     }
   ],
@@ -6683,7 +6694,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La transfiguración anticipa la gloria de la resurrección. Cristo muestra su gloria divina a tres testigos antes de la cruz, para que recordaran en la pasión quién era. Moisés (Ley) y Elías (Profetas) testifican. La voz del Padre: \"A él oíd\"."
     },
     {
-      "author": "Richard Bauckham · Jesús y el Dios de Israel",
+      "author": "Síntesis basada en Richard Bauckham (Jesús y el Dios de Israel)",
       "text": "La transfiguración (Mt 17:1-9) es teofanía. Cristo resplandece como el sol — atributo divino (cf. Sal 104:2). La voz del Padre identifica al Hijo y manda escucharle. Es ratificación del bautismo: el Padre confirma al Hijo antes de la cruz. La nube es shekinah."
     }
   ],
@@ -6693,7 +6704,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La oveja perdida es el pecador. El Pastor no espera que vuelva, sino que sale a buscarla. Las 99 en el monte son los justos. La voluntad del Padre es que ninguno se pierda: el Evangelio es de búsqueda, no de espera."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "La parábola de la oveja perdida (Mt 18:10-14) muestra el corazón del Pastor. No es la oveja que vuelve, sino el Pastor que sale a buscar. \"No es la voluntad de vuestro Padre que se pierda uno de estos pequeños\". La Iglesia debe buscar al descarriado."
     }
   ],
@@ -6703,7 +6714,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Lamec prometió venganza setenta veces siete; Cristo promete perdón setenta veces siete. El Evangelio invierte el orden caído. El perdón no tiene límite, porque el nuestro ha sido infinito. La parábola del siervo cruel lo confirma."
     },
     {
-      "author": "Herman Bavinck · Nuevos Comentarios a Heidelberg",
+      "author": "Síntesis basada en Herman Bavinck (Nuevos Comentarios a Heidelberg)",
       "text": "Mateo 18:21-35 responde a Pedro sobre cuántas veces perdonar. \"Setenta veces siete\" = sin límite. La parábola del siervo que fue perdonado una deuda enorme pero no perdonó a su consiervo una pequeña muestra la lógica del Reino: quien ha sido perdonado mucho, debe perdonar mucho."
     }
   ],
@@ -6713,7 +6724,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La disciplina es proceso de restauración, no de castigo. Testigos, Iglesia, oración. La presencia de Cristo en medio de dos o tres no es genérica: es su presencia judicial en la disciplina. La Iglesia es su tribunal de gracia."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 18:15-20 establece el proceso de disciplina: confrontación privada, luego con testigos, luego ante la Iglesia. El objetivo es \"ganar al hermano\" (restauración, no castigo). \"Donde están dos o tres congregados en mi nombre, allí estoy yo\" asegura la presencia de Cristo en la disciplina eclesial."
     }
   ],
@@ -6723,7 +6734,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "El niño es figura de dependencia y confianza. El Reino no se entra por mérito, sino por humildad. Volverse como niño es reconocer la propia pobreza espiritual. Cristo se identifica con el niño: recibirlo es recibir a Cristo."
     },
     {
-      "author": "D.A. Carson · Comentario a Mateo",
+      "author": "Síntesis basada en D.A. Carson (Comentario a Mateo)",
       "text": "Mateo 18:1-5 usa al niño como modelo del discípulo. No la inocencia del niño (los niños judíos no eran idealizados), sino su dependencia y falta de status. \"Si no os volvéis y os hacéis como niños, no entraréis en el reino de los cielos\". La humildad es la puerta del Reino."
     }
   ],
@@ -6733,7 +6744,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La mujer unge a Jesús para su sepultura sin saberlo. Su amor es profético. Criticada por los discípulos, defendida por Cristo. El Evangelio se predicará y se recordará su obra. La devoción precede a la doctrina."
     },
     {
-      "author": "Craig Keener · Comentario a Mateo",
+      "author": "Síntesis basada en Craig Keener (Comentario a Mateo)",
       "text": "La unción en Betania (Mt 26:6-13) es profética: la mujer unge a Jesús \"para prepararme para la sepultura\". Jesús interpreta su acto como anticipación de su muerte. \"Dondequiera que se predique este evangelio, también se contará lo que ésta ha hecho\". La devoción es memoria perpetua."
     }
   ],
@@ -6743,7 +6754,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo transforma la Pascua. El pan y la copa son ahora su cuerpo y su sangre. El verdadero Cordero pascual es él. La Cena es memorial de su muerte, pero también banquete anticipado del Reino. No beberé más de este fruto de la vid hasta aquel día."
     },
     {
-      "author": "Herman Bavinck · Nuevos Comentarios a Heidelberg",
+      "author": "Síntesis basada en Herman Bavinck (Nuevos Comentarios a Heidelberg)",
       "text": "La última cena (Mt 26:17-30) transforma la Pascua judía en Cena del Señor. Cristo es el verdadero Cordero pascual. El pan = cuerpo. La copa = sangre del nuevo pacto. \"Haced esto en memoria de mí\" instituye un sacramento: signo y sello del nuevo pacto."
     }
   ],
@@ -6753,7 +6764,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo ora como hombre verdadero. La copa es la ira de Dios sobre el pecado. No rehúsa la voluntad del Padre, sino que la abraza. La oración de Getsemaní es modelo: \"no como yo quiero, sino como tú\". La obediencia hasta la cruz."
     },
     {
-      "author": "Donald Macleod · Cristo Crucificado",
+      "author": "Síntesis basada en Donald Macleod (Cristo Crucificado)",
       "text": "Getsemaní (Mt 26:36-46) muestra a Cristo orando como hombre verdadero. \"Esta copa\" es la ira de Dios sobre el pecado. Cristo no rehúsa la voluntad del Padre, sino que la abraza: \"no como yo quiero, sino como tú\". La oración es modelo de sumisión. La obediencia de Cristo va hasta la cruz."
     }
   ],
@@ -6773,7 +6784,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo ante Pilato es el Siervo silencioso. Confiesa su realeza, pero redefine: \"mi reino no es de este mundo\" (Jn 18:36). Barrabás es liberado; el Justo condenado. El gran intercambio: culpable libre, inocente muerto."
     },
     {
-      "author": "John Stott · La Cruz de Cristo",
+      "author": "Síntesis basada en John Stott (La Cruz de Cristo)",
       "text": "Mateo 27:11-26 muestra a Cristo ante Pilato. Jesús confiesa su realeza pero redefine su naturaleza: su reino es espiritual, no político. La liberación de Barrabás y condena de Cristo es el \"gran intercambio\": el culpable queda libre, el Justo es condenado. Esto prefigura la sustitución penal."
     }
   ],
@@ -6783,7 +6794,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo clama el inicio del Salmo 22. No abandono metafísico, sino judicial: carga el pecado de los suyos. El Padre vuelve su rostro para reconciliar al mundo. La oscuridad es santo juicio. En este grito nace la salvación."
     },
     {
-      "author": "Donald Macleod · Cristo Crucificado",
+      "author": "Síntesis basada en Donald Macleod (Cristo Crucificado)",
       "text": "Mateo 27:46 cita el Salmo 22:1: \"Dios mío, ¿por qué me has desamparado?\". Cristo no abandona la filiación, sino que experimenta el abandono judicial que el pecador merece. El Padre vuelve su rostro al Hijo que carga el pecado. En este grito de abandono nace nuestra salvación."
     }
   ],
@@ -6793,7 +6804,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Dios rasga el velo, no el hombre (\"de arriba abajo\"). El velo era del Lugar Santísimo. Su rasgamiento es teológico: el acceso al Padre está abierto por la muerte de Cristo. Cumple la tipología del AT. El templo antiguo caduca."
     },
     {
-      "author": "N.T. Wright · Jesús y la Victoria de Dios",
+      "author": "Síntesis basada en N.T. Wright (Jesús y la Victoria de Dios)",
       "text": "El rasgamiento del velo del templo (Mt 27:51) es teológicamente significativo: indica el fin del sistema del templo. Dios rasga el velo \"de arriba abajo\", no los hombres. El acceso a Dios ya no es por sacerdocio levítico y sacrificios, sino por la sangre de Cristo."
     }
   ],
@@ -6803,7 +6814,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "La tumba vacía es prueba de la victoria. Cristo resucita por su propio poder, pero el Padre le levanta. Cumple el Salmo 16: \"no dejarás mi alma en el Hades\". Las mujeres son primeras testigos: la gracia invierte el orden social."
     },
     {
-      "author": "N.T. Wright · La Resurrección del Hijo de Dios",
+      "author": "Síntesis basada en N.T. Wright (La Resurrección del Hijo de Dios)",
       "text": "La resurrección de Cristo (Mt 28:1-10) no es reanimación (como Lázaro), sino el inicio de la nueva creación. Es el primer evento escatológico: el final de la muerte ha comenzado en Cristo. La tumba vacía y las apariciones son evidencia histórica. La resurrección confirma que la cruz fue victoria."
     }
   ],
@@ -6813,7 +6824,7 @@ const ADDITIONAL_COMMENTS = {
       "text": "Cristo es la piedra angular que une judío y gentil en un solo pueblo sacerdotal. Ya no hay casta sacerdotal; todos los creyentes son sacerdotes. Cada cristiano ofrece sacrificios espirituales y tiene acceso directo al Padre por el único Mediador."
     },
     {
-      "author": "Martin Lutero · A la Nobleza Cristiana",
+      "author": "Síntesis basada en Martin Lutero (A la Nobleza Cristiana)",
       "text": "1 Pedro 2:9 establece el sacerdocio universal de todos los creyentes. No hay casta sacerdotal en el nuevo pacto. Cada cristiano tiene acceso directo a Dios por Cristo. El sacerdocio católico romano de orden es negación del sacerdocio único de Cristo y del sacerdocio universal de los creyentes."
     }
   ]
