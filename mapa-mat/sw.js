@@ -1,13 +1,11 @@
-const CACHE_NAME = 'mateo-mapa-v15';
-const ASSETS = [
-  './',
+const CACHE_NAME = 'mateo-mapa-v17';
+const ASSETS = ['../common.css', 'data.js', 'app.js', './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './favicon-32.png'
-];
+  './favicon-32.png',];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
