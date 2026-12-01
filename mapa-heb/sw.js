@@ -1,15 +1,13 @@
 // Service Worker · Hebreos Mapa Interactivo
 // Cache-first strategy for offline use
-const CACHE_NAME = 'hebreos-mapa-v15';
-const ASSETS = [
-  './',
+const CACHE_NAME = 'hebreos-mapa-v17';
+const ASSETS = ['../common.css', 'data.js', 'app.js', './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './favicon-32.png'
-];
+  './favicon-32.png',];
 
 // Install: pre-cache the app shell
 self.addEventListener('install', event => {
