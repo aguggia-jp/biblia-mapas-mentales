@@ -5189,8 +5189,18 @@ showNodeDetails = function(node) {
     // so BibleGateway shows the whole chapter as context
     const chapterMatch = ref.match(/^([^\d]+\d+):/);
     const contextRef = chapterMatch ? chapterMatch[1].trim() : ref.replace(/,/g, '').replace(/\s+/g, ' ').trim();
+    // Normalize book abbreviations that BibleGateway doesn't recognize (e.g., 'Gál' -> 'Gálatas')
+    const _bookMatch = contextRef.match(/^([^\d]+)(\d+)$/);
+    let normalizedRef = contextRef;
+    if (_bookMatch) {
+      const _abbrMap = { 'Gál': 'Gálatas' };
+      const _bookName = _bookMatch[1].trim();
+      if (_abbrMap[_bookName]) {
+        normalizedRef = _abbrMap[_bookName] + ' ' + _bookMatch[2];
+      }
+    }
     // Build BibleGateway URL
-    const bgUrl = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(contextRef) + '&version=RVR1960&interface=print&lang=es';
+    const bgUrl = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(normalizedRef) + '&version=RVR1960&interface=print&lang=es';
     const link = document.createElement('a');
     link.href = bgUrl;
     link.target = '_blank';
