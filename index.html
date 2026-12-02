@@ -3,1047 +3,1152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mapas Bíblicos · Mapas interactivos por libro</title>
+<title>Mapas Bíblicos Interactivos · Estudio tipológico libro por libro</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mapas Bíblicos">
+<meta name="description" content="Mapas interactivos para el estudio bíblico libro por libro. De la sombra a la realidad en Cristo.">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 
-:root{
-  --bg:#0b0f14;
-  --bg-2:#0f1620;
-  --panel:#121a24;
-  --panel-2:#1a2434;
-  --border:#223040;
-  --text:#e6edf3;
-  --muted:#8b9bb0;
-  --at:#e0a862;        --at-glow:rgba(224,168,98,.45);
-  --cristo:#ff5c5c;    --cristo-glow:rgba(255,92,92,.45);
-  --iglesia:#3ddc84;   --iglesia-glow:rgba(61,220,132,.45);
-  --pacto:#58a6ff;     --pacto-glow:rgba(88,166,255,.45);
-  --esperanza:#b87cff; --esperanza-glow:rgba(184,124,255,.45);
-  --safe-top:env(safe-area-inset-top,0px);
-  --safe-bottom:env(safe-area-inset-bottom,0px);
-  --safe-left:env(safe-area-inset-left,0px);
-  --safe-right:env(safe-area-inset-right,0px);
+/* ============================================================
+   MAPAS BÍBLICOS INTERACTIVOS — Landing page styles
+   Estilo: moderno minimalista (Notion/Linear) sobre tema oscuro.
+   Mobile-first · glassmorphism sutil · max-width 1200px.
+   ============================================================ */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #0b0f14;
+  --bg-2: #0f1620;
+  --panel: #121a24;
+  --panel-2: #1a2434;
+  --border: #223040;
+  --text: #e6edf3;
+  --muted: #8b9bb0;
+  --at: #e0a862;
+  --cristo: #ff5c5c;
+  --iglesia: #3ddc84;
+  --pacto: #58a6ff;
+  --esperanza: #b87cff;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --maxw: 1200px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --glass: rgba(18, 26, 36, 0.55);
+  --glass-strong: rgba(15, 22, 32, 0.78);
+  --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  padding-bottom: calc(var(--safe-bottom));
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
   background:
-    radial-gradient(1400px 700px at 5% -10%, rgba(224,168,98,.10), transparent 60%),
-    radial-gradient(1400px 700px at 50% -10%, rgba(255,92,92,.08), transparent 60%),
-    radial-gradient(1400px 700px at 95% -10%, rgba(61,220,132,.10), transparent 60%),
-    var(--bg);
-  color:var(--text);
-  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-  line-height:1.55;
-  min-height:100vh;
-  padding:calc(20px + var(--safe-top)) calc(20px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(20px + var(--safe-left));
+    radial-gradient(42rem 42rem at 12% 8%,  rgba(224, 168, 98, 0.10), transparent 60%),
+    radial-gradient(38rem 38rem at 88% 12%, rgba(255, 92, 92, 0.10), transparent 60%),
+    radial-gradient(40rem 40rem at 8% 92%,  rgba(61, 220, 132, 0.08), transparent 60%),
+    radial-gradient(46rem 46rem at 82% 85%, rgba(88, 166, 255, 0.10), transparent 60%),
+    radial-gradient(36rem 36rem at 50% 48%, rgba(184, 124, 255, 0.07), transparent 60%);
 }
 
-/* Topbar */
-.topbar{
-  position:sticky;top:0;left:0;right:0;
-  background:rgba(11,15,20,.92);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  padding:10px 18px;
-  margin:-20px -20px 20px;
-  padding-top:calc(10px + var(--safe-top));
-  padding-left:calc(18px + var(--safe-left));
-  padding-right:calc(18px + var(--safe-right));
-  z-index:50;
-  display:flex;align-items:center;gap:14px;
-  flex-wrap:wrap;
-}
-.topbar a{
-  color:var(--muted);
-  text-decoration:none;
-  font-size:.78rem;font-weight:600;letter-spacing:.4px;
-  text-transform:uppercase;
-  display:inline-flex;align-items:center;gap:5px;
-  transition:.18s;
-}
-.topbar a:hover{color:var(--text)}
-.topbar .home-link::before{content:"←";font-size:.95rem}
-.topbar h1{
-  font-size:1.1rem;font-weight:700;
-  background:linear-gradient(90deg,var(--at),var(--cristo),var(--iglesia),var(--pacto),var(--esperanza));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  letter-spacing:.3px;
-  flex:1;
-}
-.topbar .badge{
-  font-size:.66rem;font-weight:700;
-  padding:3px 10px;border-radius:11px;
-  letter-spacing:.8px;text-transform:uppercase;
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 
+/* ============================================================
+   1 · TOPBAR
+   ============================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 15, 20, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(34, 48, 64, 0.55);
+  padding-top: var(--safe-top);
+}
+.topbar-inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  font-size: 0.975rem;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(140deg, var(--cristo), var(--at));
+  box-shadow: 0 0 14px -2px rgba(255, 92, 92, 0.55);
+  flex: none;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-left: auto;
+}
+.nav a {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s var(--ease);
+}
+.nav a:hover { color: var(--text); }
+.nav a:focus-visible { outline: 2px solid var(--pacto); outline-offset: 4px; border-radius: 4px; }
 
-/* Hero */
-.hero{
-  text-align:center;
-  margin:20px auto 32px;
-  max-width:900px;
+.badge-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(61, 220, 132, 0.12);
+  color: var(--iglesia);
+  border: 1px solid rgba(61, 220, 132, 0.32);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  box-shadow: 0 0 16px -4px rgba(61, 220, 132, 0.4);
 }
-.hero h1{
-  font-size:clamp(1.7rem, 4vw, 2.6rem);
-  font-weight:700;
-  background:linear-gradient(90deg,var(--at),var(--cristo),var(--iglesia),var(--pacto),var(--esperanza));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  letter-spacing:.5px;
-  margin-bottom:8px;
+.badge-progress::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--iglesia);
+  box-shadow: 0 0 8px var(--iglesia);
+  animation: pulse 2s var(--ease) infinite;
 }
-.hero .subtitle{
-  color:var(--muted);
-  font-size:.92rem;font-style:italic;
-  margin-bottom:14px;
-}
-.hero .stats{
-  font-size:.78rem;color:var(--muted);
-  display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;
-}
-.hero .stats b{color:var(--text);font-weight:700}
-
-/* Legend */
-.legend{
-  display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
-  margin:14px 0 8px;font-size:.74rem;color:var(--muted);
-}
-.legend-item{display:inline-flex;align-items:center;gap:5px}
-.legend-item em{opacity:.7;font-style:normal}
-.legend-item .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-
-/* Division */
-.division{
-  margin:0 auto 36px;
-  max-width:1300px;
-}
-.division-title{
-  font-size:.95rem;font-weight:700;
-  color:var(--text);
-  letter-spacing:2px;text-transform:uppercase;
-  margin-bottom:14px;
-  padding-bottom:8px;
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:10px;
-}
-.division-title .count{
-  font-size:.74rem;font-weight:500;color:var(--muted);
-  text-transform:none;letter-spacing:.3px;
-}
-
-/* Books grid */
-.books-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:12px;
-}
-.book-card{
-  background:linear-gradient(180deg,var(--panel),var(--bg-2));
-  border:1px solid var(--border);
-  border-left:3px solid var(--cat-color, var(--muted));
-  border-radius:10px;
-  padding:14px 14px 12px;
-  text-decoration:none;color:var(--text);
-  display:flex;flex-direction:column;gap:8px;
-  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-  min-height:130px;
-  position:relative;
-}
-.book-card:hover{
-  transform:translateY(-2px);
-  border-color:var(--cat-color);
-  box-shadow:0 6px 22px -6px var(--cat-glow);
-}
-.book-card[data-cat="at"]{--cat-color:var(--at);--cat-glow:var(--at-glow)}
-.book-card[data-cat="cristo"]{--cat-color:var(--cristo);--cat-glow:var(--cristo-glow)}
-.book-card[data-cat="iglesia"]{--cat-color:var(--iglesia);--cat-glow:var(--iglesia-glow)}
-.book-card[data-cat="pacto"]{--cat-color:var(--pacto);--cat-glow:var(--pacto-glow)}
-.book-card[data-cat="esperanza"]{--cat-color:var(--esperanza);--cat-glow:var(--esperanza-glow)}
-
-.book-card.coming-soon{
-  opacity:.5;
-  cursor:not-allowed;
-}
-.book-card.coming-soon:hover{
-  transform:none;
-  border-color:var(--border);
-  box-shadow:none;
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
-.book-header{
-  display:flex;justify-content:space-between;align-items:start;gap:8px;
+/* ============================================================
+   2 · HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  padding: 5.5rem 0 4.5rem;
+  overflow: hidden;
 }
-.book-header h3{
-  font-size:.98rem;font-weight:600;color:#fff;line-height:1.25;
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0 auto;
+  height: 70%;
+  background: radial-gradient(50rem 30rem at 50% 0%, rgba(88, 166, 255, 0.08), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
 }
-.cat-dot{
-  width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:5px;
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  margin-bottom: 1.5rem;
 }
-.book-summary{
-  font-size:.78rem;color:var(--muted);
-  line-height:1.45;flex:1;
+.hero-eyebrow::before {
+  content: "";
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--pacto);
+  box-shadow: 0 0 8px var(--pacto);
 }
-.book-footer{
-  display:flex;justify-content:space-between;align-items:center;gap:6px;
-  margin-top:auto;
+.hero-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  background: linear-gradient(180deg, #ffffff 0%, #aab6c4 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.cat-tag{
-  font-size:.62rem;font-weight:700;
-  padding:2px 7px;border-radius:8px;
-  border:1px solid;letter-spacing:.5px;text-transform:uppercase;
+.hero-subtitle {
+  margin: 0 0 2.5rem;
+  max-width: 38rem;
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  color: var(--muted);
+  line-height: 1.6;
 }
-.status-pill{
-  font-size:.6rem;font-weight:600;
-  color:var(--muted);
-  letter-spacing:.5px;text-transform:uppercase;
-}
-.book-card.available .status-pill{color:var(--iglesia)}
+.hero-subtitle b { color: var(--text); font-weight: 600; }
 
-footer{
-  text-align:center;color:var(--muted);
-  font-size:.78rem;margin-top:50px;padding-top:20px;
-  border-top:1px solid var(--border);
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  max-width: 48rem;
+}
+.stat {
+  padding: 1rem 1.15rem;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.stat-num {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  line-height: 1.1;
+}
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
 }
 
-@media (max-width:600px){
-  body{padding:10px 10px 30px}
-  .topbar{margin:-10px -10px 16px;padding:8px 10px}
-  .hero{margin:14px auto 24px}
-  .books-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .book-card{padding:11px 11px 10px;min-height:115px}
-  .book-header h3{font-size:.88rem}
-  .book-summary{font-size:.72rem}
-  .cat-tag{font-size:.56rem}
-  .status-pill{font-size:.54rem}
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
+              background 0.2s var(--ease), border-color 0.2s var(--ease);
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:focus-visible { outline: 2px solid var(--pacto); outline-offset: 3px; }
+.btn-primary {
+  background: linear-gradient(180deg, #f2f6fb, #d7e1ec);
+  color: #0b0f14;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset,
+              0 10px 26px -10px rgba(120, 170, 255, 0.5);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset,
+              0 14px 34px -10px rgba(120, 170, 255, 0.6);
+}
+.btn-secondary {
+  background: var(--glass);
+  color: var(--text);
+  border-color: var(--border);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: #2f425a;
+  background: rgba(26, 36, 52, 0.75);
+}
+#installBtn { display: none; }
+#installBtn.ready { display: inline-flex; }
+
+/* ============================================================
+   Secciones genéricas
+   ============================================================ */
+.section { padding: 4rem 0; }
+.section-head { margin-bottom: 2rem; max-width: 42rem; }
+.section-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.section-desc { margin: 0; color: var(--muted); font-size: 1rem; }
+
+/* ============================================================
+   3 · NIVELES DE PROFUNDIDAD
+   ============================================================ */
+.niveles { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.nivel {
+  --nivel: var(--iglesia);
+  position: relative;
+  padding: 1.6rem 1.5rem 1.6rem 1.75rem;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
+              box-shadow 0.2s var(--ease);
+}
+.nivel::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--nivel);
+  box-shadow: 0 0 16px var(--nivel);
+}
+.nivel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(18rem 12rem at 100% 0%, color-mix(in srgb, var(--nivel) 12%, transparent), transparent 60%);
+  pointer-events: none;
+}
+.nivel:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--nivel) 40%, var(--border));
+  box-shadow: var(--shadow-md), 0 0 30px -12px var(--nivel);
+}
+.nivel[data-nivel="basico"]     { --nivel: var(--iglesia); }
+.nivel[data-nivel="intermedio"] { --nivel: var(--pacto); }
+.nivel[data-nivel="avanzado"]   { --nivel: var(--esperanza); }
+.nivel-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 0.85rem;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--nivel) 55%, transparent));
+}
+.nivel-name {
+  margin: 0 0 0.35rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.nivel-desc { margin: 0; color: var(--muted); font-size: 0.925rem; }
+
+/* ============================================================
+   4 · LIBROS DISPONIBLES
+   ============================================================ */
+.grid-books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.card-book {
+  --cat: var(--iglesia);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.4rem;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
+              box-shadow 0.2s var(--ease);
+}
+.card-book:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--cat) 45%, var(--border));
+  box-shadow: var(--shadow-md), 0 0 30px -10px var(--cat);
+}
+.card-book[data-cat="at"]       { --cat: var(--at); }
+.card-book[data-cat="cristo"]   { --cat: var(--cristo); }
+.card-book[data-cat="iglesia"]  { --cat: var(--iglesia); }
+.card-book[data-cat="pacto"]    { --cat: var(--pacto); }
+.card-book[data-cat="esperanza"]{ --cat: var(--esperanza); }
+
+.card-book-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.card-book-name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.card-book-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  flex: 1;
+}
+.card-book-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--cat);
+  background: color-mix(in srgb, var(--cat) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat) 28%, transparent);
+}
+.tag::before {
+  content: "";
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--cat);
+}
+.status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--iglesia);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.status::before {
+  content: "";
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--iglesia);
+  box-shadow: 0 0 7px var(--iglesia);
+}
+
+/* ============================================================
+   5 · EN PREPARACIÓN (colapsable)
+   ============================================================ */
+.prep { padding-top: 1rem; }
+.prep details {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+.prep summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  transition: background 0.2s var(--ease);
+}
+.prep summary::-webkit-details-marker { display: none; }
+.prep summary:hover { background: rgba(26, 36, 52, 0.5); }
+.prep summary:focus-visible { outline: 2px solid var(--pacto); outline-offset: -2px; }
+.prep-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+}
+.prep details[open] .prep-chevron { transform: rotate(180deg); color: var(--text); }
+.prep-count {
+  margin-left: auto;
+  margin-right: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.prep-body { padding: 0 1.4rem 1.4rem; }
+
+.prep-group { margin-bottom: 1.5rem; }
+.prep-group:last-child { margin-bottom: 0; }
+.prep-group-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.65rem;
+}
+.prep-group-count {
+  font-weight: 400;
+  opacity: 0.7;
+  margin-left: 0.3rem;
+}
+
+.grid-prep {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+.prep-card {
+  --cat: var(--muted);
+  padding: 0.7rem 0.85rem;
+  background: rgba(18, 26, 36, 0.4);
+  border: 1px solid rgba(34, 48, 64, 0.6);
+  border-radius: var(--radius-sm);
+  opacity: 0.55;
+  transition: opacity 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.prep-card:hover { opacity: 0.85; border-color: color-mix(in srgb, var(--cat) 35%, var(--border)); }
+.prep-card[data-cat="at"]       { --cat: var(--at); }
+.prep-card[data-cat="cristo"]   { --cat: var(--cristo); }
+.prep-card[data-cat="iglesia"]  { --cat: var(--iglesia); }
+.prep-card[data-cat="pacto"]    { --cat: var(--pacto); }
+.prep-card[data-cat="esperanza"]{ --cat: var(--esperanza); }
+.prep-card-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: 0 0 0.15rem;
+  letter-spacing: -0.01em;
+}
+.prep-card-status {
+  font-size: 0.68rem;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.prep-card-status::before {
+  content: "";
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--muted);
+}
+
+/* ============================================================
+   6 · FOOTER
+   ============================================================ */
+.footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--border);
+  background: rgba(11, 15, 20, 0.5);
+  padding-bottom: var(--safe-bottom);
+}
+.footer-inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.footer-brand { color: var(--text); font-weight: 600; }
+.footer-sep { opacity: 0.4; }
+.footer-version {
+  font-variant-numeric: tabular-nums;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+.footer a { color: var(--muted); transition: color 0.2s var(--ease); }
+.footer a:hover { color: var(--text); }
+.footer-year { margin-left: auto; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .nav a { display: none; }
+  .hero { padding: 3.5rem 0 3rem; }
+  .section { padding: 3rem 0; }
+  .stats { gap: 0.7rem; }
+  .stat { padding: 0.85rem 0.9rem; }
+  .btn { flex: 1; }
+}
+@media (min-width: 641px) {
+  .niveles { grid-template-columns: repeat(3, 1fr); }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1024px) {
+  .hero { padding: 6.5rem 0 5.5rem; }
+  .section { padding: 5rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+  .card-book:hover, .nivel:hover, .btn:hover { transform: none; }
 }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <h1>Mapas Bíblicos</h1>
-  <span class="badge" style="background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted)">66 libros</span>
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"></span>
+      Mapas Bíblicos
+    </a>
+    <nav class="nav">
+      <a href="#libros">Libros</a>
+      <a href="herramientas.html">Herramientas</a>
+      <a href="acerca-de.html">Acerca de</a>
+    </nav>
+    <span class="badge-progress">15/66</span>
+  </div>
 </div>
 
 <header class="hero">
-  <h1>Mapas Bíblicos Interactivos</h1>
-  <p class="subtitle">Estudio tipológico libro por libro · De la sombra a la realidad en Cristo</p>
-  <div class="stats">
-    <span><b id="stat-total">66</b> libros</span>
-    <span><b id="stat-divisions">10</b> divisiones</span>
-    <span><b id="stat-available">5</b> disponibles</span>
-    <span><b id="stat-coming">61</b> en preparación</span>
-  </div>
-  <div class="legend" id="legend-bar">
-    <span class="legend-item"><i class="dot" style="background:#e0a862"></i> AT · Figura <em id="cat-at">(0/0)</em></span><span class="legend-item"><i class="dot" style="background:#ff5c5c"></i> Cristo <em id="cat-cristo">(0/0)</em></span><span class="legend-item"><i class="dot" style="background:#3ddc84"></i> Iglesia <em id="cat-iglesia">(0/0)</em></span><span class="legend-item"><i class="dot" style="background:#58a6ff"></i> Pacto / Promesa <em id="cat-pacto">(0/0)</em></span><span class="legend-item"><i class="dot" style="background:#b87cff"></i> Esperanza <em id="cat-esperanza">(0/0)</em></span>
+  <div class="container">
+    <span class="hero-eyebrow">Estudio tipológico · libro por libro</span>
+    <h1 class="hero-title">Mapas Bíblicos<br>Interactivos</h1>
+    <p class="hero-subtitle">De la sombra a la realidad en <b>Cristo</b>. Cada libro de la Biblia desplegado como mapa visual, con referencias cruzadas, comentarios clásicos y texto original griego.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num">15</span>
+        <span class="stat-label">libros disponibles</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">1.083</span>
+        <span class="stat-label">estudios</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">niveles de profundidad</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">66</span>
+        <span class="stat-label">libros en total</span>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a href="mapa-rom/index.html" class="btn btn-primary">Comenzar estudio →</a>
+      <button id="installBtn" class="btn btn-secondary">⬇ Instalar app</button>
+    </div>
   </div>
 </header>
 
+<section class="section" id="niveles">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Cómo funciona</span>
+      <h2 class="section-title">Tres niveles de profundidad</h2>
+      <p class="section-desc">Cada estudio se puede leer en tres niveles. Elegí el que mejor se ajuste a tu tiempo y formación.</p>
+    </div>
+    <div class="niveles">
+      <div class="nivel" data-nivel="basico">
+        <div class="nivel-icon">🌿</div>
+        <h3 class="nivel-name">Básico</h3>
+        <p class="nivel-desc">Versículos del pasaje + comentario clásico. Ideal para una primera lectura devocional.</p>
+      </div>
+      <div class="nivel" data-nivel="intermedio">
+        <div class="nivel-icon">🌊</div>
+        <h3 class="nivel-name">Intermedio</h3>
+        <p class="nivel-desc">Suma versiones comparativas (RVR · NVI · LBLA), glosario teológico y referencias cruzadas.</p>
+      </div>
+      <div class="nivel" data-nivel="avanzado">
+        <div class="nivel-icon">🔮</div>
+        <h3 class="nivel-name">Avanzado</h3>
+        <p class="nivel-desc">Incluye texto griego interlineal con análisis morfológico. Para estudio exegético profundo.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <section class="division">
-          <h2 class="division-title">Pentateuco <span class="count">(5)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-gen/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Génesis</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+<section class="section" id="libros">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Biblioteca</span>
+      <h2 class="section-title">Libros disponibles</h2>
+      <p class="section-desc">15 libros con estudios completos. Hacé clic en cualquiera para abrir su mapa interactivo.</p>
+    </div>
+    <div class="grid-books">
+            <a href="mapa-mat/index.html" class="card-book" data-cat="cristo">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Mateo</h3>
               </div>
-              <p class="book-summary">Principios: creación, pecado, promesa, patriarcas</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Jesús, el Mesías prometido a Israel</p>
+              <div class="card-book-foot">
+                <span class="tag">Cristo</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-exo/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Éxodo</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-mar/index.html" class="card-book" data-cat="cristo">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Marcos</h3>
               </div>
-              <p class="book-summary">Liberación de Egipto, entrega de la Ley, tabernáculo</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Jesús, el Siervo obediente</p>
+              <div class="card-book-foot">
+                <span class="tag">Cristo</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-lev/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Levítico</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-luc/index.html" class="card-book" data-cat="cristo">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Lucas</h3>
               </div>
-              <p class="book-summary">Santidad, sacerdocio, sacrificios, pureza</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Jesús, el Salvador universal</p>
+              <div class="card-book-foot">
+                <span class="tag">Cristo</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-num/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Números</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-jua/index.html" class="card-book" data-cat="cristo">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Juan</h3>
               </div>
-              <p class="book-summary">Peregrinación por el desierto, censos, rebelión</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Jesús, el Verbo encarnado, vida eterna</p>
+              <div class="card-book-foot">
+                <span class="tag">Cristo</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-deu/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Deuteronomio</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-hec/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Hechos</h3>
               </div>
-              <p class="book-summary">Repaso de la Ley antes de entrar a Canaán</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">La expansión del Espíritu: de Jerusalén a Roma</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Históricos <span class="count">(12)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-jos/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Josué</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-rom/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Romanos</h3>
               </div>
-              <p class="book-summary">Conquista y reparto de la Tierra Prometida</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Justificación por la fe, vida en el Espíritu</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-jue/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Jueces</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-1co/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">1 Corintios</h3>
               </div>
-              <p class="book-summary">Ciclos de rebelión, opresión y liberación</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Divisiones, dones, amor, resurrección</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-rut/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Rut</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-2co/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">2 Corintios</h3>
               </div>
-              <p class="book-summary">Lealtad, redención, linaje de David</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Ministerio, debilidad, generosidad</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-1sa/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>1 Samuel</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-gal/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Gálatas</h3>
               </div>
-              <p class="book-summary">Último juez, primer rey: Saúl</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Libertad en Cristo, no a la ley</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-2sa/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>2 Samuel</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-efe/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Efesios</h3>
               </div>
-              <p class="book-summary">Reinado de David</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Iglesia como cuerpo de Cristo, unidad</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-1re/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>1 Reyes</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-fil/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Filipenses</h3>
               </div>
-              <p class="book-summary">Salomón, división del reino, Elías</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Gozo en el sufrimiento, humildad de Cristo</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-2re/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>2 Reyes</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-col/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Colosenses</h3>
               </div>
-              <p class="book-summary">Reinos divididos, exilio, Eliseo</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Supremacía de Cristo sobre todo</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-1cr/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>1 Crónicas</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-1te/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">1 Tesalonicenses</h3>
               </div>
-              <p class="book-summary">Genealogías y reinado de David</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Santificación, segunda venida</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-2cr/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>2 Crónicas</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-2te/index.html" class="card-book" data-cat="iglesia">
+              <div class="card-book-head">
+                <h3 class="card-book-name">2 Tesalonicenses</h3>
               </div>
-              <p class="book-summary">Templo, reyes de Judá, exilio</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Apostasía, el Día del Señor</p>
+              <div class="card-book-foot">
+                <span class="tag">Iglesia</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-esd/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Esdras</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
+            <a href="mapa-heb/index.html" class="card-book" data-cat="cristo">
+              <div class="card-book-head">
+                <h3 class="card-book-name">Hebreos</h3>
               </div>
-              <p class="book-summary">Retorno del exilio, reconstrucción del templo</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
+              <p class="card-book-desc">Cristo superior: sacerdote, pacto, sacrificio</p>
+              <div class="card-book-foot">
+                <span class="tag">Cristo</span>
+                <span class="status">Disponible</span>
               </div>
             </a>
-            <a href="mapa-neh/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Nehemías</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
-              </div>
-              <p class="book-summary">Reconstrucción de los muros de Jerusalén</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-est/index.html" class="book-card coming-soon" data-cat="at">
-              <div class="book-header">
-                <h3>Ester</h3>
-                <span class="cat-dot" style="background:#e0a862"></span>
-              </div>
-              <p class="book-summary">Providencia en el exilio persa</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#e0a862;border-color:#e0a862">AT · Figura</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Poéticos y Sabiduría <span class="count">(5)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-job/index.html" class="book-card coming-soon" data-cat="pacto">
-              <div class="book-header">
-                <h3>Job</h3>
-                <span class="cat-dot" style="background:#58a6ff"></span>
-              </div>
-              <p class="book-summary">Sufrimiento del justo y soberanía de Dios</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#58a6ff;border-color:#58a6ff">Pacto / Promesa</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-sal/index.html" class="book-card coming-soon" data-cat="pacto">
-              <div class="book-header">
-                <h3>Salmos</h3>
-                <span class="cat-dot" style="background:#58a6ff"></span>
-              </div>
-              <p class="book-summary">Himnos, lamentaciones, alabanza, profecía</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#58a6ff;border-color:#58a6ff">Pacto / Promesa</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-pro/index.html" class="book-card coming-soon" data-cat="pacto">
-              <div class="book-header">
-                <h3>Proverbios</h3>
-                <span class="cat-dot" style="background:#58a6ff"></span>
-              </div>
-              <p class="book-summary">Sabiduría práctica para la vida diaria</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#58a6ff;border-color:#58a6ff">Pacto / Promesa</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-ecc/index.html" class="book-card coming-soon" data-cat="pacto">
-              <div class="book-header">
-                <h3>Eclesiastés</h3>
-                <span class="cat-dot" style="background:#58a6ff"></span>
-              </div>
-              <p class="book-summary">Vanidad de la vida sin Dios</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#58a6ff;border-color:#58a6ff">Pacto / Promesa</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-cnt/index.html" class="book-card coming-soon" data-cat="pacto">
-              <div class="book-header">
-                <h3>Cantares</h3>
-                <span class="cat-dot" style="background:#58a6ff"></span>
-              </div>
-              <p class="book-summary">Amor entre el Esposo y la Esposa</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#58a6ff;border-color:#58a6ff">Pacto / Promesa</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Profetas Mayores <span class="count">(5)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-isa/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Isaías</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Santo de Israel, Siervo Sufriente, consuelo</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-jer/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Jeremías</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Lamento sobre Judá, Nuevo Pacto prometido</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-lam/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Lamentaciones</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Lamentos por la caída de Jerusalén</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-eze/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Ezequiel</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Gloria del Señor, valle de huesos secos, nuevo corazón</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-dan/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Daniel</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Fidelidad en Babilonia, visiones del Reino</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Profetas Menores <span class="count">(12)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-oso/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Oseas</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Amor de Dios frente a la infidelidad de Israel</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-joe/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Joel</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Plaga de langostas, derramamiento del Espíritu</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-amo/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Amós</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Justicia social, juicio a las naciones</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-abd/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Abdías</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Juicio sobre Edom</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-jon/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Jonás</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Misericordia hacia Nínive</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-mic/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Miqueas</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Belén, requerimiento de justicia</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-nah/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Nahúm</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Juicio sobre Nínive</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-hab/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Habacuc</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">El justo por su fe vivirá</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-sof/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Sofonías</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Día del Señor, remanente fiel</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-hag/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Hageo</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Reconstrucción del templo post-exilio</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-zac/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Zacarías</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Visiones, el Vástago, Rey humilde</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-mal/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Malaquías</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Última profecía: Elías, día del Señor</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Evangelios <span class="count">(4)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-mat/index.html" class="book-card available" data-cat="cristo">
-              <div class="book-header">
-                <h3>Mateo</h3>
-                <span class="cat-dot" style="background:#ff5c5c"></span>
-              </div>
-              <p class="book-summary">Jesús, el Mesías prometido a Israel</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#ff5c5c;border-color:#ff5c5c">Cristo</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-mar/index.html" class="book-card available" data-cat="cristo">
-              <div class="book-header">
-                <h3>Marcos</h3>
-                <span class="cat-dot" style="background:#ff5c5c"></span>
-              </div>
-              <p class="book-summary">Jesús, el Siervo obediente</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#ff5c5c;border-color:#ff5c5c">Cristo</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-luc/index.html" class="book-card available" data-cat="cristo">
-              <div class="book-header">
-                <h3>Lucas</h3>
-                <span class="cat-dot" style="background:#ff5c5c"></span>
-              </div>
-              <p class="book-summary">Jesús, el Salvador universal</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#ff5c5c;border-color:#ff5c5c">Cristo</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-jua/index.html" class="book-card available" data-cat="cristo">
-              <div class="book-header">
-                <h3>Juan</h3>
-                <span class="cat-dot" style="background:#ff5c5c"></span>
-              </div>
-              <p class="book-summary">Jesús, el Verbo encarnado, vida eterna</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#ff5c5c;border-color:#ff5c5c">Cristo</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Historia Apostólica <span class="count">(1)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-hec/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Hechos</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">La expansión del Espíritu: de Jerusalén a Roma</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Cartas Paulinas <span class="count">(13)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-rom/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Romanos</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Justificación por la fe, vida en el Espíritu</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-1co/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>1 Corintios</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Divisiones, dones, amor, resurrección</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-2co/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>2 Corintios</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Ministerio, debilidad, generosidad</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-gal/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Gálatas</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Libertad en Cristo, no a la ley</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-efe/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Efesios</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Iglesia como cuerpo de Cristo, unidad</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-fil/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Filipenses</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Gozo en el sufrimiento, humildad de Cristo</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-col/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Colosenses</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Supremacía de Cristo sobre todo</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-1te/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>1 Tesalonicenses</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Santificación, segunda venida</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-2te/index.html" class="book-card available" data-cat="iglesia">
-              <div class="book-header">
-                <h3>2 Tesalonicenses</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Apostasía, el Día del Señor</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-1ti/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>1 Timoteo</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Liderazgo pastoral, falsos maestros</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-2ti/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>2 Timoteo</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Última carta, fidelidad final</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-tito/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Tito</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Buenas obras, ancianos, orden</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-flm/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Filemón</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Perdón, Onesimo, reconciliación</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Cartas Generales <span class="count">(8)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-heb/index.html" class="book-card available" data-cat="cristo">
-              <div class="book-header">
-                <h3>Hebreos</h3>
-                <span class="cat-dot" style="background:#ff5c5c"></span>
-              </div>
-              <p class="book-summary">Cristo superior: sacerdote, pacto, sacrificio</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#ff5c5c;border-color:#ff5c5c">Cristo</span>
-                <span class="status-pill">Disponible</span>
-              </div>
-            </a>
-            <a href="mapa-sant/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Santiago</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Fe sin obras está muerta</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-1pe/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>1 Pedro</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Sufrimiento, esperanza, santidad</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-2pe/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>2 Pedro</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Crecimiento, falsos maestros, día del Señor</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-1jn/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>1 Juan</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Dios es luz, Dios es amor, vida eterna</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-2jn/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>2 Juan</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Verdad y amor, cautela con engañadores</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-3jn/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>3 Juan</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Hospitalidad, fidelidad de Gayo</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-            <a href="mapa-jud/index.html" class="book-card coming-soon" data-cat="iglesia">
-              <div class="book-header">
-                <h3>Judas</h3>
-                <span class="cat-dot" style="background:#3ddc84"></span>
-              </div>
-              <p class="book-summary">Contendad por la fe, juicio</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#3ddc84;border-color:#3ddc84">Iglesia</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="division">
-          <h2 class="division-title">Apocalíptico <span class="count">(1)</span></h2>
-          <div class="books-grid">
-            
-            <a href="mapa-apo/index.html" class="book-card coming-soon" data-cat="esperanza">
-              <div class="book-header">
-                <h3>Apocalipsis</h3>
-                <span class="cat-dot" style="background:#b87cff"></span>
-              </div>
-              <p class="book-summary">Visiones del Cristo exaltado, juicio, consumación</p>
-              <div class="book-footer">
-                <span class="cat-tag" style="color:#b87cff;border-color:#b87cff">Esperanza</span>
-                <span class="status-pill">Próximamente</span>
-              </div>
-            </a>
-          </div>
-        </section>
+    </div>
+  </div>
+</section>
 
-<footer>
-  Repositorio de estudio bíblico · Hecho para profundizar en las Escrituras<br>
-  <span style="opacity:.6;font-size:.7rem">Toca cualquier libro disponible para abrir su mapa interactivo</span><br><br>
-  <a href="acerca-de.html" style="color:var(--pacto);text-decoration:none;font-size:.8rem;font-weight:600">📖 Acerca de este proyecto · Marco teológico y hermenéutico</a><br>
-  <span style="opacity:.5;font-size:.66rem">Material elaborado con IA · Falible · Sujeto a revisión</span>
+<section class="section prep">
+  <div class="container">
+    <details>
+      <summary>
+        <span>En preparación (51 libros)</span>
+        <span class="prep-chevron">▼</span>
+      </summary>
+      <div class="prep-body" style="padding-top:1.4rem;">
+          <div class="prep-group">
+            <h3 class="prep-group-title">Pentateuco <span class="prep-group-count">(5)</span></h3>
+            <div class="grid-prep">
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Génesis</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Éxodo</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Levítico</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Números</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Deuteronomio</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-group">
+            <h3 class="prep-group-title">Históricos <span class="prep-group-count">(12)</span></h3>
+            <div class="grid-prep">
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Josué</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Jueces</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Rut</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">1 Samuel</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">2 Samuel</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">1 Reyes</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">2 Reyes</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">1 Crónicas</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">2 Crónicas</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Esdras</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Nehemías</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="at">
+                <div class="prep-card-name">Ester</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-group">
+            <h3 class="prep-group-title">Poéticos y Sabiduría <span class="prep-group-count">(5)</span></h3>
+            <div class="grid-prep">
+              <div class="prep-card" data-cat="pacto">
+                <div class="prep-card-name">Job</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="pacto">
+                <div class="prep-card-name">Salmos</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="pacto">
+                <div class="prep-card-name">Proverbios</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="pacto">
+                <div class="prep-card-name">Eclesiastés</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="pacto">
+                <div class="prep-card-name">Cantares</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-group">
+            <h3 class="prep-group-title">Profetas Mayores <span class="prep-group-count">(5)</span></h3>
+            <div class="grid-prep">
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Isaías</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Jeremías</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Lamentaciones</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Ezequiel</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Daniel</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-group">
+            <h3 class="prep-group-title">Profetas Menores <span class="prep-group-count">(12)</span></h3>
+            <div class="grid-prep">
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Oseas</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Joel</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Amós</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Abdías</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Jonás</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Miqueas</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Nahúm</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Habacuc</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Sofonías</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Hageo</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Zacarías</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Malaquías</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-group">
+            <h3 class="prep-group-title">Cartas Paulinas <span class="prep-group-count">(4)</span></h3>
+            <div class="grid-prep">
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">1 Timoteo</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">2 Timoteo</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">Tito</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">Filemón</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-group">
+            <h3 class="prep-group-title">Cartas Generales <span class="prep-group-count">(7)</span></h3>
+            <div class="grid-prep">
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">Santiago</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">1 Pedro</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">2 Pedro</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">1 Juan</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">2 Juan</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">3 Juan</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+              <div class="prep-card" data-cat="iglesia">
+                <div class="prep-card-name">Judas</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-group">
+            <h3 class="prep-group-title">Apocalíptico <span class="prep-group-count">(1)</span></h3>
+            <div class="grid-prep">
+              <div class="prep-card" data-cat="esperanza">
+                <div class="prep-card-name">Apocalipsis</div>
+                <div class="prep-card-status">Próximamente</div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Mapas Bíblicos Interactivos</span>
+    <span class="footer-sep">·</span>
+    <span class="footer-version">v2.0</span>
+    <span class="footer-sep">·</span>
+    <a href="acerca-de.html">Acerca de</a>
+    <span class="footer-sep">·</span>
+    <a href="herramientas.html">Herramientas</a>
+    <span class="footer-year">© 2026</span>
+  </div>
 </footer>
 
 <script>
-// PWA: register service worker
+// PWA: registrar Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js')
@@ -1052,47 +1157,32 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// ============================================================
-// Contador dinámico: cuenta libros disponibles / en preparación
-// y actualiza los stats del header y la leyenda por categoría.
-// ============================================================
-(function() {
-  const cards = document.querySelectorAll('.book-card');
-  let available = 0;
-  let coming = 0;
-  const catAvailable = { at: 0, cristo: 0, iglesia: 0, pacto: 0, esperanza: 0 };
-  const catTotal = { at: 0, cristo: 0, iglesia: 0, pacto: 0, esperanza: 0 };
+// PWA: botón de instalación
+let deferredPrompt = null;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.classList.add('ready');
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    installBtn.classList.remove('ready');
+  }
+  deferredPrompt = null;
+});
+window.addEventListener('appinstalled', () => {
+  installBtn.classList.remove('ready');
+  console.log('[PWA] App installed');
+});
 
-  cards.forEach(card => {
-    const cat = card.dataset.cat;
-    if (!cat || !(cat in catTotal)) return;
-    catTotal[cat]++;
-    if (card.classList.contains('available')) {
-      available++;
-      catAvailable[cat]++;
-    } else if (card.classList.contains('coming-soon')) {
-      coming++;
-    }
-  });
-
-  const total = available + coming;
-  const divisions = document.querySelectorAll('.division').length;
-
-  const set = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-  set('stat-total', total);
-  set('stat-divisions', divisions);
-  set('stat-available', available);
-  set('stat-coming', coming);
-
-  Object.keys(catTotal).forEach(cat => {
-    set('cat-' + cat, '(' + catAvailable[cat] + '/' + catTotal[cat] + ')');
-  });
-
-  console.log('[Stats] Libros:', total, '| Disponibles:', available, '| En preparación:', coming, '| Divisiones:', divisions);
-})();
+// Detectar si ya está instalada (standalone)
+if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+  installBtn.style.display = 'none';
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Herramientas · Mapas Bíblicos Interactivos</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root {
+  --bg: #0b0f14;
+  --panel: #121a24;
+  --border: #223040;
+  --text: #e6edf3;
+  --muted: #8b9bb0;
+  --at: #e0a862;
+  --cristo: #ff5c5c;
+  --iglesia: #3ddc84;
+  --pacto: #58a6ff;
+  --esperanza: #b87cff;
+  --glass: rgba(18, 26, 36, 0.55);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 42rem at 12% 8%, rgba(224,168,98,0.10), transparent 60%),
+    radial-gradient(38rem 38rem at 88% 12%, rgba(255,92,92,0.10), transparent 60%),
+    radial-gradient(40rem 40rem at 8% 92%, rgba(61,220,132,0.08), transparent 60%),
+    radial-gradient(46rem 46rem at 82% 85%, rgba(88,166,255,0.10), transparent 60%);
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11,15,20,0.72);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(34,48,64,0.55);
+  padding-top: var(--safe-top);
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand-mark {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(140deg, var(--cristo), var(--at));
+  box-shadow: 0 0 14px -2px rgba(255,92,92,0.55);
+  flex: none;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-left: auto;
+}
+.nav a {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav a:hover, .nav a.active { color: var(--text); }
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 3rem 1.5rem 4rem;
+}
+.hero {
+  margin-bottom: 3rem;
+}
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 0%, #aab6c4 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 42rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.tool {
+  --cat: var(--pacto);
+  position: relative;
+  padding: 1.6rem;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+.tool:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--cat) 40%, var(--border));
+  box-shadow: 0 2px 4px rgba(0,0,0,0.35), 0 12px 32px -12px rgba(0,0,0,0.55), 0 0 30px -12px var(--cat);
+}
+.tool[data-cat="diccionario"] { --cat: var(--at); }
+.tool[data-cat="concordancia"] { --cat: var(--cristo); }
+.tool[data-cat="buscador"] { --cat: var(--iglesia); }
+.tool[data-cat="versiones"] { --cat: var(--esperanza); }
+.tool-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-bottom: 0.85rem;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cat) 55%, transparent));
+}
+.tool-name {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.tool-desc {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.tool-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(139,155,176,0.12);
+  border: 1px solid rgba(139,155,176,0.3);
+}
+.tool-status::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--border);
+  background: rgba(11,15,20,0.5);
+}
+.footer-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.75rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--text); }
+@media (max-width: 640px) {
+  .nav a:not(.active) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"></span>
+      Mapas Bíblicos
+    </a>
+    <nav class="nav">
+      <a href="index.html#libros">Libros</a>
+      <a href="herramientas.html" class="active">Herramientas</a>
+      <a href="acerca-de.html">Acerca de</a>
+    </nav>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>Herramientas de estudio</h1>
+    <p>Recursos complementarios para profundizar en el estudio bíblico. Algunas herramientas están en desarrollo; otras se irán incorporando progresivamente.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="tool" data-cat="diccionario">
+      <div class="tool-icon">📖</div>
+      <h2 class="tool-name">Diccionario teológico</h2>
+      <p class="tool-desc">Más de 570 términos teológicos extraídos de los glosarios de los 15 libros disponibles, con definiciones y referencias cruzadas a los estudios donde aparecen.</p>
+      <span class="tool-status">Próximamente</span>
+    </div>
+
+    <div class="tool" data-cat="concordancia">
+      <div class="tool-icon">🔗</div>
+      <h2 class="tool-name">Concordancia temática</h2>
+      <p class="tool-desc">Índice inverso de las 3.300 referencias cruzadas del proyecto. Para cada versículo citado, muestra en qué estudios aparece y permite navegar entre ellos.</p>
+      <span class="tool-status">Próximamente</span>
+    </div>
+
+    <div class="tool" data-cat="buscador">
+      <div class="tool-icon">🔍</div>
+      <h2 class="tool-name">Buscador global</h2>
+      <p class="tool-desc">Búsqueda por palabra clave en títulos de estudios, referencias bíblicas y comentarios. Resultados agrupados por libro con acceso directo.</p>
+      <span class="tool-status">Próximamente</span>
+    </div>
+
+    <div class="tool" data-cat="versiones">
+      <div class="tool-icon">📚</div>
+      <h2 class="tool-name">Comparador de versiones</h2>
+      <p class="tool-desc">Los 75 pasajes clave con comparación paralela de las versiones Reina-Valera 1960, Nueva Versión Internacional y La Biblia de las Américas.</p>
+      <span class="tool-status">Próximamente</span>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="index.html">← Volver a la portada</a>
+  </div>
+</footer>
+
+</body>
+</html>
