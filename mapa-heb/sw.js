@@ -1,6 +1,6 @@
 // Service Worker · Hebreos Mapa Interactivo
 // Cache-first strategy for offline use
-const CACHE_NAME = 'hebreos-mapa-v17';
+const CACHE_NAME = 'hebreos-mapa-v18';
 const ASSETS = ['../common.css', 'data.js', 'app.js', './',
   './index.html',
   './manifest.json',
