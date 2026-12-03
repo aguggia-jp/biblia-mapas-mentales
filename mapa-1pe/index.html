@@ -2,228 +2,402 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>1 Pedro · Mapa interactivo (en preparación)</title>
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>1 Pedro · Mapa Interactivo</title>
 
-:root{
-  --bg:#0b0f14;
-  --bg-2:#0f1620;
-  --panel:#121a24;
-  --panel-2:#1a2434;
-  --border:#223040;
-  --text:#e6edf3;
-  --muted:#8b9bb0;
-  --at:#e0a862;        --at-glow:rgba(224,168,98,.45);
-  --cristo:#ff5c5c;    --cristo-glow:rgba(255,92,92,.45);
-  --iglesia:#3ddc84;   --iglesia-glow:rgba(61,220,132,.45);
-  --pacto:#58a6ff;     --pacto-glow:rgba(88,166,255,.45);
-  --esperanza:#b87cff; --esperanza-glow:rgba(184,124,255,.45);
-  --safe-top:env(safe-area-inset-top,0px);
-  --safe-bottom:env(safe-area-inset-bottom,0px);
-  --safe-left:env(safe-area-inset-left,0px);
-  --safe-right:env(safe-area-inset-right,0px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{
-  background:
-    radial-gradient(1400px 700px at 5% -10%, rgba(224,168,98,.10), transparent 60%),
-    radial-gradient(1400px 700px at 50% -10%, rgba(255,92,92,.08), transparent 60%),
-    radial-gradient(1400px 700px at 95% -10%, rgba(61,220,132,.10), transparent 60%),
-    var(--bg);
-  color:var(--text);
-  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-  line-height:1.55;
-  min-height:100vh;
-  padding:calc(20px + var(--safe-top)) calc(20px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(20px + var(--safe-left));
-}
+<!-- PWA: Manifest -->
+<link rel="manifest" href="manifest.json">
 
-/* Topbar */
-.topbar{
-  position:sticky;top:0;left:0;right:0;
-  background:rgba(11,15,20,.92);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  padding:10px 18px;
-  margin:-20px -20px 20px;
-  padding-top:calc(10px + var(--safe-top));
-  padding-left:calc(18px + var(--safe-left));
-  padding-right:calc(18px + var(--safe-right));
-  z-index:50;
-  display:flex;align-items:center;gap:14px;
-  flex-wrap:wrap;
-}
-.topbar a{
-  color:var(--muted);
-  text-decoration:none;
-  font-size:.78rem;font-weight:600;letter-spacing:.4px;
-  text-transform:uppercase;
-  display:inline-flex;align-items:center;gap:5px;
-  transition:.18s;
-}
-.topbar a:hover{color:var(--text)}
-.topbar .home-link::before{content:"←";font-size:.95rem}
-.topbar h1{
-  font-size:1.1rem;font-weight:700;
-  background:linear-gradient(90deg,var(--at),var(--cristo),var(--iglesia),var(--pacto),var(--esperanza));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  letter-spacing:.3px;
-  flex:1;
-}
-.topbar .badge{
-  font-size:.66rem;font-weight:700;
-  padding:3px 10px;border-radius:11px;
-  letter-spacing:.8px;text-transform:uppercase;
-}
+<!-- PWA: Theme & colors -->
+<meta name="theme-color" content="#0b0f14">
+<meta name="background_color" content="#0b0f14">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Mapa interactivo de 1 Pedro: esperanza en el sufrimiento.">
+
+<!-- iOS: standalone mode + status bar -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="1 Pedro">
+<meta name="application-name" content="1 Pedro">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<!-- Safe area insets (for notched phones in standalone mode) -->
 
 
-.placeholder-container{
-  max-width:780px;
-  margin:30px auto;
-  padding:30px 24px;
-  background:linear-gradient(180deg,var(--panel),var(--bg-2));
-  border:1px solid var(--border);
-  border-left:3px solid #3ddc84;
-  border-radius:14px;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-}
-.placeholder-container::before{
-  content:'';
-  position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,transparent,#3ddc84,transparent);
-  opacity:.7;
-}
-
-.book-title{
-  font-size:2rem;font-weight:700;
-  color:#3ddc84;
-  text-shadow:0 0 22px rgba(61,220,132,.45);
-  margin-bottom:6px;
-  letter-spacing:.5px;
-}
-.book-category{
-  font-size:.72rem;font-weight:700;
-  color:#3ddc84;
-  letter-spacing:1.5px;text-transform:uppercase;
-  margin-bottom:18px;
-}
-.book-summary{
-  color:var(--muted);
-  font-size:.95rem;line-height:1.65;
-  margin-bottom:24px;
-  font-style:italic;
-}
-.status-block{
-  background:rgba(255,255,255,.03);
-  border:1px dashed var(--border);
-  padding:20px 18px;
-  border-radius:10px;
-  margin-bottom:24px;
-}
-.status-block .icon{
-  font-size:2rem;margin-bottom:8px;
-  opacity:.6;
-}
-.status-block .title{
-  font-size:.95rem;font-weight:600;
-  margin-bottom:4px;
-}
-.status-block .text{
-  font-size:.82rem;color:var(--muted);
-  line-height:1.55;
-}
-.preview-tags{
-  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
-  margin-bottom:24px;
-}
-.preview-tag{
-  font-size:.72rem;font-weight:600;
-  padding:4px 10px;
-  border-radius:11px;
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--border);
-  color:var(--muted);
-}
-
-.actions{
-  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
-}
-.btn{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:9px 18px;
-  border-radius:8px;
-  font-size:.82rem;font-weight:600;
-  text-decoration:none;
-  border:1px solid var(--border);
-  font-family:inherit;
-  cursor:pointer;
-  transition:.2s;
-}
-.btn-primary{
-  background:rgba(61,220,132,.10);
-  color:var(--iglesia);
-  border-color:rgba(61,220,132,.3);
-}
-.btn-primary:hover{
-  background:rgba(61,220,132,.18);
-  border-color:var(--iglesia);
-}
-.btn-secondary{
-  background:rgba(255,255,255,.04);
-  color:var(--muted);
-}
-.btn-secondary:hover{
-  background:rgba(255,255,255,.08);
-  color:var(--text);
-}
-
-@media (max-width:600px){
-  body{padding:10px}
-  .topbar{margin:-10px -10px 16px}
-  .placeholder-container{padding:22px 18px;margin:16px auto}
-  .book-title{font-size:1.6rem}
-}
-</style>
+  <link rel="stylesheet" href="../common.css">
 </head>
 <body>
 
+<!-- ========== TOP BAR ========== -->
 <div class="topbar">
-  <a href="../index.html" class="home-link">Todos los mapas</a>
-  <h1>1 Pedro</h1>
-  <span class="badge" style="color:#3ddc84;border:1px solid #3ddc84;background:rgba(255,255,255,.03)">Iglesia</span>
+  <a href="../index.html" class="home-btn" title="Volver al índice de mapas bíblicos" aria-label="Volver al inicio">
+    <span class="home-icon">←</span>
+    <span class="home-label">Inicio</span>
+  </a>
+
+  
+  <button class="view-toggle-btn" id="viewToggleBtn" title="Cambiar vista">📋</button>
+<button class="info-btn" id="infoBtn" title="Introducción al libro" aria-label="Introducción">ⓘ</button>
+  <div class="brand">
+    <h1>1 Pedro · Mapa Interactivo</h1>
+    <span class="sub">La parusía y la santificación · ~70 estudios temáticos</span>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Buscar estudio, referencia o concepto…" autocomplete="off">
+  </div>
+  <div class="filter-pills" id="filterPills">
+    <button class="filter-pill active" data-cat="all"><i class="dot" style="background:#fff"></i> Todos</button>
+    <button class="filter-pill" data-cat="at"><i class="dot" style="background:var(--at)"></i> AT · Sombra</button>
+    <button class="filter-pill" data-cat="cristo"><i class="dot" style="background:var(--cristo)"></i> Cristo</button>
+    <button class="filter-pill" data-cat="iglesia"><i class="dot" style="background:var(--iglesia)"></i> Iglesia</button>
+    <button class="filter-pill" data-cat="pacto"><i class="dot" style="background:var(--pacto)"></i> Pactos</button>
+    <button class="filter-pill" data-cat="esperanza"><i class="dot" style="background:var(--esperanza)"></i> Esperanza</button>
+  </div>
+
+  <div class="marker-filters" id="markerFilters">
+    <button class="marker-filter-pill" data-marker="studied"><i class="dot" style="background:var(--iglesia)"></i> Estudiados</button>
+    <button class="marker-filter-pill" data-marker="favorite"><i class="dot" style="background:var(--at)"></i> Favoritos</button>
+  </div>
+  <div class="stats" id="stats">— estudios visibles</div>
+  
+  
+  <div class="difficulty-selector" id="difficultySelector">
+    <button class="difficulty-btn" data-level="beginner" title="Solo versículos y comentarios" data-tooltip="Solo versículos y comentarios">Básico</button>
+    <button class="difficulty-btn active" data-level="intermediate" title="Versículos, comentarios, glosario y referencias cruzadas" data-tooltip="+ Versiones comparativas y glosario">Intermedio</button>
+    <button class="difficulty-btn" data-level="advanced" title="Todo + texto original griego + versiones en paralelo" data-tooltip="+ Texto griego original con análisis">Avanzado</button>
+  </div>
+  <div class="progress-bar-container" id="progressBarContainer" title="Progreso de estudio">
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBarFill" style="width:0%"></div></div>
+    <span class="progress-bar-text" id="progressBarText">0/N</span>
+  </div>
+  
+  <button class="notes-btn" id="notesBtn" title="Mis notas personales" aria-label="Mis notas">📝<span class="notes-badge" id="notesBadge">0</span></button>
+  
+  <button class="theme-toggle-btn" id="themeToggleBtn" title="Cambiar tema (claro/oscuro)" aria-label="Cambiar tema">🌙</button>
+  <button class="help-btn" id="helpBtn" title="Ayuda">?</button>
 </div>
 
-<div class="placeholder-container">
-  <h2 class="book-title">1 Pedro</h2>
-  <div class="book-category">Iglesia</div>
-  <p class="book-summary">Sufrimiento, esperanza, santidad</p>
+<!-- ========== VIEWPORT (zoom + pan) ========== -->
+<div class="viewport" id="viewport">
+  <div class="canvas" id="canvas">
+    <div class="cluster" style="left:80px;top:10px;">SALUDO Y ACCIÓN DE GRACIAS · 1 Pe 1:1-10</div>
+    <div class="cluster" style="left:1000px;top:10px;">CONDUCTA APOSTÓLICA Y AFECTO · 1 Pe 2:1-12</div>
+    <div class="cluster" style="left:1920px;top:10px;">LA PALABRA EN VOSOTROS · 1 Pe 2:13-20</div>
+    <div class="cluster" style="left:80px;top:550px;">TIMOTEO Y EL ESTADO DE LA IGLESIA · 1 Pe 3:1-13</div>
+    <div class="cluster" style="left:1000px;top:550px;">SANTIFICACIÓN: PUREZA Y AMOR · 1 Pe 4:1-12</div>
+    <div class="cluster" style="left:1920px;top:550px;">LA VENIDA DEL SEÑOR · 1 Pe 4:13-18</div>
+    <div class="cluster" style="left:80px;top:1090px;">EL DÍA DEL SEÑOR · 1 Pe 5:1-11</div>
+    <div class="cluster" style="left:1000px;top:1090px;">EXHORTACIONES Y SALUDOS · 1 Pe 5:12-28</div>
+    <div class="cluster" style="left:1920px;top:1090px;">PARUSÍA: EL SEÑOR DESCENDERÁ · 1 Pe 4:16-17 (núcleo)</div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
-  <div class="status-block">
-    <div class="icon">⏳</div>
-    <div class="title">Mapa interactivo en preparación</div>
-    <div class="text">
-      Este libro aún no tiene su mapa interactivo interactivo.<br>
-      Cuando esté listo, contendrá nodos conectados con versículos,<br>
-      referencias cruzadas y comentarios de eruditos clásicos.
+    <!-- Cluster labels (background) -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- SVG Arrows Layer -->
+    <svg class="arrows-layer" id="arrowsLayer" viewBox="0 0 2600 1810" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="grad-at-cristo" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#e0a862"/>
+          <stop offset="100%" stop-color="#ff5c5c"/>
+        </linearGradient>
+        <linearGradient id="grad-cristo-iglesia" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff5c5c"/>
+          <stop offset="100%" stop-color="#3ddc84"/>
+        </linearGradient>
+        <linearGradient id="grad-at-pacto" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#e0a862"/>
+          <stop offset="100%" stop-color="#58a6ff"/>
+        </linearGradient>
+        <linearGradient id="grad-pacto-cristo" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#58a6ff"/>
+          <stop offset="100%" stop-color="#ff5c5c"/>
+        </linearGradient>
+        <linearGradient id="grad-cristo-esperanza" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff5c5c"/>
+          <stop offset="100%" stop-color="#b87cff"/>
+        </linearGradient>
+        <linearGradient id="grad-iglesia-esperanza" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3ddc84"/>
+          <stop offset="100%" stop-color="#b87cff"/>
+        </linearGradient>
+        <linearGradient id="grad-same" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0.9"/>
+        </linearGradient>
+        <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff5c5c"/></marker>
+        <marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3ddc84"/></marker>
+        <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#58a6ff"/></marker>
+        <marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b87cff"/></marker>
+      </defs>
+    </svg>
+
+    <!-- Nodes Layer -->
+    <div class="nodes-layer" id="nodesLayer"></div>
+
+  </div>
+</div>
+
+<!-- ========== ZOOM CONTROLS ========== -->
+<div class="zoom-controls">
+  <button class="zoom-btn" id="zoomIn" title="Acercar">+</button>
+  <div class="zoom-level" id="zoomLevel">100%</div>
+  <button class="zoom-btn" id="zoomOut" title="Alejar">−</button>
+  <button class="zoom-btn" id="zoomReset" title="Resetear" style="font-size:.85rem">⤢</button>
+</div>
+
+<!-- ========== LEGEND TOGGLE (mobile only) ========== -->
+<button class="legend-toggle" id="legendToggle" title="Ver categorías" aria-label="Ver categorías">◈</button>
+<div class="legend-backdrop" id="legendBackdrop"></div>
+
+<!-- ========== LEGEND ========== -->
+<div class="legend-panel" id="legendPanel">
+  <div class="title">Categorías</div>
+  <div class="item"><i class="dot" style="background:var(--at)"></i> AT · Sombra / Figura</div>
+  <div class="item"><i class="dot" style="background:var(--cristo)"></i> Cristo · Cumplimiento</div>
+  <div class="item"><i class="dot" style="background:var(--iglesia)"></i> Iglesia · Participación</div>
+  <div class="item"><i class="dot" style="background:var(--pacto)"></i> Pactos / Promesas</div>
+  <div class="item"><i class="dot" style="background:var(--esperanza)"></i> Adoración / Escatología</div>
+</div>
+
+<!-- ========== MOBILE LIST VIEW ========== -->
+<div class="mobile-list-view" id="mobileListView"></div>
+
+<!-- ========== CLUSTER MENU BUTTON (mobile) ========== -->
+<button class="cluster-menu-btn" id="clusterMenuBtn" title="Ir a un cluster" aria-label="Ir a un cluster">☰</button>
+<div class="cluster-menu-backdrop" id="clusterMenuBackdrop"></div>
+<div class="cluster-menu-panel" id="clusterMenuPanel">
+  <h4>Ir al grupo</h4>
+  <div id="clusterMenuList"></div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()" aria-label="Cerrar">×</button>
+    <div id="modalCatTag" class="modal-cat-tag"></div>
+    <h2 id="modalTitle" class="modal-title"></h2>
+    <div id="modalRef" class="modal-ref"></div>
+    <div class="modal-level-switch" id="modalLevelSwitch" role="group" aria-label="Nivel de profundidad del estudio">
+      <span class="mls-label">Profundidad:</span>
+      <button class="difficulty-btn" data-level="beginner" data-tooltip="Solo versículos y comentarios">Básico</button>
+      <button class="difficulty-btn" data-level="intermediate" data-tooltip="+ Comentarios extendidos, glosario y versiones">Intermedio</button>
+      <button class="difficulty-btn" data-level="advanced" data-tooltip="+ Texto griego y análisis del original">Avanzado</button>
+    </div>
+
+    <div id="modalBody" class="modal-body"></div>
+
+    <div class="modal-markers" id="modalMarkers"></div>
+    <div class="notes-section" id="notesSection">
+      <div class="notes-label">
+        <span>Mi nota personal</span>
+        <span class="notes-status" id="notesStatus"></span>
+      </div>
+      <textarea id="personalNote" placeholder="Escribe aquí tu reflexión, pregunta o insight sobre este nodo. Se guarda automáticamente en tu dispositivo..." autocomplete="off"></textarea>
+    </div>
+    <div class="modal-nav" id="modalNav">
+      <button class="modal-nav-btn" id="modalPrevBtn">← Anterior</button>
+      <span class="modal-nav-position" id="modalPosition"></span>
+      <button class="modal-nav-btn" id="modalNextBtn">Siguiente →</button>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- ========== FOCUS EXIT HINT ========== -->
+<div class="focus-exit-hint" id="focusExitHint">Clic en cualquier espacio vacío para salir del modo foco</div>
+
+<!-- ========== INTRO PANEL ========== -->
+<div id="introPanel" class="intro-panel" onclick="if(event.target===this)closeIntro()">
+  <div class="intro-content">
+    <button class="close-btn" onclick="closeIntro()" aria-label="Cerrar">×</button>
+    <h2>1 Pedro</h2>
+    <div class="intro-subtitle">Estructura del mapa · 9 grupos temáticos</div>
+    <p class="intro-summary">1 Pedro es la carta más antigua de Pablo (ca. 50-51 d.C.), escrita desde Corinto a la joven iglesia de Tesalónica, fundada en el segundo viaje misionero (Hch 17). Pablo fue expulsado pronto de la ciudad y la iglesia enfrentaba persecución y preguntas sobre la parusía y los muertos en Cristo. La carta combina acción de gracias cálida (caps.1-3), exhortación a la santificación y pureza sexual (4:1-12), enseñanza sobre la venida del Señor y la resurrección de los muertos (4:13-5:11), y exhortaciones finales con la oración de santificación total (5:12-28). El hilo conductor: la tríada teologal (fe, amor, esperanza) que produce fruto visible y la esperanza de la parusía como motivación para la santidad presente.</p>
+    <h3>Los 9 grupos y su orden</h3>
+                                    <ul class="cluster-list">
+      <li class="cluster-item">
+        <span class="cluster-num">1</span>
+        <div class="cluster-info">
+          <div class="cluster-name">Saludo y acción de gracias: imitación y ejemplo<span class="ref">1 Pe 1:1-10</span></div>
+          <div class="cluster-desc">Gracia y paz, fe que retoña, imitación de Pablo, ejemplo a Macedonia y Acaya</div>
+        </div>
+      </li>
+      <li class="cluster-item">
+        <span class="cluster-num">2</span>
+        <div class="cluster-info">
+          <div class="cluster-name">Conducta apostólica y afecto pastoral<span class="ref">1 Pe 2:1-12</span></div>
+          <div class="cluster-desc">Entrada con denuedo, no buscando gloria, como nodriza, como padre</div>
+        </div>
+      </li>
+      <li class="cluster-item">
+        <span class="cluster-num">3</span>
+        <div class="cluster-info">
+          <div class="cluster-name">La palabra que obra en vosotros<span class="ref">1 Pe 2:13-20</span></div>
+          <div class="cluster-desc">Recibisteis como palabra de Dios, padecisteis como las iglesias de Judea, Satanás estorba, esperanza y corona</div>
+        </div>
+      </li>
+      <li class="cluster-item">
+        <span class="cluster-num">4</span>
+        <div class="cluster-info">
+          <div class="cluster-name">Timoteo y el estado de la iglesia: consolado por vuestra fe<span class="ref">1 Pe 3:1-13</span></div>
+          <div class="cluster-desc">No pudiendo soportar, enviamos a Timoteo, vuestra fe y amor, oración nocturna, santificación</div>
+        </div>
+      </li>
+      <li class="cluster-item">
+        <span class="cluster-num">5</span>
+        <div class="cluster-info">
+          <div class="cluster-name">Santificación: pureza sexual y amor fraternal<span class="ref">1 Pe 4:1-12</span></div>
+          <div class="cluster-desc">Agradad a Dios, absteneos de fornicación, no defraudéis, amor fraternal, tranquilos, trabajad</div>
+        </div>
+      </li>
+      <li class="cluster-item">
+        <span class="cluster-num">6</span>
+        <div class="cluster-info">
+          <div class="cluster-name">La venida del Señor: los muertos en Cristo<span class="ref">1 Pe 4:13-18</span></div>
+          <div class="cluster-desc">No ignoréis, los muertos en Cristo resucitarán primero, arrebatados en nubes, confortaos mutuamente</div>
+        </div>
+      </li>
+      <li class="cluster-item">
+        <span class="cluster-num">7</span>
+        <div class="cluster-info">
+          <div class="cluster-name">El día del Señor: vigilancia y esperanza<span class="ref">1 Pe 5:1-11</span></div>
+          <div class="cluster-desc">Como ladrón en la noche, no en tinieblas, hijos de luz, sobriedad, fe amor esperanza, salvación</div>
+        </div>
+      </li>
+      <li class="cluster-item">
+        <span class="cluster-num">8</span>
+        <div class="cluster-info">
+          <div class="cluster-name">Exhortaciones finales, saludos y oración<span class="ref">1 Pe 5:12-28</span></div>
+          <div class="cluster-desc">Respeto a líderes, paz, santificación, orad sin cesar, no apaguéis el Espíritu, saludos, santificación total</div>
+        </div>
+      </li>
+      <li class="cluster-item">
+        <span class="cluster-num">9</span>
+        <div class="cluster-info">
+          <div class="cluster-name">Parusía: el Señor descenderá del cielo (núcleo)<span class="ref">1 Pe 4:16-17</span></div>
+          <div class="cluster-desc">Aclamación, voz de arcángel, trompeta, resurrección, arrebatamiento, encuentro con el Señor</div>
+        </div>
+      </li>
+    </ul>
+    <h3>¿Por qué este orden?</h3>
+    <div class="why-order">El orden sigue el flujo de la carta. (1) Pablo abre con saludo y acción de gracias por la fe, amor y esperanza de los tesalonicenses (1:1-10). (2-3) Recuerda su conducta apostólica entre ellos (2:1-20) y el envío de Timoteo para confirmar su fe (3:1-13). (4) La sección práctica: santificación y pureza sexual (4:1-12). (5) La enseñanza sobre la parusía: los muertos en Cristo resucitarán primero, los vivos serán arrebatados (4:13-18). (6) El día del Señor como ladrón: vigilancia y esperanza (5:1-11). (7) Exhortaciones finales: respeto a líderes, paz, oración sin cesar, no apagar el Espíritu, santificación total (5:12-28). El grupo 8 reúne los núcleos: la parusía (4:16-17), la tríada (1:3), la santificación (4:3), la oración sin cesar (5:17), el día del Señor (5:2), el no apagar el Espíritu (5:19), y la gracia final (5:28).</div>
+
+    
+    <div class="comments-notice" style="background:rgba(255,255,255,.03);border:1px solid var(--border);border-left:3px solid var(--pacto);border-radius:8px;padding:14px 16px;margin:16px 0;">
+      <div style="font-size:.72rem;font-weight:700;color:var(--pacto);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Sobre los comentarios de este mapa</div>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin:0;">
+        Los comentarios que acompa&ntilde;an cada estudio buscan orientar tu lectura desde diversas voces de la tradici&oacute;n cristiana. Algunos provienen de obras cl&aacute;sicas verificables; otros son s&iacute;ntesis teol&oacute;gicas elaboradas a partir de las posiciones de los eruditos citados. En ning&uacute;n caso sustituyen la lectura directa de las fuentes. Te animamos a profundizar en:
+        <a href="https://www.bibliatodo.com/comentario-biblico/online" target="_blank" rel="noopener" style="color:var(--iglesia);text-decoration:none;font-weight:600;">BibliaTodo</a> (comentarios en espa&ntilde;ol),
+        <a href="https://biblehub.com/commentaries.htm" target="_blank" rel="noopener" style="color:var(--iglesia);text-decoration:none;font-weight:600;">Bible Hub</a> (comentarios cl&aacute;sicos) y
+        <a href="https://www.biblegateway.com" target="_blank" rel="noopener" style="color:var(--iglesia);text-decoration:none;font-weight:600;">Bible Gateway</a> (versiones b&iacute;blicas).
+      </p>
+    </div>
+
+<h3>Recursos externos</h3>
+    <div class="bp-section">
+      <div class="bp-title">Proyecto Biblia (BibleProject)</div>
+      <div class="bp-links">
+        <a href="https://bibleproject.com/es/videos/1-tesalonicenses" target="_blank" rel="noopener noreferrer" class="bp-link">
+          <span class="bp-icon">🎬</span>
+          <div class="bp-info">
+            <span class="bp-label">Ver video resumen</span>
+            <span class="bp-desc">Animación explicando el libro de 1 Pedro</span>
+          </div>
+        </a>
+        <a href="https://bibleproject.com/es/guides/libro-de-1-tesalonicenses" target="_blank" rel="noopener noreferrer" class="bp-link">
+          <span class="bp-icon">📖</span>
+          <div class="bp-info">
+            <span class="bp-label">Guía de estudio</span>
+            <span class="bp-desc">Recursos, temas y videos relacionados con 1 Pedro</span>
+          </div>
+        </a>
+        <a href="../acerca-de.html" class="bp-link" style="border-left-color:var(--pacto)">
+          <span class="bp-icon">ℹ️</span>
+          <div class="bp-info">
+            <span class="bp-label" style="color:var(--pacto)">Acerca de este proyecto</span>
+            <span class="bp-desc">Marco teológico, hermenéutica y aclaración sobre el material</span>
+          </div>
+        </a>
+      </div>
     </div>
   </div>
+</div>
 
-  <div class="preview-tags">
-    <span class="preview-tag">Versículos</span>
-    <span class="preview-tag">Referencias cruzadas</span>
-    <span class="preview-tag">Comentarios clásicos</span>
-    <span class="preview-tag">Layout interactivo</span>
-    <span class="preview-tag">Funciona offline</span>
-  </div>
 
-  <div class="actions">
-    <a href="../index.html" class="btn btn-primary">← Volver al índice</a>
-    <a href="../mapa-heb/index.html" class="btn btn-secondary">Ver mapa de Hebreos (ejemplo)</a>
+<!-- ========== NOTES PANEL ========== -->
+<div id="notesPanel" class="notes-panel" onclick="if(event.target===this)closeNotesPanel()">
+  <div class="notes-content">
+    <button class="close-btn" onclick="closeNotesPanel()" aria-label="Cerrar">×</button>
+    <h2>Mis notas personales</h2>
+    <div class="notes-subtitle">Notas guardadas en este dispositivo</div>
+    <ul class="notes-list" id="notesList"></ul>
   </div>
 </div>
+
+<!-- ========== HELP PANEL ========== -->
+<div id="helpPanel" class="help-panel" onclick="if(event.target===this)closeHelp()">
+  <div class="help-content">
+    <button class="close-btn" onclick="closeHelp()" aria-label="Cerrar">×</button>
+    <h2>Cómo usar el mapa</h2>
+    <p>Un mapa interactivo para profundizar en los Hechos de los Apóstoles, organizado en <b>nueve grupos temáticos</b> que siguen la expansión del evangelio desde Jerusalén hasta Roma (Hechos 1:8): Pentecostés, los primeros mártires, los viajes misioneros y el nacimiento de la iglesia.</p>
+    <ul>
+      <li><b>Clic</b> en cualquier estudio → versículos + comentario clásico + referencias cruzadas</li>
+      <li><b>Pasar el cursor</b> sobre un estudio → resalta sus conexiones (flechas luminosas)</li>
+      <li><b>Arrastrar</b> el mapa para desplazarte · <b>Rueda del ratón</b> para zoom</li>
+      <li><b>Botones +/−</b> abajo a la derecha para zoom controlado</li>
+      <li><b>Buscar</b> en la caja superior por título, referencia bíblica o tema</li>
+      <li><b>Filtros</b> por categoría: clic en las pastillas de color</li>
+      <li><b>Referencias cruzadas</b> en la ventana: clic para saltar a otro estudio</li>
+      <li><b>Niveles de estudio</b> (Básico · Intermedio · Avanzado): al cambiar de nivel, los estudios con contenido nuevo llevan la etiqueta <b>NUEVO</b> con un aro de color; la pastilla <b>Novedades</b> resalta solo esos estudios</li>
+    </ul>
+    <p style="font-style:italic;color:var(--muted);font-size:.78rem;margin-top:14px">Comentarios clásicos y modernos: Crisóstomo, Agustín de Hipona, Beda el Venerable, Orígenes, Juan Calvino, Matthew Henry, F.F. Bruce, John Stott, I. Howard Marshall, Craig Keener, Darrell Bock y N.T. Wright.</p>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
 
 </body>
 </html>
