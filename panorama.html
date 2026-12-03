@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Panorama Bíblico · Mapas Bíblicos Interactivos</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="common.css">
+<style>
+:root {
+  --bg: #0b0f14;
+  --panel: #121a24;
+  --border: #223040;
+  --text: #e6edf3;
+  --muted: #8b9bb0;
+  --at: #e0a862;
+  --cristo: #ff5c5c;
+  --iglesia: #3ddc84;
+  --pacto: #58a6ff;
+  --esperanza: #b87cff;
+  --glass: rgba(18, 26, 36, 0.55);
+  --radius: 16px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 42rem at 12% 8%, rgba(224,168,98,0.08), transparent 60%),
+    radial-gradient(38rem 38rem at 88% 12%, rgba(255,92,92,0.08), transparent 60%),
+    radial-gradient(40rem 40rem at 8% 92%, rgba(61,220,132,0.06), transparent 60%),
+    radial-gradient(46rem 46rem at 82% 85%, rgba(88,166,255,0.08), transparent 60%);
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 15, 20, 0.72);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(34, 48, 64, 0.55);
+  padding-top: var(--safe-top);
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(140deg, var(--cristo), var(--at));
+  box-shadow: 0 0 14px -2px rgba(255, 92, 92, 0.55);
+  flex: none;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-left: auto;
+}
+.nav a {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav a:hover, .nav a.active { color: var(--text); }
+
+/* Header */
+.page-header {
+  max-width: 1200px;
+  margin: 2rem auto 1.5rem;
+  padding: 0 1.5rem;
+}
+.page-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 0%, #aab6c4 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.page-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 42rem;
+}
+
+/* Legend */
+.legend {
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.legend-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin: 0 0.5rem;
+}
+.filter-btn {
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+}
+.filter-btn:hover { color: var(--text); border-color: #2f425a; }
+.filter-btn.active {
+  color: var(--text);
+  border-color: var(--pacto);
+  background: rgba(88, 166, 255, 0.15);
+}
+
+/* Map container */
+.map-container {
+  max-width: 100%;
+  overflow: auto;
+  position: relative;
+  background: rgba(11, 15, 20, 0.4);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.map-svg {
+  display: block;
+  min-width: 1700px;
+}
+
+/* Section labels */
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--muted);
+  opacity: 0.6;
+}
+
+/* Nodes */
+.book-node {
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.book-node:hover { filter: brightness(1.3); }
+.book-node circle {
+  transition: r 0.2s, stroke-width 0.2s;
+}
+.book-node:hover circle {
+  stroke-width: 3;
+}
+.book-node.available circle {
+  stroke-width: 2.5;
+}
+.book-node text {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--text);
+  text-anchor: middle;
+  pointer-events: none;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+.book-node.unavailable {
+  opacity: 0.5;
+}
+.book-node.unavailable text {
+  fill: var(--muted);
+}
+
+/* Connections */
+.connection-line {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.25;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.connection-line.canonical {
+  stroke: var(--muted);
+  opacity: 0.15;
+  stroke-dasharray: 3,3;
+}
+.connection-line.citation {
+  stroke: var(--pacto);
+  opacity: 0.3;
+}
+.connection-line:hover {
+  opacity: 0.8;
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 480px;
+  width: 100%;
+  padding: 2rem;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.25rem;
+}
+.modal-close:hover { color: var(--text); }
+.modal h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.modal-meta span {
+  padding: 0.2rem 0.6rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+}
+.modal-summary {
+  margin: 0 0 1.25rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.modal-section {
+  margin-bottom: 1rem;
+}
+.modal-section h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.modal-section .ref-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.modal-section .ref-chip {
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.modal-section .ref-chip:hover {
+  border-color: var(--pacto);
+  background: rgba(88,166,255,0.1);
+}
+.modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.modal-btn-primary {
+  background: linear-gradient(180deg, #f2f6fb, #d7e1ec);
+  color: #0b0f14;
+}
+.modal-btn-primary:hover { transform: translateY(-1px); }
+.modal-btn-disabled {
+  background: var(--glass);
+  color: var(--muted);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+
+/* Footer */
+.footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  background: rgba(11,15,20,0.5);
+}
+.footer-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--text); }
+
+@media (max-width: 640px) {
+  .nav a:not(.active) { display: none; }
+  .legend { gap: 0.4rem; }
+  .legend-item { font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"></span>
+      Mapas Bíblicos
+    </a>
+    <nav class="nav">
+      <a href="index.html">Libros</a>
+      <a href="panorama.html" class="active">Panorama</a>
+      <a href="herramientas.html">Herramientas</a>
+      <a href="acerca-de.html">Acerca de</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page-header">
+  <h1>Panorama Bíblico</h1>
+  <p>Los 66 libros de la Biblia y sus conexiones. Cada nodo es un libro; las líneas muestran relaciones de cita y cumplimiento. Hacé clic en un libro para ver detalles.</p>
+</div>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot" style="background:var(--at)"></span> AT · Figura</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--cristo)"></span> Cristo</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--iglesia)"></span> Iglesia</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--pacto)"></span> Pacto</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--esperanza)"></span> Esperanza</span>
+  <span class="legend-sep"></span>
+  <button class="filter-btn active" data-filter="all">Todo</button>
+  <button class="filter-btn" data-filter="canonical">Secuencia canónica</button>
+  <button class="filter-btn" data-filter="citation">Citas cruzadas</button>
+</div>
+
+<div class="map-container">
+  <svg class="map-svg" id="mapSvg" width="1700" height="1250"></svg>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="index.html">← Volver a la portada</a>
+  </div>
+</footer>
+
+<script src="panorama-books.js"></script>
+<script src="panorama-data.js"></script>
+<script>
+(function() {
+  const svg = document.getElementById('mapSvg');
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const CAT_COLORS = {
+    'at': '#e0a862',
+    'cristo': '#ff5c5c',
+    'iglesia': '#3ddc84',
+    'pacto': '#58a6ff',
+    'esperanza': '#b87cff'
+  };
+
+  // Mapa de nombres a ids
+  const nameToId = {};
+  PANORAMA_BOOKS.forEach(b => { nameToId[b.name] = b.id; });
+
+  // 1. Dibujar conexiones canónicas (secuencia del orden bíblico)
+  function drawCanonicalConnections() {
+    const groups = {};
+    PANORAMA_BOOKS.forEach(b => {
+      if (!groups[b.section]) groups[b.section] = [];
+      groups[b.section].push(b);
+    });
+    Object.values(groups).forEach(group => {
+      for (let i = 0; i < group.length - 1; i++) {
+        const a = group[i], b = group[i+1];
+        const line = document.createElementNS(SVG_NS, 'path');
+        line.setAttribute('class', 'connection-line canonical');
+        line.setAttribute('data-type', 'canonical');
+        const d = `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+        line.setAttribute('d', d);
+        svg.appendChild(line);
+      }
+    });
+  }
+
+  // 2. Dibujar conexiones de citas cruzadas
+  function drawCitationConnections() {
+    let count = 0;
+    Object.entries(PANORAMA_CONNECTIONS).forEach(([bookName, cited]) => {
+      const sourceId = nameToId[bookName];
+      if (!sourceId) return;
+      const sourceBook = PANORAMA_BOOKS.find(b => b.id === sourceId);
+      if (!sourceBook) return;
+
+      Object.entries(cited).forEach(([citedName, citeCount]) => {
+        const targetId = nameToId[citedName];
+        if (!targetId) return;
+        const targetBook = PANORAMA_BOOKS.find(b => b.id === targetId);
+        if (!targetBook) return;
+        if (sourceId === targetId) return;
+
+        // Determinar tipo de conexión: AT→NT (cumplimiento) o misma sección
+        const isCross = sourceBook.testament !== targetBook.testament;
+        const line = document.createElementNS(SVG_NS, 'path');
+        line.setAttribute('class', 'connection-line citation');
+        line.setAttribute('data-type', 'citation');
+
+        // Curva bezier suave
+        const mx = (sourceBook.x + targetBook.x) / 2;
+        const my = (sourceBook.y + targetBook.y) / 2;
+        const offset = isCross ? 30 : 15;
+        const d = `M ${sourceBook.x} ${sourceBook.y} Q ${mx} ${my - offset} ${targetBook.x} ${targetBook.y}`;
+        line.setAttribute('d', d);
+
+        // Grosor según número de citas
+        const width = Math.min(1 + citeCount / 10, 3);
+        line.setAttribute('stroke-width', width);
+
+        // Color según tipo
+        if (isCross) {
+          line.setAttribute('stroke', '#e0a862'); // dorado: AT→NT
+        } else if (sourceBook.testament === 'NT') {
+          line.setAttribute('stroke', '#3ddc84'); // verde: NT→NT
+        } else {
+          line.setAttribute('stroke', '#58a6ff'); // azul: AT→AT
+        }
+
+        // Opacidad según número de citas
+        line.setAttribute('opacity', Math.min(0.15 + citeCount / 50, 0.5));
+
+        svg.appendChild(line);
+        count++;
+      });
+    });
+    return count;
+  }
+
+  // 3. Dibujar etiquetas de sección
+  function drawSectionLabels() {
+    const sections = [
+      {label: 'PENTATEUCO', x: 80, y: 50},
+      {label: 'HISTÓRICOS', x: 280, y: 50},
+      {label: 'POÉTICOS', x: 480, y: 80},
+      {label: 'PROFETAS MAYORES', x: 680, y: 50},
+      {label: 'PROFETAS MENORES', x: 880, y: 50},
+      {label: 'EVANGELIOS', x: 1100, y: 70},
+      {label: 'CARTAS PABLO', x: 1300, y: 40},
+      {label: 'CARTAS GENERALES', x: 1500, y: 40},
+    ];
+    sections.forEach(s => {
+      const text = document.createElementNS(SVG_NS, 'text');
+      text.setAttribute('class', 'section-label');
+      text.setAttribute('x', s.x);
+      text.setAttribute('y', s.y);
+      text.setAttribute('text-anchor', 'middle');
+      text.textContent = s.label;
+      svg.appendChild(text);
+    });
+
+    // Separador AT/NT
+    const sepLine = document.createElementNS(SVG_NS, 'line');
+    sepLine.setAttribute('x1', 990);
+    sepLine.setAttribute('y1', 30);
+    sepLine.setAttribute('x2', 990);
+    sepLine.setAttribute('y2', 1220);
+    sepLine.setAttribute('stroke', '#223040');
+    sepLine.setAttribute('stroke-width', 1);
+    sepLine.setAttribute('stroke-dasharray', '5,5');
+    sepLine.setAttribute('opacity', '0.5');
+    svg.appendChild(sepLine);
+
+    const atLabel = document.createElementNS(SVG_NS, 'text');
+    atLabel.setAttribute('class', 'section-label');
+    atLabel.setAttribute('x', 500);
+    atLabel.setAttribute('y', 20);
+    atLabel.setAttribute('text-anchor', 'middle');
+    atLabel.setAttribute('font-size', '14');
+    atLabel.textContent = 'ANTIGUO TESTAMENTO';
+    svg.appendChild(atLabel);
+
+    const ntLabel = document.createElementNS(SVG_NS, 'text');
+    ntLabel.setAttribute('class', 'section-label');
+    ntLabel.setAttribute('x', 1350);
+    ntLabel.setAttribute('y', 20);
+    ntLabel.setAttribute('text-anchor', 'middle');
+    ntLabel.setAttribute('font-size', '14');
+    ntLabel.textContent = 'NUEVO TESTAMENTO';
+    svg.appendChild(ntLabel);
+  }
+
+  // 4. Dibujar nodos
+  function drawNodes() {
+    PANORAMA_BOOKS.forEach(book => {
+      const g = document.createElementNS(SVG_NS, 'g');
+      g.setAttribute('class', 'book-node ' + (book.available ? 'available' : 'unavailable'));
+      g.setAttribute('data-id', book.id);
+      g.setAttribute('transform', `translate(${book.x}, ${book.y})`);
+
+      const color = CAT_COLORS[book.cat] || '#8b9bb0';
+      const radius = book.available ? 14 : 10;
+
+      const circle = document.createElementNS(SVG_NS, 'circle');
+      circle.setAttribute('cx', 0);
+      circle.setAttribute('cy', 0);
+      circle.setAttribute('r', radius);
+      circle.setAttribute('fill', book.available ? color : 'rgba(18,26,36,0.8)');
+      circle.setAttribute('stroke', color);
+      circle.setAttribute('stroke-width', book.available ? 2.5 : 1.5);
+      g.appendChild(circle);
+
+      // Abreviatura dentro del nodo
+      const text = document.createElementNS(SVG_NS, 'text');
+      text.setAttribute('x', 0);
+      text.setAttribute('y', 3);
+      text.textContent = book.abbr;
+      g.appendChild(text);
+
+      // Nombre del libro debajo (solo si está disponible o al hover)
+      if (book.available) {
+        const nameLabel = document.createElementNS(SVG_NS, 'text');
+        nameLabel.setAttribute('x', 0);
+        nameLabel.setAttribute('y', radius + 14);
+        nameLabel.setAttribute('font-size', '9');
+        nameLabel.setAttribute('fill', 'var(--muted)');
+        nameLabel.setAttribute('opacity', '0.7');
+        nameLabel.textContent = book.name;
+        g.appendChild(nameLabel);
+      }
+
+      g.addEventListener('click', () => showBookModal(book));
+      svg.appendChild(g);
+    });
+  }
+
+  // 5. Modal
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalContent = document.getElementById('modalContent');
+  const modalClose = document.getElementById('modalClose');
+
+  function showBookModal(book) {
+    const color = CAT_COLORS[book.cat] || '#8b9bb0';
+    
+    // Buscar qué libros cita este
+    const cites = PANORAMA_CONNECTIONS[book.name] || {};
+    const citedBy = {};
+    Object.entries(PANORAMA_CONNECTIONS).forEach(([other, cited]) => {
+      if (cited[book.name]) citedBy[other] = cited[book.name];
+    });
+
+    let html = `<h2 style="color:${color}">${book.name}</h2>`;
+    html += `<div class="modal-meta">`;
+    html += `<span>${book.testament === 'AT' ? 'Antiguo' : 'Nuevo'} Testamento</span>`;
+    html += `<span>${book.chapters} capítulos</span>`;
+    html += `<span>Autor: ${book.author}</span>`;
+    html += `<span>${book.date}</span>`;
+    html += `</div>`;
+    html += `<p class="modal-summary">${book.summary}</p>`;
+
+    // Libros que cita
+    if (Object.keys(cites).length > 0) {
+      const top = Object.entries(cites).sort((a,b) => b[1]-a[1]).slice(0, 8);
+      html += `<div class="modal-section"><h4>Cita a (${Object.keys(cites).length} libros)</h4><div class="ref-list">`;
+      top.forEach(([name, count]) => {
+        html += `<span class="ref-chip" data-book="${name}">${name} <b style="opacity:0.5">${count}</b></span>`;
+      });
+      html += `</div></div>`;
+    }
+
+    // Libros que lo citan
+    if (Object.keys(citedBy).length > 0) {
+      const top = Object.entries(citedBy).sort((a,b) => b[1]-a[1]).slice(0, 8);
+      html += `<div class="modal-section"><h4>Citado por (${Object.keys(citedBy).length} libros)</h4><div class="ref-list">`;
+      top.forEach(([name, count]) => {
+        html += `<span class="ref-chip" data-book="${name}">${name} <b style="opacity:0.5">${count}</b></span>`;
+      });
+      html += `</div></div>`;
+    }
+
+    // Botón
+    if (book.available && book.url) {
+      html += `<a href="${book.url}" class="modal-btn modal-btn-primary">Abrir mapa interactivo →</a>`;
+    } else {
+      html += `<button class="modal-btn modal-btn-disabled" disabled>Mapa en preparación</button>`;
+    }
+
+    modalContent.innerHTML = html;
+    modalOverlay.classList.add('show');
+
+    // Click en ref-chip para navegar a otro libro
+    modalContent.querySelectorAll('.ref-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const bookName = chip.dataset.book;
+        const targetBook = PANORAMA_BOOKS.find(b => b.name === bookName);
+        if (targetBook) {
+          showBookModal(targetBook);
+          // Resaltar nodo
+          svg.querySelectorAll('.book-node').forEach(n => n.removeAttribute('data-selected'));
+          const node = svg.querySelector(`[data-id="${targetBook.id}"]`);
+          if (node) node.setAttribute('data-selected', 'true');
+        }
+      });
+    });
+  }
+
+  modalClose.addEventListener('click', () => modalOverlay.classList.remove('show'));
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) modalOverlay.classList.remove('show');
+  });
+
+  // 6. Filtros
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      
+      svg.querySelectorAll('.connection-line').forEach(line => {
+        const type = line.dataset.type;
+        if (filter === 'all') {
+          line.style.display = '';
+        } else if (filter === 'canonical') {
+          line.style.display = type === 'canonical' ? '' : 'none';
+        } else if (filter === 'citation') {
+          line.style.display = type === 'citation' ? '' : 'none';
+        }
+      });
+    });
+  });
+
+  // 7. Renderizar
+  drawSectionLabels();
+  const citationCount = drawCitationConnections();
+  drawCanonicalConnections();
+  drawNodes();
+
+  console.log(`[Panorama] ${PANORAMA_BOOKS.length} libros, ${citationCount} conexiones de citas`);
+})();
+</script>
+</body>
+</html>
