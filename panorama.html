@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <title>Panorama Bíblico · Mapas Bíblicos Interactivos</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0f14">
@@ -14,7 +14,9 @@
 <style>
 :root {
   --bg: #0b0f14;
+  --bg-2: #0f1620;
   --panel: #121a24;
+  --panel-2: #1a2434;
   --border: #223040;
   --text: #e6edf3;
   --muted: #8b9bb0;
@@ -23,228 +25,264 @@
   --iglesia: #3ddc84;
   --pacto: #58a6ff;
   --esperanza: #b87cff;
-  --glass: rgba(18, 26, 36, 0.55);
-  --radius: 16px;
-  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --at-glow: rgba(224,168,98,.45);
+  --cristo-glow: rgba(255,92,92,.45);
+  --iglesia-glow: rgba(61,220,132,.45);
+  --pacto-glow: rgba(88,166,255,.45);
+  --esperanza-glow: rgba(184,124,255,.45);
   --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
 body {
-  margin: 0;
-  font-family: var(--font);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
-  overflow-x: hidden;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(42rem 42rem at 12% 8%, rgba(224,168,98,0.08), transparent 60%),
-    radial-gradient(38rem 38rem at 88% 12%, rgba(255,92,92,0.08), transparent 60%),
-    radial-gradient(40rem 40rem at 8% 92%, rgba(61,220,132,0.06), transparent 60%),
-    radial-gradient(46rem 46rem at 82% 85%, rgba(88,166,255,0.08), transparent 60%);
+  display: flex;
+  flex-direction: column;
 }
 
 /* Topbar */
 .topbar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 100;
-  background: rgba(11, 15, 20, 0.72);
+  background: rgba(11,15,20,0.92);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid rgba(34, 48, 64, 0.55);
-  padding-top: var(--safe-top);
-}
-.topbar-inner {
-  max-width: 1200px;
-  margin-inline: auto;
-  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding: calc(8px + var(--safe-top)) 16px 8px;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 14px;
+  flex-shrink: 0;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-weight: 600;
-  font-size: 0.975rem;
-  color: var(--text);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.brand-mark {
-  width: 22px; height: 22px;
-  border-radius: 7px;
-  background: linear-gradient(140deg, var(--cristo), var(--at));
-  box-shadow: 0 0 14px -2px rgba(255, 92, 92, 0.55);
-  flex: none;
-}
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-left: auto;
-}
-.nav a {
+.topbar a {
   color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
   text-decoration: none;
-  transition: color 0.2s;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  transition: .18s;
 }
-.nav a:hover, .nav a.active { color: var(--text); }
-
-/* Header */
-.page-header {
-  max-width: 1200px;
-  margin: 2rem auto 1.5rem;
-  padding: 0 1.5rem;
-}
-.page-header h1 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+.topbar a:hover { color: var(--text); }
+.topbar .home-link::before { content: "←"; font-size: .95rem; margin-right: 3px; }
+.topbar h1 {
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  background: linear-gradient(180deg, #ffffff 0%, #aab6c4 130%);
+  background: linear-gradient(90deg, var(--at), var(--cristo), var(--iglesia), var(--pacto), var(--esperanza));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  letter-spacing: .3px;
+  flex: 1;
 }
-.page-header p {
-  margin: 0;
+.topbar .pan-badge {
+  font-size: .7rem;
+  font-weight: 600;
   color: var(--muted);
-  font-size: 1rem;
-  max-width: 42rem;
-}
-
-/* Legend */
-.legend {
-  max-width: 1200px;
-  margin: 0 auto 1.5rem;
-  padding: 0 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-}
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.legend-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-}
-.legend-sep {
-  width: 1px;
-  height: 16px;
-  background: var(--border);
-  margin: 0 0.5rem;
-}
-.filter-btn {
-  padding: 0.3rem 0.7rem;
-  border-radius: 8px;
+  background: rgba(255,255,255,.05);
   border: 1px solid var(--border);
-  background: var(--glass);
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  backdrop-filter: blur(8px);
-}
-.filter-btn:hover { color: var(--text); border-color: #2f425a; }
-.filter-btn.active {
-  color: var(--text);
-  border-color: var(--pacto);
-  background: rgba(88, 166, 255, 0.15);
+  padding: 3px 8px;
+  border-radius: 6px;
 }
 
-/* Map container */
-.map-container {
-  max-width: 100%;
-  overflow: auto;
+/* Viewport — fullscreen below topbar */
+.viewport {
   position: relative;
-  background: rgba(11, 15, 20, 0.4);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.015), transparent 60%);
 }
-.map-svg {
-  display: block;
-  min-width: 1700px;
-}
+.viewport.panning { cursor: grabbing; }
 
-/* Section labels */
+.canvas {
+  position: absolute;
+  top: 0; left: 0;
+  transform-origin: 0 0;
+  transition: transform .35s cubic-bezier(.2,.7,.3,1);
+}
+.canvas.no-transition { transition: none; }
+
+/* Section labels on canvas */
 .section-label {
-  font-size: 0.7rem;
+  position: absolute;
+  font-size: .65rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: .1em;
   text-transform: uppercase;
-  fill: var(--muted);
-  opacity: 0.6;
-}
-
-/* Nodes */
-.book-node {
-  cursor: pointer;
-  transition: filter 0.2s;
-}
-.book-node:hover { filter: brightness(1.3); }
-.book-node circle {
-  transition: r 0.2s, stroke-width 0.2s;
-}
-.book-node:hover circle {
-  stroke-width: 3;
-}
-.book-node.available circle {
-  stroke-width: 2.5;
-}
-.book-node text {
-  font-family: var(--font);
-  font-size: 10px;
-  font-weight: 600;
-  fill: var(--text);
-  text-anchor: middle;
+  color: var(--muted);
+  opacity: .4;
+  white-space: nowrap;
   pointer-events: none;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
 }
-.book-node.unavailable {
-  opacity: 0.5;
+.section-divider {
+  position: absolute;
+  width: 1px;
+  background: var(--border);
+  opacity: .3;
+  pointer-events: none;
 }
-.book-node.unavailable text {
-  fill: var(--muted);
+.testament-label {
+  position: absolute;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: .3;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
-/* Connections */
-.connection-line {
+/* SVG overlay for connections */
+.connections-svg {
+  position: absolute;
+  top: 0; left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.conn-line {
   fill: none;
   stroke-width: 1;
-  opacity: 0.25;
-  pointer-events: none;
-  transition: opacity 0.3s;
+  opacity: .2;
+  transition: opacity .3s;
 }
-.connection-line.canonical {
+.conn-line.canonical {
   stroke: var(--muted);
-  opacity: 0.15;
-  stroke-dasharray: 3,3;
+  opacity: .1;
+  stroke-dasharray: 4,4;
 }
-.connection-line.citation {
-  stroke: var(--pacto);
-  opacity: 0.3;
+.conn-line.citation { stroke: var(--pacto); opacity: .25; }
+.conn-line.citation.cross { stroke: var(--at); }
+.conn-line.citation.nt { stroke: var(--iglesia); }
+
+/* Book nodes — styled like map nodes */
+.pnode {
+  position: absolute;
+  width: 140px;
+  background: linear-gradient(180deg, var(--panel), var(--bg-2));
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, opacity .25s;
+  min-height: 48px;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.connection-line:hover {
-  opacity: 0.8;
+.pnode.at { --accent: var(--at); --glow: var(--at-glow); }
+.pnode.cristo { --accent: var(--cristo); --glow: var(--cristo-glow); }
+.pnode.iglesia { --accent: var(--iglesia); --glow: var(--iglesia-glow); }
+.pnode.pacto { --accent: var(--pacto); --glow: var(--pacto-glow); }
+.pnode.esperanza { --accent: var(--esperanza); --glow: var(--esperanza-glow); }
+.pnode:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 22px -6px var(--glow), 0 0 0 1px var(--accent);
+  z-index: 5;
+}
+.pnode.active {
+  border-color: var(--accent);
+  box-shadow: 0 6px 22px -6px var(--glow), 0 0 0 2px var(--accent);
+  z-index: 5;
+}
+.pnode.unavailable { opacity: .45; }
+.pnode.unavailable:hover { opacity: .8; }
+.pnode h3 {
+  font-size: .82rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+.pnode .ref {
+  font-size: .68rem;
+  color: var(--muted);
+  letter-spacing: .2px;
+}
+.pnode .pnode-status {
+  font-size: .6rem;
+  font-weight: 600;
+  margin-top: 3px;
+  color: var(--iglesia);
+}
+.pnode.unavailable .pnode-status { color: var(--muted); }
+
+/* Zoom controls */
+.zoom-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 50;
+  padding-bottom: var(--safe-bottom);
+}
+.zoom-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(18,26,36,.9);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.zoom-btn:hover { border-color: var(--pacto); color: var(--pacto); }
+.zoom-level {
+  font-size: .65rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 2px 0;
+}
+
+/* Filter bar */
+.filter-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 50;
+  background: rgba(18,26,36,.9);
+  backdrop-filter: blur(10px);
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.filter-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .15s;
+  white-space: nowrap;
+}
+.filter-btn:hover { color: var(--text); }
+.filter-btn.active {
+  color: var(--text);
+  background: rgba(88,166,255,.15);
 }
 
 /* Modal */
@@ -263,9 +301,11 @@ body::before {
 .modal {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 16px;
   max-width: 480px;
   width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
   padding: 2rem;
   position: relative;
 }
@@ -278,78 +318,58 @@ body::before {
   font-size: 1.5rem;
   cursor: pointer;
   line-height: 1;
-  padding: 0.25rem;
 }
 .modal-close:hover { color: var(--text); }
-.modal h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
+.modal h2 { margin: 0 0 .5rem; font-size: 1.4rem; font-weight: 700; }
 .modal-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: .5rem;
   margin-bottom: 1rem;
-  font-size: 0.82rem;
+  font-size: .82rem;
   color: var(--muted);
 }
 .modal-meta span {
-  padding: 0.2rem 0.6rem;
-  background: rgba(255,255,255,0.05);
+  padding: .2rem .6rem;
+  background: rgba(255,255,255,.05);
   border-radius: 6px;
 }
-.modal-summary {
-  margin: 0 0 1.25rem;
-  color: var(--text);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-.modal-section {
-  margin-bottom: 1rem;
-}
+.modal-summary { margin: 0 0 1.25rem; color: var(--text); font-size: .95rem; }
+.modal-section { margin-bottom: 1rem; }
 .modal-section h4 {
-  margin: 0 0 0.4rem;
-  font-size: 0.78rem;
+  margin: 0 0 .4rem;
+  font-size: .78rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.modal-section .ref-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.modal-section .ref-chip {
-  padding: 0.2rem 0.5rem;
+.ref-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ref-chip {
+  padding: .2rem .5rem;
   border-radius: 6px;
-  font-size: 0.75rem;
-  background: rgba(255,255,255,0.05);
+  font-size: .75rem;
+  background: rgba(255,255,255,.05);
   border: 1px solid var(--border);
   color: var(--text);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: .15s;
 }
-.modal-section .ref-chip:hover {
-  border-color: var(--pacto);
-  background: rgba(88,166,255,0.1);
-}
+.ref-chip:hover { border-color: var(--pacto); background: rgba(88,166,255,.1); }
 .modal-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.4rem;
+  gap: .5rem;
+  padding: .7rem 1.4rem;
   border-radius: 10px;
-  font-size: 0.925rem;
+  font-size: .925rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
   width: 100%;
   justify-content: center;
-  margin-top: 0.5rem;
+  margin-top: .5rem;
 }
 .modal-btn-primary {
   background: linear-gradient(180deg, #f2f6fb, #d7e1ec);
@@ -357,75 +377,48 @@ body::before {
 }
 .modal-btn-primary:hover { transform: translateY(-1px); }
 .modal-btn-disabled {
-  background: var(--glass);
+  background: rgba(255,255,255,.05);
   color: var(--muted);
   border-color: var(--border);
   cursor: not-allowed;
 }
 
-/* Footer */
-.footer {
-  margin-top: 2rem;
-  border-top: 1px solid var(--border);
-  background: rgba(11,15,20,0.5);
-}
-.footer-inner {
-  max-width: 1200px;
-  margin-inline: auto;
-  padding: 1.5rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.footer a { color: var(--muted); text-decoration: none; }
-.footer a:hover { color: var(--text); }
-
 @media (max-width: 640px) {
-  .nav a:not(.active) { display: none; }
-  .legend { gap: 0.4rem; }
-  .legend-item { font-size: 0.72rem; }
+  .topbar a:not(.home-link) { display: none; }
+  .filter-bar { font-size: .65rem; }
+  .pnode { width: 120px; padding: 6px 8px; }
+  .pnode h3 { font-size: .75rem; }
 }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="topbar-inner">
-    <a href="index.html" class="brand">
-      <span class="brand-mark"></span>
-      Mapas Bíblicos
-    </a>
-    <nav class="nav">
-      <a href="index.html">Libros</a>
-      <a href="panorama.html" class="active">Panorama</a>
-      <a href="herramientas.html">Herramientas</a>
-      <a href="acerca-de.html">Acerca de</a>
-    </nav>
+  <a href="index.html" class="home-link">Inicio</a>
+  <h1>Panorama Bíblico</h1>
+  <span class="pan-badge">66 libros</span>
+</div>
+
+<div class="viewport" id="viewport">
+  <div class="canvas" id="canvas">
+    <svg class="connections-svg" id="connSvg"></svg>
+    <!-- Nodes and labels injected by JS -->
   </div>
 </div>
 
-<div class="page-header">
-  <h1>Panorama Bíblico</h1>
-  <p>Los 66 libros de la Biblia y sus conexiones. Cada nodo es un libro; las líneas muestran relaciones de cita y cumplimiento. Hacé clic en un libro para ver detalles.</p>
-</div>
-
-<div class="legend">
-  <span class="legend-item"><span class="legend-dot" style="background:var(--at)"></span> AT · Figura</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--cristo)"></span> Cristo</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--iglesia)"></span> Iglesia</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--pacto)"></span> Pacto</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--esperanza)"></span> Esperanza</span>
-  <span class="legend-sep"></span>
+<div class="filter-bar">
   <button class="filter-btn active" data-filter="all">Todo</button>
-  <button class="filter-btn" data-filter="canonical">Secuencia canónica</button>
+  <button class="filter-btn" data-filter="canonical">Secuencia</button>
   <button class="filter-btn" data-filter="citation">Citas cruzadas</button>
 </div>
 
-<div class="map-container">
-  <svg class="map-svg" id="mapSvg" width="1700" height="1250"></svg>
+<div class="zoom-controls">
+  <button class="zoom-btn" id="zoomIn">+</button>
+  <div class="zoom-level" id="zoomLevel">100%</div>
+  <button class="zoom-btn" id="zoomOut">−</button>
+  <button class="zoom-btn" id="zoomReset" title="Reset">⊙</button>
 </div>
 
-<!-- Modal -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modal">
     <button class="modal-close" id="modalClose">×</button>
@@ -433,32 +426,83 @@ body::before {
   </div>
 </div>
 
-<footer class="footer">
-  <div class="footer-inner">
-    <a href="index.html">← Volver a la portada</a>
-  </div>
-</footer>
-
 <script src="panorama-books.js"></script>
 <script src="panorama-data.js"></script>
 <script>
 (function() {
-  const svg = document.getElementById('mapSvg');
-  const SVG_NS = 'http://www.w3.org/2000/svg';
+  // ============================================================
+  // CONFIG
+  // ============================================================
+  const NODE_W = 140;
+  const NODE_H = 56;
   const CAT_COLORS = {
-    'at': '#e0a862',
-    'cristo': '#ff5c5c',
-    'iglesia': '#3ddc84',
-    'pacto': '#58a6ff',
-    'esperanza': '#b87cff'
+    at: '#e0a862', cristo: '#ff5c5c', iglesia: '#3ddc84',
+    pacto: '#58a6ff', esperanza: '#b87cff'
   };
-
-  // Mapa de nombres a ids
   const nameToId = {};
   PANORAMA_BOOKS.forEach(b => { nameToId[b.name] = b.id; });
 
-  // 1. Dibujar conexiones canónicas (secuencia del orden bíblico)
-  function drawCanonicalConnections() {
+  // Canvas size
+  const CANVAS_W = 1750;
+  const CANVAS_H = 1196;
+
+  // ============================================================
+  // BUILD CANVAS
+  // ============================================================
+  const canvas = document.getElementById('canvas');
+  const svg = document.getElementById('connSvg');
+  const viewport = document.getElementById('viewport');
+  canvas.style.width = CANVAS_W + 'px';
+  canvas.style.height = CANVAS_H + 'px';
+  svg.setAttribute('width', CANVAS_W);
+  svg.setAttribute('height', CANVAS_H);
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  // 1. Section labels
+  const sections = [
+    {label: 'PENTATEUCO', x: 80, y: 50},
+    {label: 'HISTÓRICOS', x: 280, y: 50},
+    {label: 'POÉTICOS', x: 480, y: 50},
+    {label: 'PROFETAS MAYORES', x: 680, y: 50},
+    {label: 'PROFETAS MENORES', x: 880, y: 50},
+    {label: 'EVANGELIOS', x: 1150, y: 50},
+    {label: 'CARTAS PABLO', x: 1360, y: 50},
+    {label: 'CARTAS GENERALES', x: 1570, y: 50},
+  ];
+  sections.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'section-label';
+    el.style.left = (s.x - 60) + 'px';
+    el.style.top = s.y + 'px';
+    el.textContent = s.label;
+    canvas.appendChild(el);
+  });
+
+  // Testament labels
+  const atLabel = document.createElement('div');
+  atLabel.className = 'testament-label';
+  atLabel.style.left = '460px';
+  atLabel.style.top = '5px';
+  atLabel.textContent = 'ANTIGUO TESTAMENTO';
+  canvas.appendChild(atLabel);
+
+  const ntLabel = document.createElement('div');
+  ntLabel.className = 'testament-label';
+  ntLabel.style.left = '1420px';
+  ntLabel.style.top = '5px';
+  ntLabel.textContent = 'NUEVO TESTAMENTO';
+  canvas.appendChild(ntLabel);
+
+  // Divider
+  const divider = document.createElement('div');
+  divider.className = 'section-divider';
+  divider.style.left = '1080px';
+  divider.style.top = '15px';
+  divider.style.height = (CANVAS_H - 30) + 'px';
+  canvas.appendChild(divider);
+
+  // 2. Connections — canonical (sequential within sections)
+  function drawCanonical() {
     const groups = {};
     PANORAMA_BOOKS.forEach(b => {
       if (!groups[b.section]) groups[b.section] = [];
@@ -467,210 +511,127 @@ body::before {
     Object.values(groups).forEach(group => {
       for (let i = 0; i < group.length - 1; i++) {
         const a = group[i], b = group[i+1];
-        const line = document.createElementNS(SVG_NS, 'path');
-        line.setAttribute('class', 'connection-line canonical');
-        line.setAttribute('data-type', 'canonical');
-        const d = `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
-        line.setAttribute('d', d);
-        svg.appendChild(line);
+        const ax = a.x + NODE_W/2, ay = a.y + NODE_H/2;
+        const bx = b.x + NODE_W/2, by = b.y + NODE_H/2;
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('class', 'conn-line canonical');
+        path.setAttribute('data-type', 'canonical');
+        // Curva suave
+        const my = (ay + by) / 2;
+        path.setAttribute('d', `M ${ax} ${ay} C ${ax} ${my} ${bx} ${my} ${bx} ${by}`);
+        svg.appendChild(path);
       }
     });
   }
 
-  // 2. Dibujar conexiones de citas cruzadas
-  function drawCitationConnections() {
-    let count = 0;
+  // 3. Connections — citations
+  function drawCitations() {
     Object.entries(PANORAMA_CONNECTIONS).forEach(([bookName, cited]) => {
       const sourceId = nameToId[bookName];
       if (!sourceId) return;
       const sourceBook = PANORAMA_BOOKS.find(b => b.id === sourceId);
       if (!sourceBook) return;
 
-      Object.entries(cited).forEach(([citedName, citeCount]) => {
+      Object.entries(cited).forEach(([citedName, count]) => {
         const targetId = nameToId[citedName];
         if (!targetId) return;
         const targetBook = PANORAMA_BOOKS.find(b => b.id === targetId);
-        if (!targetBook) return;
-        if (sourceId === targetId) return;
+        if (!targetBook || sourceId === targetId) return;
 
-        // Determinar tipo de conexión: AT→NT (cumplimiento) o misma sección
         const isCross = sourceBook.testament !== targetBook.testament;
-        const line = document.createElementNS(SVG_NS, 'path');
-        line.setAttribute('class', 'connection-line citation');
-        line.setAttribute('data-type', 'citation');
+        const ax = sourceBook.x + NODE_W/2, ay = sourceBook.y + NODE_H/2;
+        const bx = targetBook.x + NODE_W/2, by = targetBook.y + NODE_H/2;
+        const mx = (ax + bx) / 2;
+        const my = (ay + by) / 2;
+        const offset = isCross ? 40 : 20;
 
-        // Curva bezier suave
-        const mx = (sourceBook.x + targetBook.x) / 2;
-        const my = (sourceBook.y + targetBook.y) / 2;
-        const offset = isCross ? 30 : 15;
-        const d = `M ${sourceBook.x} ${sourceBook.y} Q ${mx} ${my - offset} ${targetBook.x} ${targetBook.y}`;
-        line.setAttribute('d', d);
-
-        // Grosor según número de citas
-        const width = Math.min(1 + citeCount / 10, 3);
-        line.setAttribute('stroke-width', width);
-
-        // Color según tipo
-        if (isCross) {
-          line.setAttribute('stroke', '#e0a862'); // dorado: AT→NT
-        } else if (sourceBook.testament === 'NT') {
-          line.setAttribute('stroke', '#3ddc84'); // verde: NT→NT
-        } else {
-          line.setAttribute('stroke', '#58a6ff'); // azul: AT→AT
-        }
-
-        // Opacidad según número de citas
-        line.setAttribute('opacity', Math.min(0.15 + citeCount / 50, 0.5));
-
-        svg.appendChild(line);
-        count++;
+        const path = document.createElementNS(SVG_NS, 'path');
+        let cls = 'conn-line citation';
+        if (isCross) cls += ' cross';
+        else if (sourceBook.testament === 'NT') cls += ' nt';
+        path.setAttribute('class', cls);
+        path.setAttribute('data-type', 'citation');
+        path.setAttribute('d', `M ${ax} ${ay} Q ${mx} ${my - offset} ${bx} ${by}`);
+        path.setAttribute('stroke-width', Math.min(1 + count / 8, 3));
+        path.setAttribute('opacity', Math.min(0.15 + count / 40, 0.5));
+        svg.appendChild(path);
       });
     });
-    return count;
   }
 
-  // 3. Dibujar etiquetas de sección
-  function drawSectionLabels() {
-    const sections = [
-      {label: 'PENTATEUCO', x: 80, y: 50},
-      {label: 'HISTÓRICOS', x: 280, y: 50},
-      {label: 'POÉTICOS', x: 480, y: 80},
-      {label: 'PROFETAS MAYORES', x: 680, y: 50},
-      {label: 'PROFETAS MENORES', x: 880, y: 50},
-      {label: 'EVANGELIOS', x: 1100, y: 70},
-      {label: 'CARTAS PABLO', x: 1300, y: 40},
-      {label: 'CARTAS GENERALES', x: 1500, y: 40},
-    ];
-    sections.forEach(s => {
-      const text = document.createElementNS(SVG_NS, 'text');
-      text.setAttribute('class', 'section-label');
-      text.setAttribute('x', s.x);
-      text.setAttribute('y', s.y);
-      text.setAttribute('text-anchor', 'middle');
-      text.textContent = s.label;
-      svg.appendChild(text);
-    });
-
-    // Separador AT/NT
-    const sepLine = document.createElementNS(SVG_NS, 'line');
-    sepLine.setAttribute('x1', 990);
-    sepLine.setAttribute('y1', 30);
-    sepLine.setAttribute('x2', 990);
-    sepLine.setAttribute('y2', 1220);
-    sepLine.setAttribute('stroke', '#223040');
-    sepLine.setAttribute('stroke-width', 1);
-    sepLine.setAttribute('stroke-dasharray', '5,5');
-    sepLine.setAttribute('opacity', '0.5');
-    svg.appendChild(sepLine);
-
-    const atLabel = document.createElementNS(SVG_NS, 'text');
-    atLabel.setAttribute('class', 'section-label');
-    atLabel.setAttribute('x', 500);
-    atLabel.setAttribute('y', 20);
-    atLabel.setAttribute('text-anchor', 'middle');
-    atLabel.setAttribute('font-size', '14');
-    atLabel.textContent = 'ANTIGUO TESTAMENTO';
-    svg.appendChild(atLabel);
-
-    const ntLabel = document.createElementNS(SVG_NS, 'text');
-    ntLabel.setAttribute('class', 'section-label');
-    ntLabel.setAttribute('x', 1350);
-    ntLabel.setAttribute('y', 20);
-    ntLabel.setAttribute('text-anchor', 'middle');
-    ntLabel.setAttribute('font-size', '14');
-    ntLabel.textContent = 'NUEVO TESTAMENTO';
-    svg.appendChild(ntLabel);
-  }
-
-  // 4. Dibujar nodos
+  // 4. Nodes
   function drawNodes() {
     PANORAMA_BOOKS.forEach(book => {
-      const g = document.createElementNS(SVG_NS, 'g');
-      g.setAttribute('class', 'book-node ' + (book.available ? 'available' : 'unavailable'));
-      g.setAttribute('data-id', book.id);
-      g.setAttribute('transform', `translate(${book.x}, ${book.y})`);
-
-      const color = CAT_COLORS[book.cat] || '#8b9bb0';
-      const radius = book.available ? 14 : 10;
-
-      const circle = document.createElementNS(SVG_NS, 'circle');
-      circle.setAttribute('cx', 0);
-      circle.setAttribute('cy', 0);
-      circle.setAttribute('r', radius);
-      circle.setAttribute('fill', book.available ? color : 'rgba(18,26,36,0.8)');
-      circle.setAttribute('stroke', color);
-      circle.setAttribute('stroke-width', book.available ? 2.5 : 1.5);
-      g.appendChild(circle);
-
-      // Abreviatura dentro del nodo
-      const text = document.createElementNS(SVG_NS, 'text');
-      text.setAttribute('x', 0);
-      text.setAttribute('y', 3);
-      text.textContent = book.abbr;
-      g.appendChild(text);
-
-      // Nombre del libro debajo (solo si está disponible o al hover)
-      if (book.available) {
-        const nameLabel = document.createElementNS(SVG_NS, 'text');
-        nameLabel.setAttribute('x', 0);
-        nameLabel.setAttribute('y', radius + 14);
-        nameLabel.setAttribute('font-size', '9');
-        nameLabel.setAttribute('fill', 'var(--muted)');
-        nameLabel.setAttribute('opacity', '0.7');
-        nameLabel.textContent = book.name;
-        g.appendChild(nameLabel);
-      }
-
-      g.addEventListener('click', () => showBookModal(book));
-      svg.appendChild(g);
+      const el = document.createElement('div');
+      el.className = 'pnode ' + book.cat + (book.available ? '' : ' unavailable');
+      el.style.left = book.x + 'px';
+      el.style.top = book.y + 'px';
+      el.dataset.id = book.id;
+      el.innerHTML = `
+        <h3>${book.name}</h3>
+        <div class="ref">${book.abbr} · ${book.chapters} cap.</div>
+        <div class="pnode-status">${book.available ? '✓ Disponible' : 'En preparación'}</div>
+      `;
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showBookModal(book);
+      });
+      canvas.appendChild(el);
     });
   }
 
-  // 5. Modal
+  // Draw in order: connections first (behind), then nodes
+  drawCanonical();
+  drawCitations();
+  drawNodes();
+
+  // ============================================================
+  // MODAL
+  // ============================================================
   const modalOverlay = document.getElementById('modalOverlay');
   const modalContent = document.getElementById('modalContent');
   const modalClose = document.getElementById('modalClose');
 
   function showBookModal(book) {
+    // Mark active
+    canvas.querySelectorAll('.pnode').forEach(n => n.classList.remove('active'));
+    const node = canvas.querySelector(`[data-id="${book.id}"]`);
+    if (node) node.classList.add('active');
+
     const color = CAT_COLORS[book.cat] || '#8b9bb0';
-    
-    // Buscar qué libros cita este
     const cites = PANORAMA_CONNECTIONS[book.name] || {};
     const citedBy = {};
-    Object.entries(PANORAMA_CONNECTIONS).forEach(([other, cited]) => {
-      if (cited[book.name]) citedBy[other] = cited[book.name];
+    Object.entries(PANORAMA_CONNECTIONS).forEach(([other, c]) => {
+      if (c[book.name]) citedBy[other] = c[book.name];
     });
 
     let html = `<h2 style="color:${color}">${book.name}</h2>`;
     html += `<div class="modal-meta">`;
     html += `<span>${book.testament === 'AT' ? 'Antiguo' : 'Nuevo'} Testamento</span>`;
     html += `<span>${book.chapters} capítulos</span>`;
-    html += `<span>Autor: ${book.author}</span>`;
+    html += `<span>${book.author}</span>`;
     html += `<span>${book.date}</span>`;
     html += `</div>`;
     html += `<p class="modal-summary">${book.summary}</p>`;
 
-    // Libros que cita
     if (Object.keys(cites).length > 0) {
-      const top = Object.entries(cites).sort((a,b) => b[1]-a[1]).slice(0, 8);
+      const top = Object.entries(cites).sort((a,b) => b[1]-a[1]).slice(0, 10);
       html += `<div class="modal-section"><h4>Cita a (${Object.keys(cites).length} libros)</h4><div class="ref-list">`;
       top.forEach(([name, count]) => {
-        html += `<span class="ref-chip" data-book="${name}">${name} <b style="opacity:0.5">${count}</b></span>`;
+        html += `<span class="ref-chip" data-book="${name}">${name} <b style="opacity:.5">${count}</b></span>`;
       });
       html += `</div></div>`;
     }
 
-    // Libros que lo citan
     if (Object.keys(citedBy).length > 0) {
-      const top = Object.entries(citedBy).sort((a,b) => b[1]-a[1]).slice(0, 8);
+      const top = Object.entries(citedBy).sort((a,b) => b[1]-a[1]).slice(0, 10);
       html += `<div class="modal-section"><h4>Citado por (${Object.keys(citedBy).length} libros)</h4><div class="ref-list">`;
       top.forEach(([name, count]) => {
-        html += `<span class="ref-chip" data-book="${name}">${name} <b style="opacity:0.5">${count}</b></span>`;
+        html += `<span class="ref-chip" data-book="${name}">${name} <b style="opacity:.5">${count}</b></span>`;
       });
       html += `</div></div>`;
     }
 
-    // Botón
     if (book.available && book.url) {
       html += `<a href="${book.url}" class="modal-btn modal-btn-primary">Abrir mapa interactivo →</a>`;
     } else {
@@ -680,54 +641,157 @@ body::before {
     modalContent.innerHTML = html;
     modalOverlay.classList.add('show');
 
-    // Click en ref-chip para navegar a otro libro
     modalContent.querySelectorAll('.ref-chip').forEach(chip => {
       chip.addEventListener('click', () => {
-        const bookName = chip.dataset.book;
-        const targetBook = PANORAMA_BOOKS.find(b => b.name === bookName);
-        if (targetBook) {
-          showBookModal(targetBook);
-          // Resaltar nodo
-          svg.querySelectorAll('.book-node').forEach(n => n.removeAttribute('data-selected'));
-          const node = svg.querySelector(`[data-id="${targetBook.id}"]`);
-          if (node) node.setAttribute('data-selected', 'true');
-        }
+        const targetBook = PANORAMA_BOOKS.find(b => b.name === chip.dataset.book);
+        if (targetBook) showBookModal(targetBook);
       });
     });
   }
 
-  modalClose.addEventListener('click', () => modalOverlay.classList.remove('show'));
+  modalClose.addEventListener('click', () => { modalOverlay.classList.remove('show'); canvas.querySelectorAll('.pnode').forEach(n => n.classList.remove('active')); });
   modalOverlay.addEventListener('click', (e) => {
-    if (e.target === modalOverlay) modalOverlay.classList.remove('show');
+    if (e.target === modalOverlay) { modalOverlay.classList.remove('show'); canvas.querySelectorAll('.pnode').forEach(n => n.classList.remove('active')); }
   });
 
-  // 6. Filtros
+  // ============================================================
+  // PAN & ZOOM
+  // ============================================================
+  let zoom = 1, panX = 0, panY = 0;
+  const MIN_ZOOM = 0.2, MAX_ZOOM = 3;
+  const zoomLevelEl = document.getElementById('zoomLevel');
+
+  function applyTransform() {
+    canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    zoomLevelEl.textContent = Math.round(zoom * 100) + '%';
+  }
+
+  function fitToViewport() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const scaleX = vw / CANVAS_W;
+    const scaleY = vh / CANVAS_H;
+    zoom = Math.min(scaleX, scaleY) * 0.9;
+    panX = (vw - CANVAS_W * zoom) / 2;
+    panY = (vh - CANVAS_H * zoom) / 2;
+    applyTransform();
+  }
+
+  // Wheel zoom
+  viewport.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = viewport.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const oldZoom = zoom;
+    const delta = e.deltaY > 0 ? 0.9 : 1.1;
+    zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom * delta));
+    const ratio = zoom / oldZoom;
+    panX = mx - (mx - panX) * ratio;
+    panY = my - (my - panY) * ratio;
+    applyTransform();
+  }, { passive: false });
+
+  // Mouse pan
+  let isPanning = false, panStart = {}, panOrigin = {};
+  viewport.addEventListener('mousedown', e => {
+    if (e.target.closest('.pnode, .zoom-btn, .filter-btn, .modal')) return;
+    isPanning = true;
+    panStart = { x: e.clientX, y: e.clientY };
+    panOrigin = { x: panX, y: panY };
+    viewport.classList.add('panning');
+    canvas.classList.add('no-transition');
+  });
+  document.addEventListener('mousemove', e => {
+    if (!isPanning) return;
+    panX = panOrigin.x + (e.clientX - panStart.x);
+    panY = panOrigin.y + (e.clientY - panStart.y);
+    applyTransform();
+  });
+  document.addEventListener('mouseup', () => {
+    isPanning = false;
+    viewport.classList.remove('panning');
+    canvas.classList.remove('no-transition');
+  });
+
+  // Touch pan + pinch
+  let touchState = null;
+  viewport.addEventListener('touchstart', e => {
+    if (e.target.closest('.pnode, .zoom-btn, .filter-btn, .modal')) return;
+    if (e.touches.length === 1) {
+      touchState = { mode: 'pan', startX: e.touches[0].clientX, startY: e.touches[0].clientY, startPanX: panX, startPanY: panY };
+      canvas.classList.add('no-transition');
+    } else if (e.touches.length === 2) {
+      const t1 = e.touches[0], t2 = e.touches[1];
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+      touchState = { mode: 'pinch', startDist: dist, startZoom: zoom, startMidX: (t1.clientX + t2.clientX)/2, startMidY: (t1.clientY + t2.clientY)/2, startPanX: panX, startPanY: panY };
+      canvas.classList.add('no-transition');
+    }
+  }, { passive: true });
+
+  viewport.addEventListener('touchmove', e => {
+    if (!touchState) return;
+    e.preventDefault();
+    if (touchState.mode === 'pan' && e.touches.length === 1) {
+      panX = touchState.startPanX + (e.touches[0].clientX - touchState.startX);
+      panY = touchState.startPanY + (e.touches[0].clientY - touchState.startY);
+      applyTransform();
+    } else if (touchState.mode === 'pinch' && e.touches.length === 2) {
+      const t1 = e.touches[0], t2 = e.touches[1];
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+      const ratio = dist / touchState.startDist;
+      zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, touchState.startZoom * ratio));
+      const rect = viewport.getBoundingClientRect();
+      const midX = (t1.clientX + t2.clientX) / 2 - rect.left;
+      const midY = (t1.clientY + t2.clientY) / 2 - rect.top;
+      const oldZoom = touchState.startZoom;
+      panX = midX - (midX - touchState.startPanX) * (zoom / oldZoom);
+      panY = midY - (midY - touchState.startPanY) * (zoom / oldZoom);
+      applyTransform();
+    }
+  }, { passive: false });
+
+  viewport.addEventListener('touchend', () => {
+    touchState = null;
+    canvas.classList.remove('no-transition');
+  });
+
+  // Zoom buttons
+  document.getElementById('zoomIn').addEventListener('click', () => {
+    zoom = Math.min(MAX_ZOOM, zoom * 1.2);
+    applyTransform();
+  });
+  document.getElementById('zoomOut').addEventListener('click', () => {
+    zoom = Math.max(MIN_ZOOM, zoom / 1.2);
+    applyTransform();
+  });
+  document.getElementById('zoomReset').addEventListener('click', fitToViewport);
+
+  // ============================================================
+  // FILTERS
+  // ============================================================
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const filter = btn.dataset.filter;
-      
-      svg.querySelectorAll('.connection-line').forEach(line => {
+      svg.querySelectorAll('.conn-line').forEach(line => {
         const type = line.dataset.type;
-        if (filter === 'all') {
-          line.style.display = '';
-        } else if (filter === 'canonical') {
-          line.style.display = type === 'canonical' ? '' : 'none';
-        } else if (filter === 'citation') {
-          line.style.display = type === 'citation' ? '' : 'none';
-        }
+        if (filter === 'all') line.style.display = '';
+        else if (filter === 'canonical') line.style.display = type === 'canonical' ? '' : 'none';
+        else if (filter === 'citation') line.style.display = type === 'citation' ? '' : 'none';
       });
     });
   });
 
-  // 7. Renderizar
-  drawSectionLabels();
-  const citationCount = drawCitationConnections();
-  drawCanonicalConnections();
-  drawNodes();
+  // ============================================================
+  // INIT — fit to viewport on load
+  // ============================================================
+  setTimeout(fitToViewport, 100);
+  window.addEventListener('resize', () => setTimeout(fitToViewport, 50));
+  window.addEventListener('orientationchange', () => setTimeout(fitToViewport, 200));
 
-  console.log(`[Panorama] ${PANORAMA_BOOKS.length} libros, ${citationCount} conexiones de citas`);
+  console.log(`[Panorama] ${PANORAMA_BOOKS.length} libros renderizados`);
 })();
 </script>
 </body>
