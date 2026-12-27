@@ -34,9 +34,6 @@ function nodePosition(clusterIdx, posInCluster) {
 }
 
 
-// ============================================================
-// CONNECTIONS: typological / theological relationships
-// ============================================================
 
 // ============================================================
 // LAYOUT & RENDER
@@ -898,6 +895,82 @@ function closeIntro() {
   introPanel.classList.remove('show');
   document.body.style.overflow = '';
 }
+
+// Dynamically populate intro panel from INTRO and CLUSTERS data
+// This fixes books where the static HTML intro was copied from another book
+function initIntroPanelDynamic() {
+  if (typeof INTRO === 'undefined' || !INTRO) return;
+  if (!introPanel) return;
+
+  // Get the intro-content div
+  const introContent = introPanel.querySelector('.intro-content');
+  if (!introContent) return;
+
+  // Get book name from BOOK_META or fallback
+  const bookName = (typeof BOOK_META !== 'undefined' && BOOK_META.book_name) ? BOOK_META.book_name : '';
+
+  // Build clusters HTML
+  let clustersHTML = '';
+  if (typeof CLUSTERS !== 'undefined' && CLUSTERS && CLUSTERS.length > 0) {
+    clustersHTML = `<h3>Los ${CLUSTERS.length} grupos y su orden</h3><ul class="cluster-list">`;
+    CLUSTERS.forEach((c, i) => {
+      let title = '', ref = '', desc = '';
+      if (Array.isArray(c)) {
+        // Format: [id, "TITLE · REF", "title_clean", "ref", "keywords"]
+        // Or: [id, title, ref, ...]
+        if (c.length >= 5) {
+          title = c[2] || c[1] || '';
+          ref = c[3] || '';
+          desc = c[4] || '';
+        } else if (c.length >= 3) {
+          title = c[1] || '';
+          ref = c[2] || '';
+        } else if (c.length >= 2) {
+          title = c[1] || '';
+        }
+      } else if (typeof c === 'string') {
+        title = c;
+      }
+      clustersHTML += `<li class="cluster-item"><span class="cluster-num">${i+1}</span><div class="cluster-info"><div class="cluster-name">${title}${ref ? '<span class="ref">' + ref + '</span>' : ''}</div>${desc ? '<div class="cluster-desc">' + desc + '</div>' : ''}</div></li>`;
+    });
+    clustersHTML += '</ul>';
+  }
+
+  // Build why-order
+  let whyOrderHTML = '';
+  if (INTRO.why_order) {
+    whyOrderHTML = `<h3>¿Por qué este orden?</h3><div class="why-order">${INTRO.why_order}</div>`;
+  }
+
+  // Build subtitle
+  const subtitle = INTRO.subtitle || (typeof CLUSTERS !== 'undefined' && CLUSTERS ? `Estructura del mapa · ${CLUSTERS.length} grupos temáticos` : 'Estructura del mapa');
+
+  // Replace content (keep close button and resources section)
+  const closeBtn = introContent.querySelector('.close-btn');
+  const resourcesSection = introContent.querySelector('.bp-section');
+  const commentsNotice = introContent.querySelector('.comments-notice');
+
+  let newHTML = '';
+  if (closeBtn) newHTML += closeBtn.outerHTML;
+  newHTML += `<h2>${bookName || (INTRO.title || '')}</h2>`;
+  newHTML += `<div class="intro-subtitle">${subtitle}</div>`;
+  if (INTRO.summary) {
+    newHTML += `<p class="intro-summary">${INTRO.summary}</p>`;
+  }
+  newHTML += clustersHTML;
+  newHTML += whyOrderHTML;
+  if (commentsNotice) {
+    newHTML += commentsNotice.outerHTML;
+  }
+  if (resourcesSection) {
+    newHTML += resourcesSection.outerHTML;
+  }
+
+  introContent.innerHTML = newHTML;
+}
+
+// Run on page load
+setTimeout(initIntroPanelDynamic, 50);
 
 // ============================================================
 // VIEW TOGGLE (mobile): switch between list and map view
@@ -2159,7 +2232,6 @@ window.stage3_applied = true;
 // ============================================================
 // EXTENDED COMMENTS: additional scholar insights per node
 // ============================================================
-;;;
 
 // Override showNodeDetails to add extended comments
 const _origShowNodeDetailsExt = showNodeDetails;

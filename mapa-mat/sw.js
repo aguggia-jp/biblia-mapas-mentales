@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mateo-mapa-v18';
+const CACHE_NAME = 'mateo-mapa-v20';
 const ASSETS = ['../common.css', 'data.js', 'app.js', './',
   './index.html',
   './manifest.json',
