@@ -4,8 +4,8 @@
 const PANORAMA_BOOKS = [
   // === ANTIGUO TESTAMENTO ===
   // Pentateuco (x: 80-280)
-  {id:'gen', name:'Génesis', abbr:'Gn', testament:'AT', section:'Pentateuco', cat:'at', x:80, y:80, chapters:50, author:'Moisés', date:'ca. 1440-1400 a.C.', summary:'Principios: creación, pecado, promesa, patriarcas', available:false},
-  {id:'exo', name:'Éxodo', abbr:'Ex', testament:'AT', section:'Pentateuco', cat:'at', x:80, y:165, chapters:40, author:'Moisés', date:'ca. 1440-1400 a.C.', summary:'Liberación de Egipto, entrega de la Ley, tabernáculo', available:false},
+  {id:'gen', name:'Génesis', abbr:'Gn', testament:'AT', section:'Pentateuco', cat:'at', x:80, y:80, chapters:50, author:'Moisés', date:'ca. 1440-1400 a.C.', summary:'Principios: creación, pecado, promesa, patriarcas', available:true, url:'mapa-gen/index.html'},
+  {id:'exo', name:'Éxodo', abbr:'Ex', testament:'AT', section:'Pentateuco', cat:'at', x:80, y:165, chapters:40, author:'Moisés', date:'ca. 1440-1400 a.C.', summary:'Liberación de Egipto, entrega de la Ley, tabernáculo', available:true, url:'mapa-exo/index.html'},
   {id:'lev', name:'Levítico', abbr:'Lv', testament:'AT', section:'Pentateuco', cat:'at', x:80, y:250, chapters:27, author:'Moisés', date:'ca. 1440-1400 a.C.', summary:'Santidad, sacerdocio, sacrificios, pureza', available:false},
   {id:'num', name:'Números', abbr:'Nm', testament:'AT', section:'Pentateuco', cat:'at', x:80, y:335, chapters:36, author:'Moisés', date:'ca. 1440-1400 a.C.', summary:'Censo y peregrinación por el desierto', available:false},
   {id:'deu', name:'Deuteronomio', abbr:'Dt', testament:'AT', section:'Pentateuco', cat:'pacto', x:80, y:420, chapters:34, author:'Moisés', date:'ca. 1400 a.C.', summary:'Segunda ley: sermones de Moisés antes de Canaán', available:false},
