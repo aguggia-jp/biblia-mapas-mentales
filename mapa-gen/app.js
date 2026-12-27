@@ -1775,7 +1775,7 @@ window.stage1_5_applied = true;
 // STAGE 2: GLOSSARY + CONTEXT LINKS + SHARE
 // ============================================================
 const GLOSSARY_TERMS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
-const BOOK_PUBLIC_URL = 'https://aguggia-jp.github.io/biblia-mapas-mentales/mapa-1te/';
+const BOOK_PUBLIC_URL = 'https://aguggia-jp.github.io/biblia-mapas-mentales/mapa-gen/';
 
 // --- Build regex for matching glossary terms ---
 // Escape regex special chars and build alternation pattern
