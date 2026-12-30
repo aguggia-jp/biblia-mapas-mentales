@@ -21,8 +21,9 @@ biblia-mapas/
 ├── mapa-mar/               ← Marcos (DISPONIBLE)
 ├── mapa-luc/               ← Lucas (DISPONIBLE)
 ├── mapa-jua/               ← Juan (DISPONIBLE)
-├── mapa-gen/               ← Génesis (placeholder)
-├── map-exo/                ← Éxodo (placeholder)
+├── mapa-gen/               ← Génesis (DISPONIBLE)
+├── mapa-exo/               ← Éxodo (DISPONIBLE)
+├── mapa-lev/               ← Levítico (DISPONIBLE)
 ├── ... (una carpeta por cada libro)
 └── mapa-apo/               ← Apocalipsis (placeholder)
 ```
@@ -30,12 +31,13 @@ biblia-mapas/
 ## Estado actual
 
 - **66 libros** organizados en **10 divisiones** temáticas
-- **15 mapas disponibles**:
-  - **Evangelios**: Mateo (~75 nodos) · Marcos (~65) · Lucas (~69) · Juan (~70)
-  - **Hechos**: Hechos (~70 nodos)
-  - **Cartas paulinas**: Romanos · 1 Corintios · 2 Corintios · Gálatas · Efesios · Filipenses · Colosenses · 1 Tesalonicenses · 2 Tesalonicenses
-  - **Hebreos** (~104 nodos, 9 clusters, griego interlineal, versiones comparativas)
-- **51 mapas en preparación**: páginas placeholder listas para cuando se desarrolle cada libro
+- **30 mapas disponibles**:
+  - **Evangelios**: Mateo · Marcos · Lucas · Juan
+  - **Hechos**: Hechos
+  - **Cartas paulinas y generales**: Romanos · 1-2 Corintios · Gálatas · Efesios · Filipenses · Colosenses · 1-2 Tesalonicenses · 1-2 Timoteo · Tito · Filemón · Hebreos · Santiago · 1-2 Pedro · 1-3 Juan · Judas
+  - **Apocalipsis**
+  - **Pentateuco (AT)**: Génesis · Éxodo · Levítico — ~70 estudios temáticos cada uno, con texto hebreo interlineal, versiones comparativas y glosario
+- **36 mapas en preparación**: páginas placeholder listas para cuando se desarrolle cada libro
 
 ## Niveles de estudio
 
