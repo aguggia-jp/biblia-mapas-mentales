@@ -1,4 +1,7 @@
-const ORIGINAL_TEXTS = {
+// Levítico — texto original hebreo (BHS) con análisis interlineal
+// Nivel Avanzado: campo "greek" conserva el nombre por compatibilidad del sistema; contiene hebreo real.
+// Se publica en window para que mapa-exo/app.js lo encuentre sin depender del orden de scripts.
+window.ORIGINAL_TEXTS = {
   "lev-10:3": {
     "greek": "בִּקְרֹבַי אֵקָדֵשׁ וְעַל־פְּנֵי־כָל־הָעָם אֶכָּבֵד",
     "translit": "biqrovai eqadesh ve'al-penei-kol-ha'am ekaved",
