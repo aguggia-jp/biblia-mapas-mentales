@@ -203,17 +203,17 @@ const VERSIONS = {
     "lbla": "Y Dios dijo a Moisés: «YO SOY EL QUE SOY»; y dijo: «Así dirás a los hijos de Israel: “YO SOY” me ha enviado a vosotros»."
   },
   "exo-12:13": {
-    "rvr1960": "Y la sangre os será por señal en las casas donde vosotros estareis; y veré la sangre y pasaré por encima de vosotros, y no habrá en vosotros plaga de mortandad cuando yo hiera la tierra de Egipto.",
+    "rvr1960": "Y la sangre os será por señal en las casas donde vosotros estéis; y veré la sangre y pasaré de vosotros, y no habrá en vosotros plaga de mortandad cuando hiera la tierra de Egipto.",
     "nvi": "La sangre les servirá de señal para identificar las casas donde ustedes estén. Al ver la sangre, pasaré de largo y no habrá entre ustedes plaga destructora cuando yo hiera a Egipto.",
     "lbla": "Y la sangre os será por señal en las casas donde vosotros estéis; y veré la sangre y pasaré por encima de vosotros, y no habrá en vosotros plaga de mortandad cuando yo hiera la tierra de Egipto."
   },
   "exo-15:11": {
-    "rvr1960": "¿Quién como tú, oh Jehová, entre los dioses? ¿Quién como tú, magnífico en santidad, terrible en loores, hacedor de maravillas?",
+    "rvr1960": "¿Quién como tú, oh Jehová, entre los dioses? ¿Quién como tú, magnífico en santidad, Terrible en maravillosas hazañas, hacedor de prodigios?",
     "nvi": "¿Quién entre los dioses es como tú, Señor? ¿Quién como tú, magnífico en santidad, imponente en maravillas, autor de portentos?",
     "lbla": "¿Quién como tú, oh Jehová, entre los dioses? ¿Quién como tú, glorioso en santidad, formidable en glorias, hacedor de maravillas?"
   },
   "exo-19:5-6": {
-    "rvr1960": "Ahora, pues, si diereis oído a mi voz, y guardareis mi pacto, vosotros seréis mi especial tesoro sobre todos los pueblos... Y vosotros me seréis un reino de sacerdotes, y una gente santa.",
+    "rvr1960": "Ahora, pues, si diereis oído a mi voz, y guardareis mi pacto, vosotros seréis mi especial tesoro sobre todos los pueblos... Y vosotros me seréis un reino de sacerdotes, y gente santa. Estas son las palabras que dirás a los hijos de Israel.",
     "nvi": "Si de todo corazón me obedecen y cumplen mi pacto, serán para mí un tesoro personal entre todas las naciones... ustedes serán para mí un reino de sacerdotes y una nación santa.",
     "lbla": "Ahora pues, si de verdad oís mi voz y guardáis mi pacto, vosotros seréis mi especial tesoro entre todos los pueblos... y vosotros me seréis un reino de sacerdotes y una nación santa."
   },
@@ -223,17 +223,17 @@ const VERSIONS = {
     "lbla": "Yo soy Jehová tu Dios, que te saqué de la tierra de Egipto, de la casa de la servidumbre. No tendrás dioses ajenos delante de mí."
   },
   "exo-24:8": {
-    "rvr1960": "Y Moisés tomó la sangre, y esparció sobre el pueblo, y dijo: He aquí la sangre del pacto que Jehová ha hecho con vosotros sobre todas estas cosas.",
+    "rvr1960": "Entonces Moisés tomó la sangre y roció sobre el pueblo, y dijo: He aquí la sangre del pacto que Jehová ha hecho con vosotros sobre todas estas cosas.",
     "nvi": "Después Moisés tomó la sangre y la roció sobre el pueblo, y les dijo: «Esta es la sangre del pacto que el Señor ha hecho con ustedes en virtud de todas estas palabras».",
     "lbla": "Entonces Moisés tomó la sangre y la roció sobre el pueblo, y dijo: «He aquí la sangre del pacto que Jehová ha hecho con vosotros conforme a todas estas palabras»."
   },
   "exo-33:14": {
-    "rvr1960": "Y él respondió: Mi presencia irá contigo, y te daré descanso.",
+    "rvr1960": "Y él dijo: Mi presencia irá contigo, y te daré descanso.",
     "nvi": "El Señor respondió: «Yo mismo iré contigo, y te daré la tranquilidad que necesitas».",
     "lbla": "Y él dijo: «Mi presencia irá contigo, y yo te daré descanso»."
   },
   "exo-34:6-7": {
-    "rvr1960": "Y pasando Jehová por delante de él, proclamó: ¡Jehová, Jehová, Dios misericordioso y clemente; lento para la ira, y grande en misericordia y verdad!",
+    "rvr1960": "Y pasando Jehová por delante de él, proclamó: ¡Jehová! ¡Jehová! fuerte, misericordioso y piadoso; tardo para la ira, y grande en misericordia y verdad; que guarda misericordia a millares, que perdona la iniquidad, la rebelión y el pecado, y que de ningún modo tendrá por inocente al malvado; que visita la iniquidad de los padres sobre los hijos y sobre los hijos de los hijos, hasta la tercera y cuarta generación.",
     "nvi": "Y pasando el Señor por delante de él, proclamó: «¡El Señor! ¡El Señor! Dios compasivo y clemente, paciente, grande en amor y en verdad».",
     "lbla": "Entonces Jehová pasó delante de él y proclamó: «¡Jehová, Jehová, Dios misericordioso y clemente, lento para la ira, y grande en misericordia y verdad!»."
   },

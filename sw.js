@@ -1,5 +1,5 @@
 // Service Worker · Mapas Bíblicos
-const CACHE_NAME = 'biblia-mapas-v12';
+const CACHE_NAME = 'biblia-mapas-v13';
 const ASSETS = [
   "./",
   "./index.html",
