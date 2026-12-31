@@ -145,49 +145,49 @@ const INTRO = {
 
 const VERSIONS = {
   "lev-10:3": {
-    "rvr1960": "Y dijo Moisés a Aarón: Esto es lo que Jehová ha hablado, diciendo: En los que a mí se acercan, me santificaré; y ante todo el pueblo seré glorificado.",
+    "rvr1960": "Entonces dijo Moisés a Aarón: Esto es lo que habló Jehová, diciendo: En los que a mí se acercan me santificaré, y en presencia de todo el pueblo seré glorificado. Y Aarón calló.",
     "nvi": "Luego Moisés dijo a Aarón: Esto es lo que el Señor quiso decir cuando afirmó: A los que se me acercan los trataré con la santidad que me corresponde, y ante todo el pueblo manifestaré mi gloria.",
     "lbla": "Entonces Moisés dijo a Aarón: Esto es lo que Jehová habló, diciendo: Mostraré mi santidad en los que se acercan a mí, y ante todo el pueblo me glorificaré.",
-    "note": "La RVR conserva el orden hebreo ('en los que a mí se me acercan'); NVI convierte la santidad en tratamiento ('los trataré con la santidad que me corresponde') y LBLA explicita el verbo ('mostraré mi santidad'). Las tres leen la misma tesis: la santidad de Dios se administra en quienes tienen acceso cercano — el juicio de Nadab y Abiú es pedagogía de la cercanía."
+    "note": "La RVR conserva el orden hebreo ('en los que a mí se acercan me santificaré'); NVI convierte la santidad en tratamiento ('los trataré con la santidad que me corresponde') y LBLA explicita el verbo ('mostraré mi santidad'). Las tres leen la misma tesis: la santidad de Dios se administra en quienes tienen acceso cercano — el juicio de Nadab y Abiú es pedagogía de la cercanía."
   },
   "lev-11:44-45": {
-    "rvr1960": "Porque yo soy Jehová vuestro Dios; por tanto, os santificaréis, y seréis santos, porque yo soy santo... sino que yo Jehová soy vuestro Dios; así que os santificaréis, y seréis santos, porque yo soy santo.",
+    "rvr1960": "Porque yo soy Jehová vuestro Dios; vosotros por tanto os santificaréis, y seréis santos, porque yo soy santo... Porque yo soy Jehová, que os hago subir de la tierra de Egipto para ser vuestro Dios: seréis, pues, santos, porque yo soy santo.",
     "nvi": "Yo soy el Señor su Dios; por tanto, conságrense y sean santos, porque yo soy santo... Yo soy el Señor, el que los sacó de Egipto para ser su Dios; conságrense, pues, y sean santos, porque yo soy santo.",
     "lbla": "Porque yo soy Jehová vuestro Dios; por tanto, os santificaréis y seréis santos, porque yo soy santo... porque yo soy Jehová, vuestro Dios, que os he hecho subir de la tierra de Egipto para ser vuestro Dios.",
     "note": "Las diferencias son de léxico y no de sentido: 'santificaréis' (RVR, LBLA) frente a 'conságrense' (NVI). La estructura es idéntica en las tres: la imitación del carácter divino como fundamento de la ley. Es el versículo que Pedro cita dos veces en su primera carta (1 Pe 1:16)."
   },
   "lev-16:21-22": {
-    "rvr1960": "Y pondrá Aarón sus dos manos sobre la cabeza del macho cabrío vivo, y confesará sobre él todas las iniquidades de los hijos de Israel, y todas sus rebeliones, y todos sus pecados; poniéndolos así sobre la cabeza del macho cabrío, y lo enviará al desierto por mano de un hombre preparado para ello.",
+    "rvr1960": "y pondrá Aarón sus dos manos sobre la cabeza del macho cabrío vivo, y confesará sobre él todas las iniquidades de los hijos de Israel, todas sus rebeliones y todos sus pecados, poniéndolos así sobre la cabeza del macho cabrío, y lo enviará al desierto por mano de un hombre destinado para esto. Y aquel macho cabrío llevará sobre sí todas las iniquidades de ellos a tierra inhabitada; y dejará ir al macho cabrío por el desierto.",
     "nvi": "Aarón pondrá las dos manos sobre la cabeza del macho cabrío vivo y confesará sobre él toda la maldad, la rebelión y los pecados de los israelitas, y los cargará a la cabeza del animal; después lo enviará al desierto, a cargo de un hombre designado.",
     "lbla": "Entonces Aarón pondrá sus dos manos sobre la cabeza del macho cabrío vivo, y confesará sobre él todas las iniquidades de los hijos de Israel y todas sus transgresiones, incluso todos sus pecados; y las pondrá sobre la cabeza del macho cabrío, y lo enviará al desierto por medio de un hombre dispuesto.",
     "note": "La lista triple de la culpa — iniquidades, rebeliones, pecados (RVR) — se conserva en las tres versiones: el texto hebreo acumula tres términos de transgresión. NVI simplifica a 'maldad, rebelión y pecados'. El debate interpretativo no está en la traducción sino en el destinatario: Azazel como demonio del desierto (Milgrom) o como 'el que quita' (etimología tradicional)."
   },
   "lev-17:11": {
-    "rvr1960": "Porque la vida de la carne en la sangre está: y yo os la he dado para hacer expiación sobre vuestras personas en el altar; por la misma sangre haré expiación de la persona.",
+    "rvr1960": "Porque la vida de la carne en la sangre está, y yo os la he dado para hacer expiación sobre el altar por vuestras almas; y la misma sangre hará expiación de la persona.",
     "nvi": "Porque la vida de todo ser vive en la sangre. Yo se la di a ustedes para que sobre el altar hagan expiación por su propia vida; por eso su sangre, que es su vida, hace expiación.",
     "lbla": "Porque la vida de la carne está en la sangre, y yo os la he dado sobre el altar para hacer expiación por vuestras almas; porque es la sangre la que por la vida hace expiación.",
-    "note": "Las tres versiones consagran el mismo triple movimiento: la vida está en la sangre, Dios la da en el altar, la sangre expía la vida. LBLA traduce 'almas' donde RVR dice 'personas' — ambos traducen nefesh, que es la vida entera del ser. Es el versículo que funda toda la teología de la sangre de Hebreos 9."
+    "note": "Las tres versiones consagran el mismo triple movimiento: la vida está en la sangre, Dios la da en el altar, la sangre expía la vida. RVR y LBLA traducen nefesh por 'almas', que es la vida entera del ser. Es el versículo que funda toda la teología de la sangre de Hebreos 9."
   },
   "lev-19:2": {
-    "rvr1960": "Sed santos, porque yo soy santo; yo Jehová vuestro Dios.",
+    "rvr1960": "Habla a toda la congregación de los hijos de Israel, y diles: Santos seréis, porque santo soy yo Jehová vuestro Dios.",
     "nvi": "Conságrense, y sean santos, porque yo soy santo; yo, el Señor su Dios.",
     "lbla": "Sed santos, porque yo soy santo; yo Jehová vuestro Dios.",
-    "note": "El versículo más citado de Levítico es de traducción casi unánime: RVR y LBLA coinciden palabra por palabra; NVI sustituye 'sed santos' por 'conságrense' en el primer hemistiquio. La estructura causal — santidad humana porque santidad divina — se mantiene intacta en las tres. Es la orden que resume el libro entero."
+    "note": "El versículo más citado de Levítico RVR1960 dice 'Santos seréis, porque santo soy yo Jehová vuestro Dios'; NVI sustituye el imperativo por 'conságrense' en el primer hemistiquio. La estructura causal — santidad humana porque santidad divina — se mantiene intacta en las tres. Es la orden que resume el libro entero."
   },
   "lev-19:18": {
-    "rvr1960": "No te vengarás, ni guardarás rencor a los hijos de tu pueblo; mas amarás a tu prójimo como a ti mismo. Yo Jehová.",
+    "rvr1960": "No te vengarás, ni guardarás rencor a los hijos de tu pueblo, sino amarás a tu prójimo como a ti mismo. Yo Jehová.",
     "nvi": "No busques venganza ni guardes rencor a tus compatriotas, sino ama a tu prójimo como a ti mismo. Yo soy el Señor.",
     "lbla": "No tomarás venganza, ni guardarás resentimiento contra los hijos de tu pueblo, sino amarás a tu prójimo como a ti mismo. Yo soy Jehová.",
     "note": "Las tres versiones guardan la doble prohibición (venganza y rencor) antes del mandato positivo. Jesús cita la segunda mitad como el segundo mandamiento mayor (Mt 22:39) y Pablo la llama la plenitud de la ley (Ro 13:9). La firma final 'Yo Jehová' aparece en las tres: el amor al prójimo lleva la marca de su Autor."
   },
   "lev-25:10": {
-    "rvr1960": "Y santificaréis el año cincuenta, y pregonaréis libertad en la tierra a todos sus moradores; éste os será jubileo; y volveréis cada uno a vuestra posesión, y cada uno volverá a la familia de vosotros.",
+    "rvr1960": "Y santificaréis el año cincuenta, y pregonaréis libertad en la tierra a todos sus moradores; ese año os será de jubileo, y volveréis cada uno a vuestra posesión, y cada cual volverá a su familia.",
     "nvi": "Consagren el año cincuenta y proclamen libertad en toda la tierra, para todos sus habitantes. Ese año les será sagrado; en él volverá cada uno a su propiedad y a su clan.",
     "lbla": "Y santificaréis el año cincuenta, y proclamaréis libertad por toda la tierra a todos sus moradores; será para vosotros jubileo, y cada uno de vosotros volverá a su posesión, y volveréis cada uno a vuestra familia.",
     "note": "La palabra clave es deror — 'libertad' en las tres versiones, tomada de la proclamación real antigua. NVI traduce 'sagrado' donde RVR y LBLA dicen 'santificaréis' — mismo verbo hebreo (qadash). El jubileo es la única fiesta que se proclama con trompeta y no con calendario: la libertad se anuncia, no se calcula."
   },
   "lev-26:12": {
-    "rvr1960": "Y andaré entre vosotros, y yo os seré por Dios, y vosotros me seréis por pueblo.",
+    "rvr1960": "y andaré entre vosotros, y yo seré vuestro Dios, y vosotros seréis mi pueblo.",
     "nvi": "Yo caminaré entre ustedes, y seré su Dios, y ustedes serán mi pueblo.",
     "lbla": "Y andaré entre vosotros, y yo os seré por Dios, y vosotros me seréis por pueblo.",
     "note": "De traducción prácticamente unánime. El verbo 'andar' (hitallajti) es el del Edén — Dios caminaba en el jardín (Gn 3:8) — y es la promesa máxima del apéndice del pacto. Pablo la cita íntegramente en 2 Co 6:16 aplicándola a la iglesia como templo del Dios viviente: la cláusula del Levítico describe a la comunidad cristiana."
